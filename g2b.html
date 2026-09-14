@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{margin:0}
+body{margin:0;background:#fafaf9;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>二下数学精华版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EDF2F6; --grid:rgba(45,127,249,.11);
+  --card:#FFFFFF; --card2:#F5F8FB;
+  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7;
+  --shadow:rgba(22,32,43,.22);
+  --orange:#FF5A36; --yellow:#FFC02E; --mint:#0FA98B;
+  --sky:#2D7FF9; --grape:#7C56E8; --rose:#E23D7C;
+  --ok:#0FA98B; --bad:#E23D7C;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F1720; --grid:rgba(126,180,255,.08);
+    --card:#18232F; --card2:#1E2B39;
+    --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+    --shadow:rgba(0,0,0,.5);
+    --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+    --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+    --ok:#2FD3AE; --bad:#FF6FA5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1720; --grid:rgba(126,180,255,.08);
+  --card:#18232F; --card2:#1E2B39;
+  --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+  --shadow:rgba(0,0,0,.5);
+  --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+  --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+  --ok:#2FD3AE; --bad:#FF6FA5;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 90px}
+h1,h2,h3,h4,.kk{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400;letter-spacing:.02em}
+.num{font-family:"Fredoka","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+
+.hero{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--shadow);padding:26px 24px 22px}
+.hero h1{margin:6px 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.2;text-wrap:balance}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.lede{margin:0 0 4px;max-width:62ch;color:var(--soft);font-size:16.5px}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;background:var(--card2);color:var(--ink);padding:5px 13px 6px;font-size:14px;text-decoration:none;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;transition:transform .12s,background .12s}
+.chip:hover{transform:translate(-1px,-2px);background:var(--yellow);color:#16202B}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.chip.sx{border-style:dashed}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.lv{--lc:var(--sky);background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);margin-top:34px;overflow:hidden}
+.lv.sx{border-style:dashed}
+.lv-head{display:flex;align-items:center;gap:13px;padding:14px 20px;background:var(--lc);border-bottom:3px solid var(--ink);color:#fff}
+.lv-badge{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:18px;border:2px solid var(--ink)}
+.lv-head h2{margin:0;font-size:clamp(19px,3.4vw,25px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.lv-head .tag{margin-left:auto;font-size:12.5px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.lv-body{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:880px){.lv-body{grid-template-columns:1fr}}
+.talk{padding:20px 22px;border-right:2px dashed var(--line)}
+@media (max-width:880px){.talk{border-right:none;border-bottom:2px dashed var(--line)}}
+.play{padding:20px 22px;background:var(--card2)}
+.talk p{margin:0 0 11px}
+.say{font-size:16.5px}
+.say b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 34%,transparent) 62%);padding:0 2px}
+
+h4.sub{margin:20px 0 9px;font-size:18px;color:var(--lc);display:flex;align-items:center;gap:9px}
+h4.sub:first-child{margin-top:0}
+h4.sub .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--lc);color:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:14px;font-weight:700}
+h4.sub::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--lc) 28%,transparent);border-radius:1px}
+
+.note{display:flex;gap:10px;align-items:flex-start;border-left:4px solid var(--lc);background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;margin:12px 0 0;font-size:15px;line-height:1.68}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.warn{--lc:var(--rose)}
+.note strong{color:var(--ink)}
+.kj{margin-top:12px;padding:12px 15px;background:var(--ink);color:var(--paper);border-radius:12px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:.03em}
+.kj span{color:var(--yellow)}
+table.tb{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+table.tb th,table.tb td{border:2px solid var(--line);padding:6px 9px;text-align:left}
+table.tb th{background:color-mix(in srgb,var(--lc) 16%,transparent);font-weight:700}
+table.tb td b{color:var(--lc)}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.lbl{font-size:13.5px;color:var(--soft);font-weight:700}
+button.btn{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15px;border:2px solid var(--ink);border-radius:11px;background:var(--card);color:var(--ink);padding:5px 14px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);transition:transform .1s,box-shadow .1s,background .1s}
+button.btn:hover{background:var(--yellow);color:#16202B}
+button.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+button.btn.pri{background:var(--lc,var(--sky));color:#fff}
+button.btn.pri:hover{filter:brightness(1.1)}
+button.btn.sm{font-size:13.5px;padding:3px 10px 4px;border-radius:9px}
+.stepper{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:11px;background:var(--card);padding:2px 4px}
+.stepper button{border:none;background:none;font-size:19px;line-height:1;cursor:pointer;color:var(--ink);width:27px;height:27px;border-radius:7px;font-family:"Fredoka",sans-serif}
+.stepper button:hover{background:var(--yellow);color:#16202B}
+.stepper .v{min-width:38px;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px}
+select,input[type=number]{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 8px}
+input[type=number]{width:104px}
+.readout{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;text-align:center}
+.readout .big{font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(21px,4.4vw,30px);line-height:1.3;color:var(--lc,var(--sky))}
+.readout .sub{font-size:14.5px;color:var(--soft)}
+.stepnote{margin-top:10px;font-size:15px;background:var(--card);border:2px dashed var(--line);border-radius:11px;padding:9px 12px}
+.svgbox{background:var(--card);border:2px solid var(--ink);border-radius:13px;padding:8px;display:grid;place-items:center;overflow-x:auto}
+.svgbox svg{max-width:100%;height:auto;display:block}
+.tool{border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:16px;background:var(--card)}
+.tool>.tt{font-family:"ZCOOL KuaiLe",sans-serif;font-size:16px;color:var(--lc);margin-bottom:9px}
+
+/* 竖式 */
+.vert{display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:15px 20px}
+.vgrid{display:grid;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(22px,4.8vw,32px);line-height:1.15;justify-items:center}
+.vgrid span{min-width:1.1em;text-align:center}
+.vgrid span.car{font-size:.42em;color:var(--rose);align-self:end}
+.hidden{opacity:.16}
+.hot{color:var(--orange)}
+
+/* 余数演示 */
+.rem{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.grp{display:grid;gap:4px;padding:6px;border:2px dashed var(--orange);border-radius:10px}
+.grp i{width:20px;height:20px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
+.left{display:flex;gap:4px;padding:6px;border:2px solid var(--rose);border-radius:10px;align-items:center}
+.left i{width:20px;height:20px;border-radius:50%;background:var(--rose);border:2px solid var(--ink)}
+
+/* 万以内数位表 */
+.place{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pc{border:2px solid var(--ink);border-radius:12px;background:var(--card);min-width:78px;text-align:center;overflow:hidden}
+.pc .h{color:#fff;font-size:13px;padding:2px 0}
+.pc .v{font-family:"Fredoka",sans-serif;font-size:30px;font-weight:700;padding:3px 0}
+.pc .u{font-size:11px;color:var(--soft);padding-bottom:4px}
+
+/* 计数器 */
+.abx{display:flex;gap:10px;justify-content:center;align-items:flex-end}
+.rod{text-align:center}
+.rod .bd{display:flex;flex-direction:column-reverse;gap:3px;height:180px;justify-content:flex-start;padding:5px;border:2px solid var(--ink);border-radius:10px;background:var(--card);width:46px;margin:0 auto}
+.rod .bd i{width:30px;height:14px;border-radius:7px;border:2px solid var(--ink);background:var(--line);margin:0 auto}
+.rod .bd i.on{background:var(--lc)}
+.rod .cp{font-family:"ZCOOL KuaiLe",sans-serif;font-size:13px;margin-top:5px}
+.rod .vl{font-family:"Fredoka",sans-serif;font-size:22px;font-weight:700}
+
+/* 钟表 */
+.clockrow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.digi{font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(26px,6vw,40px);background:var(--ink);color:var(--yellow);border-radius:12px;padding:5px 15px;line-height:1.25}
+
+/* 关系条 */
+.tri{display:grid;gap:7px;margin:10px 0}
+.trow{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-size:16.5px}
+.trow .tg{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:var(--card)}
+.trow .tg.a{background:var(--yellow);color:#16202B}
+.trow .tg.b{background:var(--mint);color:#fff}
+.trow .tg.c{background:var(--grape);color:#fff}
+
+/* 连环画 */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.panel{border:3px solid var(--ink);border-radius:12px;background:var(--card);padding:8px;text-align:center;box-shadow:3px 3px 0 var(--shadow)}
+.panel .pn{font-family:"Fredoka",sans-serif;font-size:12px;color:var(--soft)}
+.panel .pb{font-size:30px;line-height:1.3;margin:4px 0}
+.panel .pt{font-size:12.5px;line-height:1.4}
+
+.pits{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.pits h2{margin:0;padding:14px 20px;background:var(--rose);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.pitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.pit{padding:15px 20px;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.pit h3{margin:0 0 5px;font-size:16.5px;color:var(--rose)}
+.pit p{margin:0;font-size:15px;color:var(--soft)}
+.pit p b{color:var(--ink)}
+
+.quiz{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.quiz h2{margin:0;padding:14px 20px;background:var(--grape);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.quiz.drill h2{background:var(--orange)}
+.qbody{padding:18px 20px}
+.q{padding:13px 0;border-bottom:2px dashed var(--line)}
+.q:last-of-type{border-bottom:none}
+.q .qt{font-size:16.5px;margin-bottom:9px}
+.q .qt em{font-style:normal;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--grape)}
+.utag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ut,var(--sky));border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px 2px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;border:2px solid var(--ink);border-radius:10px;background:var(--card2);color:var(--ink);padding:5px 15px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.opt:hover{background:var(--yellow);color:#16202B}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;box-shadow:none}
+.fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.4em}
+.fb b{color:var(--ink)}
+.trap{margin-top:8px;font-size:15px;border-left:4px solid var(--rose);background:color-mix(in srgb,var(--rose) 10%,transparent);border-radius:0 10px 10px 0;padding:9px 12px;display:none}
+.trap.show{display:block}
+.trap b{color:var(--ink)}
+.trap .tl{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;color:var(--rose);font-size:15px;display:block;margin-bottom:2px}
+.score{margin-top:16px;padding:13px 16px;border:2px solid var(--ink);border-radius:13px;background:var(--ink);color:var(--paper);font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:18px;text-align:center}
+.score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
+footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">人教版 · 2026 年秋在用 · 二年级下册 · 精华版</div>
+  <h1>数从 100 一下跳到 <span class="hl">10000</span></h1>
+  <p class="lede">这一册两条主线：<b>除法有了余数</b>，<b>数认到万</b>。开篇先用「时间在哪里」把钟表补上，最后用连环画把学过的编成故事。右边全是能点能拖的工具 —— 钟能拨、计数器能拨珠、竖式一步步走。</p>
+  <div class="chips">
+    <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 时间在哪里</a>
+    <a class="chip" href="#u1" style="--c:var(--orange)"><i class="dot"></i>一 有余数的除法</a>
+    <a class="chip" href="#u2" style="--c:var(--mint)"><i class="dot"></i>二 乘除关系</a>
+    <a class="chip" href="#u3" style="--c:var(--sky)"><i class="dot"></i>三 万以内数</a>
+    <a class="chip" href="#u4" style="--c:var(--grape)"><i class="dot"></i>四 万以内加减</a>
+    <a class="chip sx" href="#s2" style="--c:var(--yellow)"><i class="dot"></i>实践 数学连环画</a>
+    <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>12 个坑</a>
+    <a class="chip" href="#drill" style="--c:var(--rose)"><i class="dot"></i>易错题 18 道</a>
+    <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>五 复习与关联</a>
+  </div>
+</header>
+
+<!-- 实践 时间在哪里 -->
+<section class="lv sx" id="s1" style="--lc:var(--yellow)">
+  <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">时间在哪里</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">拨钟表</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>钟面上的三个选手</h4>
+      <p class="say">🐢 <b>时针</b>最短最胖，跑一圈 12 小时<br>🐇 <b>分针</b>细长，跑一圈 1 小时<br>⚡ <b>秒针</b>最瘦最快，跑一圈 1 分钟</p>
+      <p class="say">钟面有 <b>12 个大格、60 个小格</b>。分针走 1 小格＝1 分钟，走 1 大格＝<b>5 分钟</b>。看分针要<b>五个五个数</b>。</p>
+
+      <h4 class="sub"><span class="n">2</span>进率都是 60</h4>
+      <p class="say"><b>1 时 = 60 分　　1 分 = 60 秒</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>头号大坑：</strong>时针快到 4 了，分针指着 11（55 分），很多人写「4 时 55 分」—— <b>错</b>！时针<b>还没过 4</b>，是 <b>3 时 55 分</b>。<br>口诀：<b>时针看它刚过谁，宁可少不可多。</b></div></div>
+
+      <h4 class="sub"><span class="n">3</span>求经过时间</h4>
+      <p class="say"><b>经过时间 = 结束时刻 − 开始时刻</b><br>8 时上课，8 时 40 分下课 → 经过 <b>40 分钟</b>。</p>
+      <p class="say">跨小时的要拆开算：从 9 时 50 分到 10 时 20 分 → 先到 10 时是 <b>10 分</b>，再过 <b>20 分</b>，一共 <b>30 分钟</b>。</p>
+
+      <h4 class="sub"><span class="n">4</span>身体感受时间</h4>
+      <p class="say">1 秒＝说一声「哒」；1 分＝跳绳约 100 下；1 时＝两节课。<br>填单位靠常识：「刷牙用 3 <b>分钟</b>」对，写「3 小时」就离谱了。</p>
+      <div class="kj">1 时 = <span>60</span> 分　1 分 = <span>60</span> 秒<br>分针走 1 大格 = <span>5</span> 分钟<br>时针<span>刚过</span>谁就是几时</div>
+    </div>
+    <div class="play">
+      <div class="clockrow">
+        <div class="svgbox"><svg id="clk" viewBox="0 0 200 200" width="180" height="180" role="img" aria-label="可拨的钟面"></svg></div>
+        <div style="flex:1;min-width:170px">
+          <div class="digi num" id="digi">08:40</div>
+          <div class="readout" style="margin-top:9px"><div class="big" id="cnT">—</div><div class="sub" id="cnS">—</div></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px"><span class="lbl">拖我拨时间</span></div>
+      <input type="range" id="tR" min="0" max="1439" step="1" value="520" style="width:100%;max-width:320px;accent-color:var(--yellow)" aria-label="调整时间">
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="tQ">🎲 出一道读钟题</button></div>
+      <div class="stepnote" id="tN">注意看：分针走一大格，时针只挪一点点。</div>
+      <div class="tool"><div class="tt">⏱️ 求经过时间</div>
+        <div class="row">
+          <span class="lbl">从</span>
+          <span class="stepper"><button data-e="s-">−</button><span class="v num" id="eS">09:50</span><button data-e="s+">＋</button></span>
+          <span class="lbl">到</span>
+          <span class="stepper"><button data-e="t-">−</button><span class="v num" id="eT">10:20</span><button data-e="t+">＋</button></span>
+        </div>
+        <div class="readout"><div class="big num" id="eAns">—</div><div class="sub" id="eSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 一 有余数的除法 -->
+<section class="lv" id="u1" style="--lc:var(--orange)">
+  <div class="lv-head"><div class="lv-badge">一</div><h2>有余数的除法</h2><span class="tag">分不完的那几个</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>为什么会有余数</h4>
+      <p class="say">上册的除法都刚好分完。这一册出现<b>分不完</b>的情况：<br>13 个苹果，每盘放 4 个 → 放了 3 盘，还<b>剩 1 个</b>。</p>
+      <p class="say">写法：<b>13 ÷ 4 = 3 …… 1</b>，读作「13 除以 4 等于 3 余 1」。<br>3 是<b>商</b>，1 是<b>余数</b>。</p>
+
+      <h4 class="sub"><span class="n">2</span><b>余数一定比除数小</b></h4>
+      <p class="say">这是整个单元最重要的一条。余数要是比除数大或者相等，说明<b>还能再分一次，商写小了</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>头号错法：</strong>13 ÷ 4 = 2 …… 5。余 5 比除数 4 还大 → 错。正确是 <b>3 …… 1</b>。<br><b>算完必须回头看一眼：余数 &lt; 除数？</b></div></div>
+
+      <h4 class="sub"><span class="n">3</span>反过来推余数的范围</h4>
+      <p class="say">除数是 5，余数<b>最大只能是 4</b>（可能是 1、2、3、4）。<br>余数是 3，除数<b>至少是 4</b>。这类填空常考。</p>
+
+      <h4 class="sub"><span class="n">4</span>竖式怎么写</h4>
+      <p class="say">试商 → 乘 → 减 → 比。<br>13 ÷ 4：想「四几接近 13」→ 四三十二 → 商 3，3×4=12，13−12=<b>1</b>，1 &lt; 4 ✔</p>
+
+      <h4 class="sub"><span class="n">5</span>验算</h4>
+      <p class="say"><b>商 × 除数 ＋ 余数 = 被除数</b><br>3 × 4 + 1 = 13 ✔　—— 白送的检查，10 秒钟。</p>
+
+      <h4 class="sub"><span class="n">6</span>解决问题：进一还是去尾</h4>
+      <p class="say"><b>看余下的还要不要：</b><br>「23 人划船，每船坐 4 人，至少几条船？」→ 23÷4=5…3，剩 3 人<b>也要船</b> → <b>6 条</b>（进一法）<br>「23 元买 4 元一支的笔，最多几支？」→ 剩 3 元<b>不够买</b> → <b>5 支</b>（去尾法）</p>
+      <div class="kj">余数 <span>&lt;</span> 除数（最重要）<br>验算：商 × 除数 ＋ <span>余数</span> = 被除数<br>余下的还要 → <span>+1</span>；不要 → <span>舍去</span></div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">🍎 分一分，看余数</div>
+        <div class="row">
+          <span class="lbl">一共</span><span class="stepper"><button data-r="t-">−</button><span class="v num" id="rT">13</span><button data-r="t+">＋</button></span>
+          <span class="lbl">每份</span><span class="stepper"><button data-r="k-">−</button><span class="v num" id="rK">4</span><button data-r="k+">＋</button></span>
+        </div>
+        <div class="rem" id="remBox"></div>
+        <div class="readout" style="margin-top:8px"><div class="big num" id="rAns">—</div><div class="sub" id="rSub">—</div></div>
+        <div class="stepnote" id="rNote">—</div>
+      </div>
+      <div class="tool"><div class="tt">✏️ 竖式：试商 → 乘 → 减 → 比</div>
+        <div class="row">
+          <button class="btn pri" id="vStep">下一步 →</button>
+          <button class="btn" id="vNew">🎲 换一题</button>
+        </div>
+        <div style="display:grid;place-items:center"><div class="vert"><div class="vgrid" id="vG" aria-live="polite"></div></div></div>
+        <div class="stepnote" id="vN">点「下一步」看每一步在干什么。</div>
+      </div>
+      <div class="tool"><div class="tt">🔍 余数的范围</div>
+        <div class="row">
+          <span class="lbl">除数是</span>
+          <span class="stepper"><button data-g="-">−</button><span class="v num" id="gD">5</span><button data-g="+">＋</button></span>
+        </div>
+        <div class="readout"><div class="big num" id="gAns">—</div><div class="sub" id="gSub">—</div></div>
+      </div>
+      <div class="tool"><div class="tt">🚣 进一法 / 去尾法</div>
+        <div class="row">
+          <span class="lbl">一共</span><span class="stepper"><button data-p="t-">−</button><span class="v num" id="pT">23</span><button data-p="t+">＋</button></span>
+          <span class="lbl">每份</span><span class="stepper"><button data-p="k-">−</button><span class="v num" id="pK">4</span><button data-p="k+">＋</button></span>
+        </div>
+        <div class="readout"><div class="big num" id="pAns">—</div><div class="sub" id="pSub">—</div></div>
+        <div class="stepnote" id="pNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 二 数量间的乘除关系 -->
+<section class="lv" id="u2" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">二</div><h2>数量间的乘除关系</h2><span class="tag">一图三问</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>三个量，一个式子</h4>
+      <p class="say"><b>每份数 × 份数 = 总数</b><br>知道两个，就能求第三个：<br>求总数 → <b>乘</b>　求每份 → <b>总数 ÷ 份数</b>　求份数 → <b>总数 ÷ 每份</b></p>
+
+      <h4 class="sub"><span class="n">2</span>先找「一份是几」</h4>
+      <p class="say">读题第一件事：<b>找出「每 ___ 个」那句话</b>，那就是一份。找到了，用乘还是用除自然就清楚了。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>圈关键词：</strong>「<b>每</b>盒 6 支」「<b>平均</b>分给 4 人」—— 把「每」「平均」圈出来，一份就浮出来了。</div></div>
+
+      <h4 class="sub"><span class="n">3</span>倍：也是乘除关系</h4>
+      <p class="say"><b>求几倍是多少</b> → 乘法（一份 × 倍数）<br><b>求是几倍</b> → 除法（大 ÷ 小）</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><b>「倍」后面不写单位</b>：答「3 倍」，不能写「3 个」。<br>还要看清<b>「谁是一份」</b>：「甲是乙的 3 倍」→ <b>乙</b>是一份。</div></div>
+
+      <h4 class="sub"><span class="n">4</span>两步问题</h4>
+      <p class="say">「每盒 6 支，买 4 盒，用了 5 支还剩几支？」<br>① 先乘：6×4 = <b>24</b>　② 再减：24−5 = <b>19</b><br><b>第一步的结果要写下来或记住</b>，别跳步。</p>
+
+      <h4 class="sub"><span class="n">5</span>乘除混合</h4>
+      <p class="say">「24 支笔平均分给 4 人，每人再拿走 2 支，还剩几支？」<br>先除 24÷4=6，再减 6−2=<b>4</b> 支。<b>顺序不能颠倒。</b></p>
+      <div class="kj">每份 × 份数 = <span>总数</span><br>求总数用<span>乘</span>，求每份/份数用<span>除</span><br>先找「<span>一份是几</span>」</div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">🔺 一图三问</div>
+        <div class="row">
+          <span class="lbl">每份</span><span class="stepper"><button data-t="a-">−</button><span class="v num" id="tA">6</span><button data-t="a+">＋</button></span>
+          <span class="lbl">份数</span><span class="stepper"><button data-t="b-">−</button><span class="v num" id="tB">4</span><button data-t="b+">＋</button></span>
+        </div>
+        <div class="tri" id="triBox"></div>
+        <div class="row">
+          <button class="btn sm pri" data-ask="0">求总数</button>
+          <button class="btn sm pri" data-ask="1">求每份</button>
+          <button class="btn sm pri" data-ask="2">求份数</button>
+        </div>
+        <div class="readout"><div class="big num" id="tAns">—</div><div class="sub" id="tSub">—</div></div>
+      </div>
+      <div class="tool"><div class="tt">🎲 判断用乘还是用除</div>
+        <div class="row"><button class="btn pri" id="jGo">出一道题</button></div>
+        <div class="readout"><div class="big" style="font-size:18px;line-height:1.5" id="jQ">点「出一道题」</div></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" data-j="mul">乘法</button><button class="btn sm" data-j="div">除法</button>
+        </div>
+        <div class="stepnote" id="jFb">先找「一份是几」，再判断。</div>
+      </div>
+      <div class="tool"><div class="tt">📊 倍：乘还是除</div>
+        <div class="row">
+          <span class="lbl">小明</span><span class="stepper"><button data-b="a-">−</button><span class="v num" id="bA">4</span><button data-b="a+">＋</button></span>
+          <span class="lbl">个，小红是他的</span><span class="stepper"><button data-b="k-">−</button><span class="v num" id="bK">3</span><button data-b="k+">＋</button></span>
+          <span class="lbl">倍</span>
+        </div>
+        <div class="tri" id="bBars"></div>
+        <div class="readout"><div class="big num" id="bAns">—</div><div class="sub" id="bSub">—</div></div>
+      </div>
+      <div class="tool"><div class="tt">🪜 两步问题</div>
+        <div class="row">
+          <span class="lbl">每盒</span><span class="stepper"><button data-w="a-">−</button><span class="v num" id="wA">6</span><button data-w="a+">＋</button></span>
+          <span class="lbl">买</span><span class="stepper"><button data-w="b-">−</button><span class="v num" id="wB">4</span><button data-w="b+">＋</button></span>
+          <span class="lbl">盒，用掉</span><span class="stepper"><button data-w="c-">−</button><span class="v num" id="wC">5</span><button data-w="c+">＋</button></span>
+        </div>
+        <div class="readout"><div class="big num" id="wAns">—</div><div class="sub" id="wSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三 万以内数的认识 -->
+<section class="lv" id="u3" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">三</div><h2>万以内数的认识</h2><span class="tag">计数器 + 数位表</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>数位往上加了两位</h4>
+      <p class="say">从右往左：<b>个位、十位、百位、千位、万位</b>。<br>相邻两个数位之间，<b>进率都是 10</b>：10 个一是十，10 个十是百，10 个百是千，10 个千是<b>一万</b>。</p>
+
+      <h4 class="sub"><span class="n">2</span>读数：从高位起</h4>
+      <p class="say"><b>2385</b> 读作「二千三百八十五」。<br>读的时候<b>从最高位往下读</b>，每一位读出数字加上数位名称。</p>
+
+      <h4 class="sub"><span class="n">3</span><b>0 的读法（最难的地方）</b></h4>
+      <table class="tb"><tr><th>数</th><th>读作</th><th>规则</th></tr>
+      <tr><td>3005</td><td>三千<b>零</b>五</td><td>中间连续几个 0，<b>只读一个「零」</b></td></tr>
+      <tr><td>3050</td><td>三千<b>零</b>五十</td><td>中间的 0 要读</td></tr>
+      <tr><td>3500</td><td>三千五百</td><td><b>末尾的 0 不读</b></td></tr>
+      <tr><td>3000</td><td>三千</td><td>末尾都不读</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>写数时的坑：</strong>「三千零五」写作 <b>3005</b>（十位百位都要用 0 占位），写成 305 或 35 就错了。<b>听读音数位数：几千就是四位数。</b></div></div>
+
+      <h4 class="sub"><span class="n">4</span>比大小</h4>
+      <p class="say">① <b>位数多的大</b>（四位数 &gt; 三位数）<br>② 位数相同，<b>从最高位开始一位一位比</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div>别只看个位。<b>998 &lt; 1002</b>，因为一个三位一个四位。<b>先数位数！</b></div></div>
+
+      <h4 class="sub"><span class="n">5</span>近似数（约等于）</h4>
+      <p class="say">用 <b>≈</b>。看要保留到哪一位，就看<b>它后面那一位</b>：<b>满 5 进 1，不满 5 舍去</b>。<br>2385 ≈ <b>2400</b>（保留到百位，看十位的 8，满 5 进 1）<br>2385 ≈ <b>2000</b>（保留到千位，看百位的 3，不满 5 舍去）</p>
+      <div class="kj">个 十 百 千 万，进率都是 <span>10</span><br>中间连续 0 <span>只读一个</span>，末尾 0 <span>不读</span><br>近似数：<span>满 5 进 1</span></div>
+    </div>
+    <div class="play">
+      <div class="row">
+        <span class="lbl">拨一个数</span>
+        <span class="stepper"><button data-n="-1000">−1000</button><span class="v num" id="nV">2385</span><button data-n="+1000">＋1000</button></span>
+        <span class="stepper"><button data-n="-100">−100</button><span class="v num" style="min-width:12px">·</span><button data-n="+100">＋100</button></span>
+        <span class="stepper"><button data-n="-1">−1</button><span class="v num" style="min-width:12px">·</span><button data-n="+1">＋1</button></span>
+      </div>
+      <div class="abx">
+        <div class="rod" style="--lc:var(--grape)"><div class="bd" id="rodK"></div><div class="cp">千位</div><div class="vl num" id="vK">2</div></div>
+        <div class="rod" style="--lc:var(--rose)"><div class="bd" id="rodH"></div><div class="cp">百位</div><div class="vl num" id="vH">3</div></div>
+        <div class="rod" style="--lc:var(--sky)"><div class="bd" id="rodT"></div><div class="cp">十位</div><div class="vl num" id="vT">8</div></div>
+        <div class="rod" style="--lc:var(--orange)"><div class="bd" id="rodO"></div><div class="cp">个位</div><div class="vl num" id="vO">5</div></div>
+      </div>
+      <div class="readout" style="margin-top:12px"><div class="big num" id="nBig">—</div><div class="sub" id="nRead">—</div></div>
+      <div class="stepnote" id="nNote">—</div>
+      <div class="row" style="margin-top:10px">
+        <span class="lbl">试这几个 0 的例子</span>
+        <button class="btn sm" data-z="3005">3005</button>
+        <button class="btn sm" data-z="3050">3050</button>
+        <button class="btn sm" data-z="3500">3500</button>
+        <button class="btn sm" data-z="3000">3000</button>
+      </div>
+      <div class="tool"><div class="tt">⚖️ 比大小（先数位数）</div>
+        <div class="row" style="justify-content:center;font-family:Fredoka,sans-serif;font-size:26px">
+          <span id="cA">998</span><span id="cS" style="color:var(--line)">?</span><span id="cB">1002</span>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="btn pri" data-c="&gt;">&gt;</button>
+          <button class="btn pri" data-c="&lt;">&lt;</button>
+          <button class="btn" id="cNew">🎲 换一题</button>
+        </div>
+        <div class="stepnote" id="cN">先数位数：位数多的就大。位数相同再从最高位比。</div>
+      </div>
+      <div class="tool"><div class="tt">≈ 近似数（满 5 进 1）</div>
+        <div class="row">
+          <input type="number" id="aV" value="2385" min="0" max="9999">
+          <select id="aP"><option value="10">保留到十位</option><option value="100" selected>保留到百位</option><option value="1000">保留到千位</option></select>
+        </div>
+        <div class="readout"><div class="big num" id="aAns">—</div><div class="sub" id="aSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 四 万以内的加法和减法 -->
+<section class="lv" id="u4" style="--lc:var(--grape)">
+  <div class="lv-head"><div class="lv-badge">四</div><h2>万以内的加法和减法</h2><span class="tag">竖式一步步</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>口算：整百整千</h4>
+      <p class="say"><b>把「百」「千」当单位数着算</b>：<br>300 + 400 → 3 个百 + 4 个百 = <b>7 个百 = 700</b><br>和 3+4=7 一样，后面添两个 0。</p>
+
+      <h4 class="sub"><span class="n">2</span>估算</h4>
+      <p class="say">把数看成<b>最接近的整百</b>再算：<br>298 + 403 ≈ 300 + 400 = <b>700</b><br>题里有「大约」「够不够」就用估算，写 <b>≈</b>。</p>
+
+      <h4 class="sub"><span class="n">3</span>竖式两条硬规矩</h4>
+      <p class="say">① <b>相同数位对齐</b>（末位对齐）<br>② <b>从个位算起</b></p>
+
+      <h4 class="sub"><span class="n">4</span>进位加法</h4>
+      <p class="say"><b>365 + 287</b>：<br>个位 5+7=12 → 写 2，<b>进 1</b><br>十位 6+8=14，<b>再加进位的 1 = 15</b> → 写 5，<b>再进 1</b><br>百位 3+2=5，<b>加进位 1 = 6</b> → <b>652</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>连续进位是头号丢分点。</strong>每一位算完都要问：<b>头顶有没有小 1？</b>加进去之后立刻划掉，免得加两次。</div></div>
+
+      <h4 class="sub"><span class="n">5</span>退位减法</h4>
+      <p class="say"><b>502 − 268</b>：<br>个位 2 不够减 8 → 向十位借，但<b>十位是 0，借不出来</b> → 得<b>再向百位借</b><br>百位 5 借 1 给十位，十位变 10，再借 1 给个位 → 12−8=4；十位剩 9，9−6=3；百位剩 4，4−2=2 → <b>234</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>中间有 0 的连续退位最难。</strong>0 借不出来就<b>往前一位借</b>。借完立刻打点，算那一位时记得少 1。</div></div>
+
+      <h4 class="sub"><span class="n">6</span>验算</h4>
+      <p class="say"><b>加法</b>：交换两个数再加一遍<br><b>减法</b>：差 ＋ 减数 = 被减数？<br>10 秒钟，救回一分。</p>
+      <div class="kj">末位<span>对齐</span>　从<span>个位</span>算起<br>满十<span>进一</span>（记得加，用完划掉）<br>不够<span>借一</span>当十（0 就往前借）</div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">✏️ 竖式演示（4 种类型）</div>
+        <div class="row">
+          <button class="btn sm" data-k="plain">不进位</button>
+          <button class="btn sm" data-k="carry">连续进位</button>
+          <button class="btn sm" data-k="borrow">退位减</button>
+          <button class="btn sm" data-k="zero">中间有 0 退位</button>
+        </div>
+        <div style="display:grid;place-items:center"><div class="vert"><div class="vgrid" id="aG" aria-live="polite"></div></div></div>
+        <div class="row" style="margin-top:12px;justify-content:center">
+          <button class="btn pri" id="aStep">下一步 →</button>
+          <button class="btn" id="aAuto">⏩ 自动演示</button>
+        </div>
+        <div class="stepnote" id="aN">点「下一步」，看数字一位一位算出来。</div>
+      </div>
+      <div class="tool"><div class="tt">🧮 口算整百整千</div>
+        <div class="row"><button class="btn pri" id="oGo">出一道口算</button><button class="btn" id="oShow">看想法</button></div>
+        <div class="readout"><div class="big num" id="oQ">—</div><div class="sub" id="oA">点「出一道口算」</div></div>
+      </div>
+      <div class="tool"><div class="tt">≈ 估算</div>
+        <div class="row">
+          <input type="number" id="gA" value="298" min="1" max="9999" style="width:96px">
+          <select id="gOp"><option value="+">＋</option><option value="-">－</option></select>
+          <input type="number" id="gB" value="403" min="1" max="9999" style="width:96px">
+        </div>
+        <div class="readout"><div class="big num" id="gAns2">—</div><div class="sub" id="gSub2">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 实践 数学连环画 -->
+<section class="lv sx" id="s2" style="--lc:var(--yellow)">
+  <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">数学连环画</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">把题画成故事</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>这个活动在练什么</h4>
+      <p class="say">把一道数学题<b>画成几幅连着的图</b>，配上文字，讲成一个故事。<br>练的是<b>把文字变成画面</b> —— 会画图的孩子，应用题就不容易读错。</p>
+
+      <h4 class="sub"><span class="n">2</span>四格的标准结构</h4>
+      <table class="tb"><tr><th>格</th><th>画什么</th></tr>
+      <tr><td>第 1 格</td><td><b>开头</b>：一共有多少（已知条件）</td></tr>
+      <tr><td>第 2 格</td><td><b>发生了什么</b>：分掉、买来、用掉</td></tr>
+      <tr><td>第 3 格</td><td><b>算一算</b>：写出算式</td></tr>
+      <tr><td>第 4 格</td><td><b>结果</b>：答句，带单位</td></tr></table>
+
+      <h4 class="sub"><span class="n">3</span>画图的三个诀窍</h4>
+      <p class="say">① <b>一份圈一个框</b> —— 除法题把每份圈起来<br>② <b>多出来的画在外面</b> —— 余数、相差数要看得见<br>③ <b>数字写在图上</b> —— 别只画不标</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>这不是美术课。</strong>画得像不像不重要，<b>数量关系看得清</b>才重要。用圆圈、方块、小棒都行。</div></div>
+
+      <h4 class="sub"><span class="n">4</span>反过来也要会</h4>
+      <p class="say"><b>看图编题</b>也是常考题型：给你一幅图，让你说出这是什么问题、算式是什么。<br>诀窍：先找<b>一份是几</b>，再看<b>有几份</b>，最后看<b>问什么</b>。</p>
+      <div class="kj">一份圈一<span>框</span>，多的画在<span>外面</span><br>数字要<span>标</span>在图上<br>画得清比画得<span>像</span>重要</div>
+    </div>
+    <div class="play">
+      <div class="row"><span class="lbl">选一道题，看它的四格连环画</span></div>
+      <div class="row">
+        <button class="btn sm pri" data-s="0">有余数除法</button>
+        <button class="btn sm" data-s="1">乘法</button>
+        <button class="btn sm" data-s="2">两步问题</button>
+      </div>
+      <div class="readout" style="margin-bottom:10px"><div class="big" style="font-size:17px;line-height:1.5" id="sQ">—</div></div>
+      <div class="strip" id="strip"></div>
+      <div class="stepnote" id="sNote">—</div>
+      <div class="tool"><div class="tt">🔄 看图编题</div>
+        <div class="row"><button class="btn pri" id="rvGo">出一幅图</button><button class="btn" id="rvShow">看答案</button></div>
+        <div class="readout"><div class="big" style="font-size:26px" id="rvPic">—</div><div class="sub" id="rvQ">点「出一幅图」</div></div>
+        <div class="stepnote" id="rvA">先找「一份是几」，再看「有几份」。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pits" id="pits">
+  <h2>⚠️ 二下最爱扣分的 12 个坑</h2>
+  <div class="pitlist">
+    <div class="pit"><h3>时针「快到」当成「到」</h3><p>3时55分不是4时55分。<b>时针刚过谁就是几时。</b></p></div>
+    <div class="pit"><h3>余数比除数大</h3><p>13÷4=2…5 错。<b>余数一定比除数小。</b></p></div>
+    <div class="pit"><h3>验算忘了加余数</h3><p>商×除数<b>＋余数</b>=被除数。</p></div>
+    <div class="pit"><h3>进一法忘了加 1</h3><p>剩的人也要船。<b>看余下的还要不要。</b></p></div>
+    <div class="pit"><h3>「倍」后面加单位</h3><p>只能写「3 倍」。<b>倍是关系不是数量。</b></p></div>
+    <div class="pit"><h3>两步题漏第一步</h3><p>先算出来再算第二步。<b>别跳步。</b></p></div>
+    <div class="pit"><h3>三千零五写成 305</h3><p>是 <b>3005</b>。<b>几千就是四位数。</b></p></div>
+    <div class="pit"><h3>末尾的 0 也读出来</h3><p>3500 读三千五百。<b>末尾 0 不读。</b></p></div>
+    <div class="pit"><h3>中间连续 0 读两个</h3><p>3005 读三千零五。<b>只读一个零。</b></p></div>
+    <div class="pit"><h3>比大小不数位数</h3><p>998 &lt; 1002。<b>先数位数。</b></p></div>
+    <div class="pit"><h3>进位的 1 忘了加</h3><p>连续进位最容易漏。<b>算完看头顶。</b></p></div>
+    <div class="pit"><h3>0 上面借不出来</h3><p>十位是 0 就<b>往百位借</b>。借完打点。</p></div>
+  </div>
+</section>
+
+<section class="quiz drill" id="drill">
+  <h2>🕳️ 易错题特训（18 道）</h2>
+  <div class="qbody" id="dbody"></div>
+</section>
+
+<section class="quiz" id="quiz">
+  <h2>🏆 五 复习与关联 —— 期末大挑战（15 题）</h2>
+  <div class="qbody" id="qbody"></div>
+</section>
+
+<footer>
+  单元与页码按人教社电子课本《数学·二年级下册》目录核对 · 2026 年秋季在用版本<br>
+  时间在哪里(1) / 一 有余数的除法(10) / 二 数量间的乘除关系(24) / 三 万以内数的认识(40) /<br>
+  四 万以内的加法和减法(63) / 数学连环画(83) / 五 复习与关联(87)
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+const NS="http://www.w3.org/2000/svg";
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const CN=["零","一","二","三","四","五","六","七","八","九"];
+const p2=v=>String(v).padStart(2,"0");
+
+/* 万以内读数 */
+function readNum(n){
+  if(n===0) return "零";
+  const s=String(n), L=s.length;
+  const units=["","十","百","千"];
+  let out="", zero=false;
+  for(let i=0;i<L;i++){
+    const d=+s[i], u=units[L-1-i];
+    if(d===0){ zero=true; }
+    else{
+      if(zero && out) out+="零";
+      zero=false;
+      out += (d===1 && u==="十" && L-1-i===1 && i===0) ? "十" : CN[d]+u;
+    }
+  }
+  return out;
+}
+
+/* ===== 实践 时间在哪里 ===== */
+(function(){
+  const svg=$("#clk");
+  let mins=520;
+  function build(){
+    svg.innerHTML="";
+    svg.appendChild(mk("circle",{cx:100,cy:100,r:94,fill:"var(--card)",stroke:"var(--ink)","stroke-width":5}));
+    for(let i=0;i<60;i++){
+      const big=i%5===0, a=i*6*Math.PI/180;
+      const r1=big?76:81, r2=87;
+      svg.appendChild(mk("line",{x1:100+r1*Math.sin(a),y1:100-r1*Math.cos(a),
+        x2:100+r2*Math.sin(a),y2:100-r2*Math.cos(a),stroke:"var(--ink)",
+        "stroke-width":big?3.4:1.3,"stroke-linecap":"round",opacity:big?1:.5}));
+    }
+    for(let n=1;n<=12;n++){
+      const a=n*30*Math.PI/180;
+      const t=mk("text",{x:100+62*Math.sin(a),y:100-62*Math.cos(a)+6.5,"text-anchor":"middle",
+        fill:"var(--ink)","font-size":17,"font-family":"Fredoka, sans-serif","font-weight":600});
+      t.textContent=n; svg.appendChild(t);
+    }
+    svg.appendChild(mk("line",{id:"hh",x1:100,y1:100,x2:100,y2:55,stroke:"var(--ink)","stroke-width":8,"stroke-linecap":"round"}));
+    svg.appendChild(mk("line",{id:"mh",x1:100,y1:100,x2:100,y2:32,stroke:"var(--sky)","stroke-width":5.5,"stroke-linecap":"round"}));
+    svg.appendChild(mk("circle",{cx:100,cy:100,r:6,fill:"var(--ink)"}));
+  }
+  function render(){
+    const h=Math.floor(mins/60), m=mins%60;
+    $("#hh").setAttribute("transform","rotate("+((h%12)*30+m*0.5)+" 100 100)");
+    $("#mh").setAttribute("transform","rotate("+(m*6)+" 100 100)");
+    $("#digi").textContent=p2(h)+":"+p2(m);
+    $("#cnT").textContent=h+" 时 "+m+" 分";
+    const h12=h%12===0?12:h%12;
+    let s=(h<12?"上午":"下午")+" "+h12+" 点";
+    if(m===0) s+="整"; else if(m===30) s+="半"; else s+=" "+m+" 分";
+    $("#cnS").textContent="也就是「"+s+"」";
+  }
+  $("#tR").addEventListener("input",e=>{mins=+e.target.value;render();});
+  $("#tQ").addEventListener("click",()=>{
+    const h=1+Math.floor(Math.random()*12), g=Math.floor(Math.random()*12);
+    mins=(h%24)*60+g*5; $("#tR").value=mins; render();
+    const m=g*5;
+    $("#tN").innerHTML="👀 先自己读一遍。提示：分针指着 <b>"+(g||12)+"</b> 这个大格，"+(g||12)+" × 5 = <b>"+m+"</b> 分。"+
+      (m>=50?"　⚠️ 时针快到下一个数了，但<b>还没过</b>，所以是 "+h+" 时。":"");
+  });
+  let es=590, et=620;
+  function eR(){
+    $("#eS").textContent=p2(Math.floor(es/60))+":"+p2(es%60);
+    $("#eT").textContent=p2(Math.floor(et/60))+":"+p2(et%60);
+    const d=et-es;
+    if(d<=0){ $("#eAns").textContent="结束要晚于开始"; $("#eSub").textContent="把「到」调大一些"; return; }
+    $("#eAns").textContent="经过 "+(d>=60?Math.floor(d/60)+" 时 "+(d%60)+" 分":d+" 分钟");
+    const sh=Math.floor(es/60), th=Math.floor(et/60);
+    $("#eSub").innerHTML = sh===th
+      ? "同一个小时内，直接减：<b>"+(et%60)+" − "+(es%60)+" = "+d+" 分</b>"
+      : "跨小时要<b>拆开算</b>：先到 "+th+" 时是 <b>"+(60-es%60)+"</b> 分，再过 <b>"+(et%60)+"</b> 分，合起来 <b>"+d+"</b> 分";
+  }
+  document.querySelectorAll("[data-e]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.e;
+    if(k==="s+"&&es<1430)es+=5; if(k==="s-"&&es>0)es-=5;
+    if(k==="t+"&&et<1435)et+=5; if(k==="t-"&&et>5)et-=5;
+    eR();
+  }));
+  build(); render(); eR();
+})();
+
+/* ===== 一 有余数的除法 ===== */
+(function(){
+  let T=13,K=4;
+  function render(){
+    $("#rT").textContent=T; $("#rK").textContent=K;
+    const q=Math.floor(T/K), r=T%K;
+    const box=$("#remBox"); box.innerHTML="";
+    for(let g=0;g<q;g++){
+      const d=el("div","grp");
+      d.style.gridTemplateColumns="repeat("+Math.min(K,4)+", 20px)";
+      for(let i=0;i<K;i++) d.appendChild(el("i"));
+      box.appendChild(d);
+    }
+    if(r>0){
+      const d=el("div","left");
+      for(let i=0;i<r;i++) d.appendChild(el("i"));
+      const t=el("span"); t.className="lbl"; t.textContent="余 "+r; d.appendChild(t);
+      box.appendChild(d);
+    }
+    $("#rAns").textContent=T+" ÷ "+K+" = "+q+(r?" …… "+r:"");
+    $("#rSub").textContent = r ? ("装满 "+q+" 份，还剩 "+r+" 个") : ("正好装满 "+q+" 份，没有余数");
+    $("#rNote").innerHTML = (r
+      ? "红框里是<b>余数 "+r+"</b> —— 它<b>比除数 "+K+" 小</b>，所以不能再分了 ✔"
+      : "刚好分完，余数是 0。")+
+      "<br>验算：<b>"+q+" × "+K+(r?" + "+r:"")+" = "+(q*K+r)+"</b>"+((q*K+r)===T?" ＝ 被除数 ✔":"");
+  }
+  document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.r;
+    if(k==="t+"&&T<40)T++; if(k==="t-"&&T>2)T--;
+    if(k==="k+"&&K<9)K++; if(k==="k-"&&K>2)K--;
+    render();
+  }));
+  // 竖式
+  let va=13,vb=4,vs=0;
+  function vGen(){
+    vb=3+Math.floor(Math.random()*6);
+    va=vb*(2+Math.floor(Math.random()*8))+1+Math.floor(Math.random()*(vb-1));
+    vs=0; vR();
+  }
+  function vR(){
+    const q=Math.floor(va/vb), r=va%vb, sub=q*vb;
+    const g=$("#vG"); g.innerHTML="";
+    const n=String(va).length, U=n+2;
+    g.style.gridTemplateColumns="repeat("+U+", 1.15em)";
+    const put=(t,c,col,row)=>{const s=el("span",c||"");s.textContent=t;s.style.gridColumn=col;s.style.gridRow=row;g.appendChild(s);};
+    // 商
+    String(q).split("").forEach((d,i)=>put(vs>=1?d:"·",vs>=1?"hot":"hidden",U-String(q).length+1+i,1));
+    const line=el("div"); line.style.gridColumn="3 / span "+n; line.style.gridRow="2";
+    line.style.height="3px"; line.style.background="var(--ink)"; line.style.alignSelf="start"; g.appendChild(line);
+    put(vb,"",1,3); put(")","",2,3);
+    String(va).split("").forEach((d,i)=>put(d,"",3+i,3));
+    if(vs>=2) String(sub).split("").forEach((d,i)=>put(d,"hot",U-String(sub).length+1+i,4));
+    if(vs>=2){
+      const b2=el("div"); b2.style.gridColumn="3 / span "+n; b2.style.gridRow="5";
+      b2.style.height="2px"; b2.style.background="var(--ink)"; g.appendChild(b2);
+    }
+    if(vs>=3) String(r).split("").forEach((d,i)=>put(d,"hot",U-String(r).length+1+i,6));
+    const msg=[
+      "题目：<b>"+va+" ÷ "+vb+"</b>　第一步：<b>试商</b> —— 想「"+CN[vb]+"几最接近 "+va+"，又不超过」。",
+      "商是 <b>"+q+"</b>（因为 "+q+"×"+vb+"="+sub+" ≤ "+va+"，而 "+(q+1)+"×"+vb+"="+((q+1)*vb)+" 就超了）。",
+      "第二步：<b>乘</b> —— "+q+" × "+vb+" = <b>"+sub+"</b>，写在下面。",
+      "第三步：<b>减</b> —— "+va+" − "+sub+" = <b>"+r+"</b>。第四步：<b>比</b> —— "+r+" &lt; "+vb+" ✔<br>"+
+      "答案 <b>"+va+" ÷ "+vb+" = "+q+" …… "+r+"</b>　验算："+q+"×"+vb+"+"+r+" = "+(q*vb+r)+" ✔"
+    ];
+    $("#vN").innerHTML=msg[Math.min(vs,3)];
+  }
+  $("#vStep").addEventListener("click",()=>{vs=vs>=3?0:vs+1;vR();});
+  $("#vNew").addEventListener("click",vGen);
+  // 余数范围
+  let gd=5;
+  function gR(){
+    $("#gD").textContent=gd;
+    const list=[]; for(let i=1;i<gd;i++) list.push(i);
+    $("#gAns").textContent="余数最大是 "+(gd-1);
+    $("#gSub").innerHTML="除数是 <b>"+gd+"</b> → 余数可能是 <b>"+list.join("、")+"</b>，<b>最大 "+(gd-1)+"</b>。"+
+      "<br>反过来：余数是 "+(gd-1)+" 的话，除数<b>至少</b>是 "+gd+"。";
+  }
+  document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.g==="+"&&gd<9)gd++; if(b.dataset.g==="-"&&gd>2)gd--; gR();
+  }));
+  // 进一去尾
+  let pt=23,pk=4;
+  function pR(){
+    $("#pT").textContent=pt; $("#pK").textContent=pk;
+    const q=Math.floor(pt/pk), r=pt%pk;
+    $("#pAns").textContent=pt+" ÷ "+pk+" = "+q+(r?" …… "+r:"");
+    $("#pSub").innerHTML= r
+      ? "进一法答 <b>"+(q+1)+"</b>　·　去尾法答 <b>"+q+"</b>"
+      : "正好分完，两种答案都是 <b>"+q+"</b>";
+    $("#pNote").innerHTML= r
+      ? "同一个算式，问法不同答案不同：<br>🚣「"+pt+" 人划船，每船 "+pk+" 人，<b>至少</b>几条船？」→ 剩的 "+r+" 人<b>也要船</b> → <b>"+(q+1)+" 条</b>（进一法）<br>"+
+        "🖊️「"+pt+" 元买 "+pk+" 元一支的笔，<b>最多</b>几支？」→ 剩 "+r+" 元<b>不够买</b> → <b>"+q+" 支</b>（去尾法）<br>"+
+        "<b>看余下的还要不要，决定加不加 1。</b>"
+      : "刚好分完，没有余数，就不用纠结进一还是去尾了。把「一共」调一下试试。";
+  }
+  document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.p;
+    if(k==="t+"&&pt<60)pt++; if(k==="t-"&&pt>3)pt--;
+    if(k==="k+"&&pk<9)pk++; if(k==="k-"&&pk>2)pk--;
+    pR();
+  }));
+  render(); vGen(); gR(); pR();
+})();
+
+/* ===== 二 乘除关系 ===== */
+(function(){
+  let a=6,b=4,ask=0;
+  function render(){
+    $("#tA").textContent=a; $("#tB").textContent=b;
+    const tot=a*b;
+    const box=$("#triBox"); box.innerHTML="";
+    [["每份数",a,"a"],["份数",b,"b"],["总数",tot,"c"]].forEach(([nm,v,c])=>{
+      const r=el("div","trow");
+      const l=el("span"); l.className="lbl"; l.style.width="4.6em"; l.textContent=nm; r.appendChild(l);
+      const g=el("span","tg "+c); g.textContent=v; r.appendChild(g);
+      box.appendChild(r);
+    });
+    const q=[
+      ["求总数","每份 × 份数",a+" × "+b+" = "+tot,"求总数用<b>乘法</b>"],
+      ["求每份","总数 ÷ 份数",tot+" ÷ "+b+" = "+a,"已知份数求每份，用<b>除法</b>"],
+      ["求份数","总数 ÷ 每份",tot+" ÷ "+a+" = "+b,"已知每份求份数，用<b>除法</b>"]
+    ][ask];
+    $("#tAns").textContent=q[2];
+    $("#tSub").innerHTML=q[0]+"：<b>"+q[1]+"</b>　—— "+q[3];
+  }
+  document.querySelectorAll("[data-t]").forEach(x=>x.addEventListener("click",()=>{
+    const k=x.dataset.t;
+    if(k==="a+"&&a<9)a++; if(k==="a-"&&a>1)a--;
+    if(k==="b+"&&b<9)b++; if(k==="b-"&&b>1)b--;
+    render();
+  }));
+  document.querySelectorAll("[data-ask]").forEach(x=>x.addEventListener("click",()=>{ask=+x.dataset.ask;render();}));
+  const JQ=[
+    {t:"每盒装 6 支笔，买 4 盒，一共多少支？",op:"mul",e:"一份是 6 支，有 4 份 → 6×4=24 支。求总数用乘法。"},
+    {t:"24 支笔平均分给 4 人，每人几支？",op:"div",e:"总数 24，份数 4 → 24÷4=6 支。求每份用除法。"},
+    {t:"24 支笔每人分 6 支，能分给几人？",op:"div",e:"总数 24，每份 6 → 24÷6=4 人。求份数用除法。"},
+    {t:"每排 8 个座位，有 5 排，一共多少座位？",op:"mul",e:"8×5=40 个。求总数用乘法。"},
+    {t:"42 本书平均放 6 层，每层几本？",op:"div",e:"42÷6=7 本。求每份用除法。"},
+    {t:"小明每天读 5 页，7 天读多少页？",op:"mul",e:"5×7=35 页。求总数用乘法。"}
+  ];
+  let cur=null;
+  $("#jGo").addEventListener("click",()=>{
+    cur=JQ[Math.floor(Math.random()*JQ.length)];
+    $("#jQ").textContent=cur.t; $("#jFb").textContent="先找「一份是几」，再判断。";
+  });
+  document.querySelectorAll("[data-j]").forEach(x=>x.addEventListener("click",()=>{
+    if(!cur){$("#jFb").textContent="先点「出一道题」。";return;}
+    const ok=x.dataset.j===cur.op;
+    $("#jFb").innerHTML=(ok?"✅ 对了！":"❌ 不对，应该用<b>"+(cur.op==="mul"?"乘法":"除法")+"</b>。")+" "+cur.e;
+    cur=null;
+  }));
+  let ba=4,bk=3;
+  function bR(){
+    $("#bA").textContent=ba; $("#bK").textContent=bk;
+    const big=ba*bk;
+    const box=$("#bBars"); box.innerHTML="";
+    [["小明",ba,"a"],["小红",big,"b"]].forEach(([nm,v,c])=>{
+      const r=el("div","trow");
+      const l=el("span"); l.className="lbl"; l.style.width="3em"; l.textContent=nm; r.appendChild(l);
+      for(let i=0;i<Math.min(v,18);i++){const d=el("span","tg "+c);d.style.padding="2px 5px";d.textContent="●";r.appendChild(d);}
+      box.appendChild(r);
+    });
+    $("#bAns").textContent=ba+" × "+bk+" = "+big;
+    $("#bSub").innerHTML="求<b>几倍是多少</b> → 乘法，答「<b>"+big+" 个</b>」。<br>"+
+      "反过来「小红是小明的几倍」→ 除法 "+big+" ÷ "+ba+" = <b>"+bk+" 倍</b>（<b>倍后面不加单位</b>）。";
+  }
+  document.querySelectorAll("[data-b]").forEach(x=>x.addEventListener("click",()=>{
+    const k=x.dataset.b;
+    if(k==="a+"&&ba<6)ba++; if(k==="a-"&&ba>1)ba--;
+    if(k==="k+"&&bk<5)bk++; if(k==="k-"&&bk>1)bk--;
+    bR();
+  }));
+  let wa=6,wb=4,wc=5;
+  function wR(){
+    $("#wA").textContent=wa; $("#wB").textContent=wb; $("#wC").textContent=wc;
+    const tot=wa*wb, left=tot-wc;
+    $("#wAns").textContent=wa+" × "+wb+" = "+tot+"，"+tot+" − "+wc+" = "+(left<0?0:left);
+    $("#wSub").innerHTML= left<0
+      ? "用掉的比总数还多，把「用掉」调小一点。"
+      : "① 先<b>乘</b>：一共 <b>"+tot+"</b> 支　② 再<b>减</b>：还剩 <b>"+left+"</b> 支<br><b>第一步的结果要记住，别跳步。</b>";
+  }
+  document.querySelectorAll("[data-w]").forEach(x=>x.addEventListener("click",()=>{
+    const k=x.dataset.w;
+    if(k==="a+"&&wa<9)wa++; if(k==="a-"&&wa>1)wa--;
+    if(k==="b+"&&wb<9)wb++; if(k==="b-"&&wb>1)wb--;
+    if(k==="c+"&&wc<50)wc++; if(k==="c-"&&wc>0)wc--;
+    wR();
+  }));
+  render(); bR(); wR();
+})();
+
+/* ===== 三 万以内数 ===== */
+(function(){
+  let n=2385;
+  function render(){
+    $("#nV").textContent=n; $("#nBig").textContent=n;
+    const k=Math.floor(n/1000), h=Math.floor(n/100)%10, t=Math.floor(n/10)%10, o=n%10;
+    [["#vK",k],["#vH",h],["#vT",t],["#vO",o]].forEach(([id,v])=>$(id).textContent=v);
+    [["#rodK",k],["#rodH",h],["#rodT",t],["#rodO",o]].forEach(([id,v])=>{
+      const box=$(id); box.innerHTML="";
+      for(let i=0;i<9;i++){const b=el("i"); if(i<v)b.className="on"; box.appendChild(b);}
+    });
+    $("#nRead").textContent="读作「"+readNum(n)+"」";
+    const s=String(n);
+    let why="";
+    if(/0/.test(s)){
+      const mid=s.slice(1,-1), tail=/0+$/.test(s);
+      if(tail && /0/.test(mid.replace(/0+$/,""))) why="中间的 0 <b>要读</b>，末尾的 0 <b>不读</b>。";
+      else if(tail) why="<b>末尾的 0 不读</b>。";
+      else why="中间连续几个 0，<b>只读一个「零」</b>。";
+    }else why="没有 0，每一位照着读。";
+    $("#nNote").innerHTML="<b>"+n+"</b> = "+k+" 个千 + "+h+" 个百 + "+t+" 个十 + "+o+" 个一<br>"+
+      why+"<br>写数时：<b>"+readNum(n)+"</b> → 听出是「"+(String(n).length)+" 位数」，中间空位<b>用 0 占位</b>。";
+  }
+  document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>{
+    const v=n+(+b.dataset.n);
+    if(v>=1&&v<=9999) n=v;
+    render();
+  }));
+  document.querySelectorAll("[data-z]").forEach(b=>b.addEventListener("click",()=>{n=+b.dataset.z;render();}));
+  // 比大小
+  let ca=998,cb=1002,cdone=false;
+  function cNeu(){$("#cA").textContent=ca;$("#cB").textContent=cb;$("#cS").textContent="?";
+    $("#cS").style.color="var(--line)";cdone=false;
+    $("#cN").textContent="先数位数：位数多的就大。位数相同再从最高位比。";}
+  document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{
+    if(cdone)return;
+    const pick=b.textContent.trim(), right=ca>cb?">":"<";
+    $("#cS").textContent=right;
+    $("#cS").style.color= pick===right?"var(--ok)":"var(--bad)";
+    cdone=true;
+    const la=String(ca).length, lb=String(cb).length;
+    const why = la!==lb
+      ? "<b>"+ca+"</b> 是 "+la+" 位数，<b>"+cb+"</b> 是 "+lb+" 位数 → <b>位数多的大</b>。"
+      : "位数相同（都是 "+la+" 位），<b>从最高位一位一位比</b>。";
+    $("#cN").innerHTML=(pick===right?"✅ 对了！":"❌ 应该是 <b>"+right+"</b>。")+" "+ca+" "+right+" "+cb+"　"+why;
+  }));
+  $("#cNew").addEventListener("click",()=>{
+    const kinds=Math.random();
+    if(kinds<0.5){ ca=900+Math.floor(Math.random()*99); cb=1000+Math.floor(Math.random()*99); }
+    else { ca=1000+Math.floor(Math.random()*8999); cb=1000+Math.floor(Math.random()*8999); }
+    if(ca===cb) cb++;
+    if(Math.random()<0.5){const t=ca;ca=cb;cb=t;}
+    cNeu();
+  });
+  // 近似数
+  function aR(){
+    const v=Math.max(0,Math.min(9999,parseInt($("#aV").value,10)||0));
+    const p=+$("#aP").value;
+    const look=Math.floor(v/(p/10))%10;
+    const base=Math.floor(v/p)*p;
+    const res=look>=5?base+p:base;
+    $("#aAns").textContent=v+" ≈ "+res;
+    const nm={10:"十位",100:"百位",1000:"千位"}[p];
+    const nm2={10:"个位",100:"十位",1000:"百位"}[p];
+    $("#aSub").innerHTML="保留到<b>"+nm+"</b> → 看它后面的<b>"+nm2+"</b>，那一位是 <b>"+look+"</b> → "+
+      (look>=5?"<b>满 5 进 1</b>":"<b>不满 5 舍去</b>")+" → <b>"+res+"</b>　（用 ≈ 不用 =）";
+  }
+  $("#aV").addEventListener("input",aR); $("#aP").addEventListener("change",aR);
+  render(); cNeu(); aR();
+})();
+
+/* ===== 四 万以内加减法 ===== */
+(function(){
+  let A=365,B=287,op="+",st=0,auto=null;
+  function setK(k){
+    if(k==="plain"){A=234;B=142;op="+";}
+    else if(k==="carry"){A=365;B=287;op="+";}
+    else if(k==="borrow"){A=632;B=248;op="-";}
+    else if(k==="zero"){A=502;B=268;op="-";}
+    st=0; render();
+  }
+  function steps(){
+    const ad=String(A).padStart(3,"0").split("").map(Number).reverse();
+    const bd=String(B).padStart(3,"0").split("").map(Number).reverse();
+    const out=[];
+    if(op==="+"){
+      let c=0;
+      for(let i=0;i<3;i++){
+        const s=ad[i]+bd[i]+c;
+        out.push({i,a:ad[i],b:bd[i],cin:c,tot:s,w:s%10,cout:s>=10?1:0});
+        c=s>=10?1:0;
+      }
+      if(c) out.push({i:3,last:true,w:1});
+    }else{
+      const aa=ad.slice(); let br=0;
+      for(let i=0;i<3;i++){
+        let top=aa[i]-br, need=0;
+        if(top<bd[i]){ top+=10; need=1; }
+        out.push({i,a:ad[i],b:bd[i],bin:br,top:top,w:top-bd[i],bout:need});
+        br=need;
+      }
+    }
+    return out;
+  }
+  function render(){
+    const res = op==="+" ? A+B : A-B;
+    const st2=steps();
+    const g=$("#aG"); g.innerHTML="";
+    const cols=Math.max(3,String(res).length), U=cols+1;
+    g.style.gridTemplateColumns="repeat("+U+", 1.15em)";
+    const put=(t,c,col,row)=>{const s=el("span",c||"");s.textContent=t;s.style.gridColumn=col;s.style.gridRow=row;g.appendChild(s);};
+    st2.forEach(s=>{
+      if(s.last) return;
+      const mark = op==="+" ? (s.cout?"¹":"") : (s.bout?"·":"");
+      if(mark && st>s.i && s.i<2) put(mark,"car",U-s.i-1,1);
+    });
+    String(A).padStart(3," ").trim().split("").forEach((d,i,arr)=>put(d,"",U-(arr.length-1-i),2));
+    put(op==="+"?"+":"−","",U-3,3);
+    String(B).padStart(3," ").trim().split("").forEach((d,i,arr)=>put(d,"",U-(arr.length-1-i),3));
+    const line=el("div"); line.style.gridColumn="1 / -1"; line.style.gridRow="4";
+    line.style.height="3px"; line.style.background="var(--ink)"; line.style.alignSelf="start"; g.appendChild(line);
+    const rs=String(res);
+    for(let i=0;i<rs.length;i++){
+      const posFromRight=rs.length-1-i;
+      const shown = st>posFromRight;
+      put(shown?rs[i]:"?", shown?(st===posFromRight+1?"hot":""):"hidden", U-posFromRight, 5);
+    }
+    const names=["个位","十位","百位","千位"];
+    if(st===0){
+      $("#aN").innerHTML="题目：<b>"+A+" "+(op==="+"?"+":"−")+" "+B+"</b><br>先<b>末位对齐</b>，然后<b>从个位（右边）</b>开始算。";
+    }else if(st<=st2.length){
+      const s=st2[st-1];
+      if(s.last){ $("#aN").innerHTML="最后把进位的 <b>1</b> 写在最前面 → <b>"+res+"</b>"; }
+      else if(op==="+"){
+        $("#aN").innerHTML="<b>"+names[s.i]+"</b>："+s.a+" + "+s.b+(s.cin?" + <b>进位 1</b>":"")+" = "+s.tot+
+          (s.cout?"　→ 满十！写 <b>"+s.w+"</b>，<b>进 1</b> 到"+names[s.i+1]:"　→ 写 <b>"+s.w+"</b>")+
+          (s.cin?"<br>⚠️ <b>进位的 1 千万别忘了加</b>。":"");
+      }else{
+        $("#aN").innerHTML="<b>"+names[s.i]+"</b>："+s.a+(s.bin?"（被借走 1，剩 "+(s.a-s.bin)+"）":"")+" − "+s.b+
+          (s.bout?"　→ 不够减！向"+names[s.i+1]+"<b>借 1 当 10</b> → "+s.top+" − "+s.b+" = <b>"+s.w+"</b>":"　→ <b>"+s.w+"</b>")+
+          (s.bout&&s.i===1&&String(A)[0]!=="0"?"":"")+
+          (s.bin?"<br>⚠️ <b>借了必须还</b>，这一位要少 1。":"")+
+          (s.bout&&Math.floor(A/Math.pow(10,s.i+1))%10===0?"<br>🔴 <b>上一位是 0，借不出来 → 得再往前一位借！</b>":"");
+      }
+    }else{
+      $("#aN").innerHTML="✅ <b>"+A+" "+(op==="+"?"+":"−")+" "+B+" = "+res+"</b><br>验算："+
+        (op==="+" ? B+" + "+A+" = "+res+" ✔" : res+" + "+B+" = "+A+" ✔");
+    }
+  }
+  function next(){ const m=steps().length; st = st>m ? 0 : st+1; render(); }
+  $("#aStep").addEventListener("click",()=>{if(auto){clearInterval(auto);auto=null;$("#aAuto").textContent="⏩ 自动演示";}next();});
+  $("#aAuto").addEventListener("click",e=>{
+    if(auto){clearInterval(auto);auto=null;e.target.textContent="⏩ 自动演示";return;}
+    st=0;render();e.target.textContent="⏸ 暂停";
+    auto=setInterval(()=>{ if(st>steps().length){clearInterval(auto);auto=null;e.target.textContent="⏩ 自动演示";return;} next(); },1500);
+  });
+  document.querySelectorAll("[data-k]").forEach(b=>b.addEventListener("click",()=>{
+    if(auto){clearInterval(auto);auto=null;$("#aAuto").textContent="⏩ 自动演示";}
+    setK(b.dataset.k);
+  }));
+  // 口算
+  let oq=null;
+  $("#oGo").addEventListener("click",()=>{
+    const unit=Math.random()<0.5?100:1000;
+    const x=(1+Math.floor(Math.random()*8)), y=(1+Math.floor(Math.random()*(9-x)));
+    oq={a:x*unit,b:y*unit,unit,x,y};
+    $("#oQ").textContent=oq.a+" + "+oq.b+" = ?";
+    $("#oA").textContent="先自己算，再点「看想法」";
+  });
+  $("#oShow").addEventListener("click",()=>{
+    if(!oq){$("#oA").textContent="先点「出一道口算」。";return;}
+    const nm=oq.unit===100?"百":"千";
+    $("#oQ").textContent=oq.a+" + "+oq.b+" = "+(oq.a+oq.b);
+    $("#oA").innerHTML=oq.x+" 个"+nm+" + "+oq.y+" 个"+nm+" = <b>"+(oq.x+oq.y)+" 个"+nm+"</b> = <b>"+(oq.a+oq.b)+"</b>"+
+      "<br>和 "+oq.x+" + "+oq.y+" = "+(oq.x+oq.y)+" 一样，后面添 "+(oq.unit===100?"两":"三")+" 个 0。";
+  });
+  // 估算
+  function gR2(){
+    const a=Math.max(1,parseInt($("#gA").value,10)||0), b=Math.max(1,parseInt($("#gB").value,10)||0);
+    const op2=$("#gOp").value;
+    const ra=Math.round(a/100)*100, rb=Math.round(b/100)*100;
+    const est=op2==="+"?ra+rb:ra-rb, real=op2==="+"?a+b:a-b;
+    $("#gAns2").textContent=a+" "+(op2==="+"?"+":"−")+" "+b+" ≈ "+est;
+    $("#gSub2").innerHTML="把 <b>"+a+"</b> 看成 <b>"+ra+"</b>，<b>"+b+"</b> 看成 <b>"+rb+"</b> → "+ra+" "+(op2==="+"?"+":"−")+" "+rb+" = <b>"+est+"</b>"+
+      "<br>精确答案是 "+real+"，估算差 "+Math.abs(real-est)+"。<b>估算写 ≈，不写 =。</b>";
+  }
+  ["#gA","#gB"].forEach(s=>$(s).addEventListener("input",gR2));
+  $("#gOp").addEventListener("change",gR2);
+  setK("carry"); gR2();
+})();
+
+/* ===== 实践 数学连环画 ===== */
+(function(){
+  const ST=[
+    {q:"13 块糖，每袋装 4 块，能装几袋？还剩几块？",
+     p:[["🍬".repeat(6)+"…","一共 13 块糖"],["🛍️🛍️🛍️","每袋装 4 块"],["13 ÷ 4 = 3 …… 1","算一算"],["3 袋 余 1 块","答：装 3 袋，还剩 1 块"]],
+     n:"余数 1 画在<b>袋子外面</b>，一眼就看出「没装完」。<b>多出来的一定要画在外面。</b>"},
+    {q:"每盒 6 支笔，买了 4 盒，一共多少支？",
+     p:[["📦📦📦📦","买了 4 盒"],["✏️×6","每盒 6 支"],["6 × 4 = 24","算一算"],["24 支","答：一共 24 支"]],
+     n:"<b>一份圈一个框</b> —— 每个盒子就是一份，4 个盒子就是 4 份。看图就知道用乘法。"},
+    {q:"每盒 6 支，买 4 盒，用掉 5 支，还剩几支？",
+     p:[["📦📦📦📦","买 4 盒，每盒 6 支"],["6×4 = 24","第一步：先算总数"],["24 − 5 = 19","第二步：再减用掉的"],["19 支","答：还剩 19 支"]],
+     n:"两步问题<b>画两格算式</b> —— 第一步的 24 写出来，第二步才不会算错。<b>数字要标在图上。</b>"}
+  ];
+  let idx=0;
+  function render(){
+    const s=ST[idx];
+    $("#sQ").textContent=s.q;
+    const box=$("#strip"); box.innerHTML="";
+    s.p.forEach((p,i)=>{
+      const d=el("div","panel");
+      d.innerHTML='<div class="pn">第 '+(i+1)+' 格</div><div class="pb">'+p[0]+'</div><div class="pt">'+p[1]+'</div>';
+      box.appendChild(d);
+    });
+    $("#sNote").innerHTML=s.n;
+    document.querySelectorAll("[data-s]").forEach((b,i)=>b.classList.toggle("pri",i===idx));
+  }
+  document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{idx=+b.dataset.s;render();}));
+  const RV=[
+    {pic:"🍎🍎🍎 ｜ 🍎🍎🍎 ｜ 🍎🍎🍎",q:"这幅图在说什么？",a:"一份 3 个，有 3 份 → <b>3 × 3 = 9 个</b>（求总数用乘法）"},
+    {pic:"🍬🍬🍬🍬 ｜ 🍬🍬🍬🍬 ｜ 🍬🍬",q:"这幅图在说什么？",a:"每份 4 个，装了 2 满份，<b>还剩 2 个</b> → <b>10 ÷ 4 = 2 …… 2</b>（有余数）"},
+    {pic:"⭐⭐ → ⭐⭐⭐⭐⭐⭐",q:"这幅图在说什么？",a:"小的 2 个，大的 6 个 → <b>6 ÷ 2 = 3 倍</b>（求是几倍用除法，<b>倍不加单位</b>）"}
+  ];
+  let rv=null;
+  $("#rvGo").addEventListener("click",()=>{
+    rv=RV[Math.floor(Math.random()*RV.length)];
+    $("#rvPic").textContent=rv.pic; $("#rvQ").textContent=rv.q;
+    $("#rvA").textContent="先找「一份是几」，再看「有几份」。";
+  });
+  $("#rvShow").addEventListener("click",()=>{
+    if(!rv){$("#rvA").textContent="先点「出一幅图」。";return;}
+    $("#rvA").innerHTML=rv.a;
+  });
+  render();
+})();
+
+/* ===== 出题器 ===== */
+function buildQuiz(mount,QS,opts){
+  const body=document.querySelector(mount);
+  const e2=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+  let done=0,right=0;
+  QS.forEach((item,qi)=>{
+    const d=e2("div","q"),t=e2("div","qt");
+    t.innerHTML=(item.u?'<span class="utag" style="--ut:'+item.u[1]+'">'+item.u[0]+'</span>':"")+"<b>"+(qi+1)+".</b> "+item.q;
+    d.appendChild(t);
+    const os=e2("div","opts"),fb=e2("div","fb"),tp=e2("div","trap");
+    if(item.trap)tp.innerHTML='<span class="tl">🕳️ 坑在哪</span>'+item.trap;
+    item.o.forEach((txt,oi)=>{
+      const b=e2("button","opt");b.type="button";b.textContent=txt;
+      b.addEventListener("click",()=>{
+        if(d.dataset.done)return;
+        d.dataset.done="1";done++;
+        os.querySelectorAll(".opt").forEach((x,ix)=>{x.disabled=true;if(ix===item.a)x.classList.add("right");});
+        if(oi===item.a){right++;fb.innerHTML=opts.okText+(item.e?" "+item.e:"");}
+        else{b.classList.add("wrong");fb.innerHTML=opts.noText+"正确答案是「<b>"+item.o[item.a]+"</b>」"+(item.e?"："+item.e:"");}
+        if(item.trap)tp.classList.add("show");
+        upd();
+      });
+      os.appendChild(b);
+    });
+    d.appendChild(os);d.appendChild(fb);if(item.trap)d.appendChild(tp);
+    body.appendChild(d);
+  });
+  const sc=e2("div","score");body.appendChild(sc);
+  function upd(){sc.innerHTML=opts.label(done,QS.length,right)+(done===QS.length?"　"+opts.tail(right,QS.length):"");}
+  upd();
+}
+const U={s1:["实践 时间","var(--yellow)"],u1:["一 有余数除法","var(--orange)"],u2:["二 乘除关系","var(--mint)"],
+ u3:["三 万以内数","var(--sky)"],u4:["四 万以内加减","var(--grape)"],s2:["实践 连环画","var(--yellow)"]};
+
+buildQuiz("#dbody",[
+ {u:U.s1,q:"时针刚过 3，分针指着 11，现在是几时几分？",o:["3 时 55 分","4 时 55 分"],a:0,
+  trap:"看时针快到 4 就写 4 时。分针指 11 → 11×5 = 55 分；时针<b>刚过 3、还没到 4</b>，所以是 <b>3 时 55 分</b>。口诀：<b>宁可少不可多</b>。"},
+ {u:U.s1,q:"从 <em>9 时 50 分</em> 到 <em>10 时 20 分</em>，经过多长时间？",o:["30 分钟","70 分钟"],a:0,
+  trap:"直接用 20−50 算不出来就乱猜。<b>跨小时要拆开</b>：先到 10 时是 <b>10 分</b>，再过 <b>20 分</b> → 一共 <b>30 分钟</b>。"},
+ {u:U.u1,q:"<em>13 ÷ 4</em> 的结果是？",o:["2 …… 5","3 …… 1"],a:1,
+  trap:"商写小了。余 5 比除数 4 还大 → 还能再分一次。<b>余数一定要比除数小</b>：正确是 <b>3 …… 1</b>。"},
+ {u:U.u1,q:"除数是 <em>6</em>，余数最大可能是几？",o:["6","5","7"],a:1,
+  trap:"以为余数能等于除数。余数<b>必须小于</b>除数，所以最大是 <b>5</b>。反过来：余数是 5，除数至少是 6。"},
+ {u:U.u1,q:"<em>17 ÷ 5 = 3 …… 2</em>，验算怎么写？",o:["3 × 5 = 15","3 × 5 + 2 = 17"],a:1,
+  trap:"忘了加余数。有余数的验算是 <b>商 × 除数 ＋ 余数 = 被除数</b>，少了 +2 就对不上。"},
+ {u:U.u1,q:"23 人划船，每船坐 4 人，<b>至少</b>要几条船？",o:["5 条","6 条"],a:1,
+  trap:"23÷4=5…3，直接答 5 条。剩下的 <b>3 人也得有船坐</b> → <b>6 条</b>（进一法）。反过来「23 元买 4 元一支的笔最多几支」是 5 支（去尾法）。"},
+ {u:U.u2,q:"「24 支笔<b>每人分 6 支</b>」求的是什么？",o:["每人几支","能分给几人"],a:1,
+  trap:"没看清已知什么。「每人 6 支」说明<b>每份已知</b>，求的是<b>份数</b>：24÷6=4 人。"},
+ {u:U.u2,q:"小明 4 个，小红是他的 3 倍，小红有多少？答句怎么写？",o:["12 倍","12 个"],a:1,
+  trap:"把「倍」带进答句。求出的是<b>数量</b>，答「12 <b>个</b>」。只有回答「是几倍」时才写「3 倍」，而且<b>倍后面不加单位</b>。"},
+ {u:U.u2,q:"每盒 6 支，买 4 盒，用掉 5 支还剩几支？",o:["19 支","24 支"],a:0,
+  trap:"漏了第二步或者直接减。<b>两步</b>：先乘 6×4=<b>24</b>，再减 24−5=<b>19</b>。第一步的结果要记住。"},
+ {u:U.u3,q:"「三千零五」写作：",o:["305","3005","35"],a:1,
+  trap:"漏了占位的 0。「几千」说明是<b>四位数</b>：3005 —— 百位和十位<b>都要用 0 占位</b>。"},
+ {u:U.u3,q:"<em>3500</em> 读作：",o:["三千五百零零","三千五百"],a:1,
+  trap:"把末尾的 0 也读出来。<b>末尾的 0 不读</b>，只读「三千五百」。"},
+ {u:U.u3,q:"<em>3005</em> 读作：",o:["三千零零五","三千零五"],a:1,
+  trap:"中间两个 0 读了两个「零」。<b>中间连续几个 0，只读一个「零」</b>。"},
+ {u:U.u3,q:"<em>998</em> 和 <em>1002</em> 哪个大？",o:["998","1002"],a:1,
+  trap:"只看开头的 9 比 1 大。<b>先数位数</b>：998 是三位数，1002 是四位数 → <b>位数多的大</b>。"},
+ {u:U.u3,q:"<em>2385</em> 保留到百位，约是多少？",o:["2300","2400"],a:1,
+  trap:"直接把后面砍掉。保留到百位要<b>看十位</b>：十位是 <b>8</b>，<b>满 5 进 1</b> → <b>2400</b>（用 ≈）。"},
+ {u:U.u4,q:"<em>365 + 287</em>，十位算的是 6+8=14，答案十位就写 4 吗？",
+  o:["对，写 4","不对，还要加个位进来的 1，写 5"],a:1,
+  trap:"进位的 1 忘了加 —— 连续进位的头号丢分点。个位 5+7=12 进了 1，十位要算 <b>6+8+1=15</b> → 写 5 再进 1，答案 <b>652</b>。"},
+ {u:U.u4,q:"<em>502 − 268</em>，个位不够减，十位是 <em>0</em> 借不出来怎么办？",
+  o:["就不借了","再往百位借"],a:1,
+  trap:"卡在 0 上不知道怎么办。<b>0 借不出来就往前一位借</b>：百位借 1 给十位（十位变 10），十位再借 1 给个位 → 12−8=4，十位剩 9，答案 <b>234</b>。"},
+ {u:U.u4,q:"<em>298 + 403</em> 大约是多少？",o:["700","600","800"],a:0,
+  trap:"硬算或者估歪。看成最接近的整百：<b>300 + 400 = 700</b>。估算写 <b>≈</b> 不写 =。"},
+ {u:U.s2,q:"画连环画时，有余数的除法，余数应该画在哪？",
+  o:["和其他一起画在框里","画在框外面"],a:1,
+  trap:"把余数混进去就看不出「没分完」了。<b>多出来的画在框外面</b>，数量关系才一眼看得清。"}
+],{okText:"✅ <b>躲过去了！</b>",noText:"❌ 掉坑里了。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　躲过 <span class="num">'+r+'</span> 个坑',
+  tail:(r,n)=>r===n?"🛡️ 一个坑都没踩，太稳了":(r>=Math.ceil(n*0.8)?"👍 大部分躲过了，把踩到的再读一遍":(r>=Math.ceil(n*0.55)?"💪 过半了，错的都是必考点":"📚 别急，「坑在哪」才是这一节要看的"))});
+
+buildQuiz("#qbody",[
+ {q:"<em>1 时 = （　）分</em>",o:["60","100"],a:0,e:"时、分、秒之间进率都是 60。"},
+ {q:"分针指着 6，是多少分？",o:["6 分","30 分"],a:1,e:"6×5=30 分。分针看大格要乘 5。"},
+ {q:"<em>19 ÷ 5 = ?</em>",o:["3 …… 4","4 …… 1"],a:0,e:"5×3=15，19−15=4，4<5 ✔"},
+ {q:"除数是 4，余数最大是几？",o:["3","4"],a:0,e:"余数必须比除数小。"},
+ {q:"30 本书每人 4 本，最多分给几人？",o:["7 人","8 人"],a:0,e:"30÷4=7…2，剩 2 本不够分 → 7 人（去尾法）。"},
+ {q:"每排 7 人，5 排一共多少人？",o:["35 人","12 人"],a:0,e:"7×5=35。求总数用乘法。"},
+ {q:"36 人平均分成 6 组，每组几人？",o:["6 人","30 人"],a:0,e:"36÷6=6。求每份用除法。"},
+ {q:"「五千零八」写作：",o:["508","5008"],a:1,e:"几千是四位数，中间用 0 占位。"},
+ {q:"<em>4200</em> 读作：",o:["四千二百","四千二百零零"],a:0,e:"末尾的 0 不读。"},
+ {q:"<em>10 个千</em> 是多少？",o:["1000","10000"],a:1,e:"10 个千是一万。"},
+ {q:"<em>3999</em> 和 <em>4001</em> 哪个大？",o:["3999","4001"],a:1,e:"都是四位数，从最高位比：4>3。"},
+ {q:"<em>1748</em> 保留到千位，约是多少？",o:["1000","2000"],a:1,e:"看百位 7，满 5 进 1 → 2000。"},
+ {q:"<em>500 + 300 = ?</em>",o:["800","8"],a:0,e:"5 个百加 3 个百 = 8 个百 = 800。"},
+ {q:"<em>456 + 378 = ?</em>",o:["834","724"],a:0,e:"个位 6+8=14 写4进1；十位 5+7+1=13 写3进1；百位 4+3+1=8。"},
+ {q:"<em>700 − 456 = ?</em>",o:["244","254"],a:0,e:"十位是 0 借不出来，要往百位借。"}
+],{okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
+  tail:(r,n)=>r===n?"🏆 满分！这本书通关了":(r>=12?"🎉 很稳！错的回到那一关再玩一遍":(r>=9?"💪 及格啦，再试一轮":"📚 从第一关开始点着玩一遍，比读十遍管用"))});
+})();
+</script>
+
+</body>
+</html>

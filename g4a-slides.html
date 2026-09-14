@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四上数学精华版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{
+  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7; --card:#F5F8FB;
+  --paper:#EDF2F6; --white:#fff; --shadow:rgba(22,32,43,.20);
+  --sky:#2D7FF9; --rose:#E23D7C; --orange:#FF5A36;
+  --mint:#0FA98B; --grape:#7C56E8; --yellow:#FFC02E;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C; --card:#1E2B39;
+  --paper:#0F1720; --white:#18232F; --shadow:rgba(0,0,0,.5);
+  --sky:#5EA1FF; --rose:#FF6FA5; --orange:#FF7C5C; --mint:#2FD3AE; --grape:#A98CFF; --yellow:#FFD35C;}}
+:root[data-theme="dark"]{color-scheme:dark; --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C; --card:#1E2B39;
+  --paper:#0F1720; --white:#18232F; --shadow:rgba(0,0,0,.5);
+  --sky:#5EA1FF; --rose:#FF6FA5; --orange:#FF7C5C; --mint:#2FD3AE; --grape:#A98CFF; --yellow:#FFD35C;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,.kk{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400}
+.sky{--c:var(--sky)} .rose{--c:var(--rose)} .orange{--c:var(--orange)}
+.mint{--c:var(--mint)} .grape{--c:var(--grape)} .yellow{--c:var(--yellow)}
+
+/* ===== 顶部条 ===== */
+.bar{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:2px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.bar .bt{font-family:"ZCOOL KuaiLe",sans-serif;font-size:15px;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px 0;scrollbar-width:thin}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);
+  border-radius:999px;background:var(--white);color:var(--ink);padding:3px 11px;font-size:12.5px;
+  cursor:pointer;font-family:"Noto Sans SC",sans-serif}
+.chip i{font-style:normal;font-size:10.5px;color:var(--soft)}
+.chip:hover,.chip.on{background:var(--c);color:#fff;border-color:var(--ink)}
+.chip:hover i,.chip.on i{color:rgba(255,255,255,.8)}
+
+/* ===== 页 ===== */
+.deck{max-width:1180px;margin:0 auto;padding:16px 14px 96px}
+.page{display:none;background:var(--white);border:3px solid var(--ink);border-radius:20px;
+  box-shadow:7px 7px 0 var(--shadow);padding:22px 24px 24px;min-height:min(72vh,640px);
+  flex-direction:column;gap:14px}
+.page.on{display:flex;animation:in .26s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:flex-start;gap:13px}
+.ph h2{margin:0;font-size:clamp(20px,3.6vw,30px);line-height:1.25}
+.ph .sub{margin:5px 0 0;font-size:13.5px;color:var(--soft);line-height:1.5}
+.badge{flex:none;min-width:44px;height:44px;padding:0 9px;border-radius:13px;background:var(--c);
+  color:#fff;display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;
+  font-size:20px;border:2px solid var(--ink)}
+.badge.sm{min-width:32px;height:32px;border-radius:10px;font-size:14px}
+
+/* 公式条 */
+.fx{background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:14px;
+  padding:12px 16px;text-align:center;font-family:"ZCOOL KuaiLe",sans-serif;
+  font-size:clamp(15px,2.4vw,21px);line-height:1.5;letter-spacing:.02em}
+
+/* 卡片 */
+.cards{display:grid;gap:12px;flex:1;align-content:start}
+.cards.c1{grid-template-columns:1fr}
+.cards.c2{grid-template-columns:1fr 1fr}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.cards.c2,.cards.c3{grid-template-columns:1fr}}
+.card{display:flex;gap:11px;background:var(--card);border:2px solid var(--line);
+  border-radius:15px;padding:13px 15px}
+.card .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;
+  display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:15px;
+  border:2px solid var(--ink)}
+.card h3{margin:2px 0 7px;font-size:16px;color:var(--c)}
+.cb{min-width:0}
+.card p,.cmp p,.side p{margin:0 0 4px;font-size:14px;line-height:1.6}
+.card p.b,.cmp p.b,.side p.b{font-weight:700}
+.card p.hl,.cmp p.hl,.side p.hl{color:var(--hc)}
+p.sp{height:6px;margin:0}
+
+/* 左右对比 */
+.cmps{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;align-content:start}
+@media (max-width:860px){.cmps{grid-template-columns:1fr}}
+.cmp{border:2px solid var(--c);border-radius:15px;padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 8%,transparent)}
+.cmp .tag2{display:inline-block;background:var(--c);color:#fff;border-radius:999px;
+  padding:3px 13px;font-size:12.5px;font-weight:700}
+.cmp h3{margin:9px 0 9px;font-size:19px;color:var(--c)}
+
+/* 步骤 */
+.stepwrap{display:grid;gap:12px;flex:1;align-content:start}
+.stepwrap.withside{grid-template-columns:1.55fr 1fr}
+@media (max-width:860px){.stepwrap.withside{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px;align-content:start}
+.steps li{display:flex;gap:11px;background:var(--card);border:2px solid var(--line);
+  border-radius:13px;padding:10px 13px}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;
+  display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:15px}
+.steps b{display:block;font-size:15px;line-height:1.45}
+.steps i{display:block;font-style:normal;font-size:12.5px;color:var(--soft);margin-top:2px;line-height:1.45}
+.side{border:2px solid var(--c);border-radius:15px;padding:14px 16px;
+  background:color-mix(in srgb,var(--c) 10%,transparent);align-content:start}
+.side h3{margin:0 0 9px;font-size:18px;color:var(--c)}
+
+/* 坑条 / 坑网格 */
+.pit{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--rose) 11%,transparent);
+  border:2px solid var(--rose);border-radius:13px;padding:10px 13px;margin-top:auto}
+.pit i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;
+  display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.pit p{margin:2px 0 0;font-size:13.5px;line-height:1.6}
+.pits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-content:start}
+@media (max-width:860px){.pits{grid-template-columns:1fr}}
+.pits li{display:flex;gap:9px;background:color-mix(in srgb,var(--rose) 9%,transparent);
+  border:1.5px solid color-mix(in srgb,var(--rose) 45%,transparent);border-radius:11px;padding:8px 11px}
+.pits .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--rose);color:#fff;
+  display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:11.5px;font-weight:700}
+.pits b{display:block;font-size:13.5px;line-height:1.4}
+.pits i{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:1px;line-height:1.45}
+
+/* 表格 */
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+table.tb thead th{background:var(--ink);color:var(--paper);padding:9px 11px;text-align:left;font-size:14.5px}
+table.tb tbody th{background:var(--card);color:var(--rc);font-weight:700;white-space:nowrap;
+  padding:9px 11px;text-align:left;border:1.5px solid var(--line);width:1%}
+table.tb td{padding:9px 11px;border:1.5px solid var(--line);line-height:1.55}
+
+/* 导航格 */
+.navgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;flex:1;align-content:start}
+@media (max-width:860px){.navgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.navgrid{grid-template-columns:1fr}}
+.navcard{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);
+  border-radius:14px;padding:11px 13px;text-decoration:none;color:inherit;transition:transform .12s}
+.navcard:hover{transform:translate(-1px,-2px);border-color:var(--c)}
+.navcard b{display:block;font-size:14.5px}
+.navcard i{display:block;font-style:normal;font-size:11.5px;color:var(--soft);margin-top:2px}
+
+/* 封面 */
+.page.cover{background:var(--ink);border-color:var(--ink);justify-content:center;gap:0;color:#fff}
+.cover .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--yellow)}
+.cover h1{margin:0 0 14px;font-size:clamp(30px,6.4vw,58px);line-height:1.15;color:#fff}
+.cover .lede{margin:0 0 22px;font-size:clamp(14px,2.2vw,17px);line-height:1.7;color:#9BB0C2;max-width:60ch}
+.cover .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cover .tag{border-radius:999px;padding:5px 15px;font-size:13px;font-weight:700;color:#fff}
+.t0{background:var(--sky)}.t1{background:var(--rose)}.t2{background:var(--orange)}
+.t3{background:var(--mint)}.t4{background:var(--grape)}
+.cover .note{margin:0;font-size:12.5px;color:#7C93A6}
+
+/* 底部翻页 */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--white);
+  border-top:2px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 14px}
+.foot button{font-family:"ZCOOL KuaiLe",sans-serif;font-size:15px;border:2px solid var(--ink);
+  border-radius:11px;background:var(--white);color:var(--ink);padding:5px 16px;cursor:pointer;
+  box-shadow:2px 2px 0 var(--shadow)}
+.foot button:hover:not(:disabled){background:var(--yellow);color:#16202B}
+.foot button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--orange);width:0;transition:width .25s}
+.pn{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;white-space:nowrap;color:var(--soft)}
+.pn b{color:var(--ink);font-size:17px}
+@media print{
+  .bar,.foot{display:none}
+  .page{display:flex!important;break-after:page;box-shadow:none;min-height:0;margin-bottom:12px}
+  .deck{padding:0;max-width:none}
+}
+</style>
+
+</head>
+<body>
+<div class="bar">
+  <span class="bt">四上数学精华版</span>
+  <div class="chips" id="chips"><button class="chip sky" data-goto="0">封面
+     <i>1页</i></button><button class="chip sky" data-goto="1">总览
+     <i>1页</i></button><button class="chip sky" data-goto="2">万以上数的认识
+     <i>3页</i></button><button class="chip yellow" data-goto="5">1 亿有多大
+     <i>2页</i></button><button class="chip rose" data-goto="7">角的度量
+     <i>3页</i></button><button class="chip orange" data-goto="10">多位数乘两位数
+     <i>3页</i></button><button class="chip mint" data-goto="13">加法模型和乘法模型
+     <i>3页</i></button><button class="chip grape" data-goto="16">平行四边形和梯形
+     <i>3页</i></button><button class="chip sky" data-goto="19">条形统计图
+     <i>2页</i></button><button class="chip yellow" data-goto="21">寻找宝藏
+     <i>2页</i></button><button class="chip sky" data-goto="23">复习与关联
+     <i>2页</i></button></div>
+</div>
+
+<div class="deck" id="deck">
+<section class="page cover">
+      <p class="eyebrow">人 教 版 · 2026 年 秋 在 用</p>
+      <h1>四年级上册数学</h1>
+      <p class="lede">两条主线：数一路涨到「亿」，图形开始讲位置关系。<br>2026 新教材砍掉了公顷和平方千米，新加了「加法模型和乘法模型」。</p>
+      <div class="tags"><span class="tag t0">7 个单元</span><span class="tag t1">2 个实践</span><span class="tag t2">14 个坑</span><span class="tag t3">每章 2-3 页</span><span class="tag t4">重点全覆盖</span></div>
+      <p class="note">目录与内容依据人民教育出版社官方电子课本逐条核对</p>
+    </section>
+<section class="page"><header class="ph"><div><h2>这一册要学什么</h2><p class="sub">7 个单元 + 2 个综合与实践，红色标记的是 2026 新教材的改动</p></div></header>
+      <div class="navgrid"><a class="navcard sky" href="#" data-goto="0">
+         <span class="badge sm sky">一</span>
+         <div><b>万以上数的认识</b><i>亿以内 → 亿以上，四位一级</i></div>
+       </a><a class="navcard yellow" href="#" data-goto="1">
+         <span class="badge sm yellow">实践</span>
+         <div><b>1 亿有多大</b><i>先量小样本，再推算</i></div>
+       </a><a class="navcard rose" href="#" data-goto="2">
+         <span class="badge sm rose">二</span>
+         <div><b>角的度量</b><i>角是「转」出来的</i></div>
+       </a><a class="navcard orange" href="#" data-goto="3">
+         <span class="badge sm orange">三</span>
+         <div><b>多位数乘两位数</b><i>笔算 + 积的变化规律</i></div>
+       </a><a class="navcard mint" href="#" data-goto="4">
+         <span class="badge sm mint">四</span>
+         <div><b>加法和乘法模型</b><i>★ 2026 新增单元</i></div>
+       </a><a class="navcard grape" href="#" data-goto="5">
+         <span class="badge sm grape">五</span>
+         <div><b>平行四边形和梯形</b><i>平行、垂直、四边形家族</i></div>
+       </a><a class="navcard sky" href="#" data-goto="6">
+         <span class="badge sm sky">六</span>
+         <div><b>条形统计图</b><i>1 格代表几</i></div>
+       </a><a class="navcard yellow" href="#" data-goto="7">
+         <span class="badge sm yellow">实践</span>
+         <div><b>寻找宝藏</b><i>方向 + 角度 + 距离</i></div>
+       </a><a class="navcard sky" href="#" data-goto="8">
+         <span class="badge sm sky">七</span>
+         <div><b>复习与关联</b><i>全册串讲</i></div>
+       </a></div><div class="pit"><i>!</i><p>新教材删掉了「公顷和平方千米」「除数是两位数的除法」「数学广角—优化」，别拿旧教辅硬套。</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">一</span><div><h2>万以上数的认识 ①　数怎么长上去</h2><p class="sub">三年级数到了「万」，这一册一路数到「亿」</p></div></header>
+      <div class="fx sky">10 个一万 = 十万　10 个十万 = 一百万　10 个一百万 = 一千万　10 个一千万 = 一亿</div>
+      <div class="cards c3"><article class="card sky">
+    <span class="ic">①</span>
+    <div class="cb"><h3>计数单位</h3><p>个、十、百、千、万、十万、百万、千万、亿</p><p class="b hl" style="--hc:#0FA98B">每相邻两个之间，进率都是 10</p><p>这就叫「十进制计数法」</p></div>
+  </article><article class="card grape">
+    <span class="ic">②</span>
+    <div class="cb"><h3>数位 ≠ 计数单位</h3><p>计数单位是「一、十、百、千……」</p><p>数位是它们排队站的那个位置</p><p class="hl" style="--hc:#5C6E7E">一个是量，一个是座位</p></div>
+  </article><article class="card rose">
+    <span class="ic">③</span>
+    <div class="cb"><h3>四位一级（本单元的钥匙）</h3><p>从右往左每四位分一级</p><p class="b hl" style="--hc:#E23D7C">个级｜万级｜亿级</p><p>分了级，读数写数一下子就简单了</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>「10 个一千万是一亿」—— 亿是这一册新认的最大计数单位，要能一口气从个数到亿。</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">一</span><div><h2>万以上数的认识 ②　读数 · 写数 · 比大小</h2><p class="sub">读数三条规矩背下来，零的处理是唯一的难点</p></div></header>
+      <div class="stepwrap withside">
+        <ol class="steps"><li class="sky"><span class="n">1</span>
+        <div><b>从高位读起，一级一级地读</b><i>先分级：4008 | 0000</i></div></li><li class="sky"><span class="n">2</span>
+        <div><b>读完万级加「万」，读完亿级加「亿」</b><i>万级读「四千零八」，加一个「万」字</i></div></li><li class="sky"><span class="n">3</span>
+        <div><b>每级末尾的 0 都不读</b><i>个级全是 0，一个字都不读</i></div></li><li class="sky"><span class="n">4</span>
+        <div><b>其他数位连着几个 0，只读一个「零」</b><i>10500000 读作「一千零五十万」</i></div></li></ol><aside class="side sky">
+      <h3>40080000</h3><p class="b hl" style="--hc:#2D7FF9">读作：四千零八万</p><p class="sp"></p><p class="b hl" style="--hc:#E23D7C">读成「四千零八十万」×</p><p class="sp"></p><p>写数反过来：从高位写起，</p><p>哪一位一个单位也没有，</p><p>就在那一位写 0 占位。</p><p class="sp"></p><p class="b">比大小</p><p>位数不同 → 位数多的大</p><p>位数相同 → 从最高位比起</p></aside></div>
+      <div class="pit"><i>!</i><p>零读多了、读少了，是这一单元丢分的头号原因。拿不准就先把数分级写出来，一级一级读。</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">一</span><div><h2>万以上数的认识 ③　改写 vs 近似数 · 自然数 · 算盘</h2><p class="sub">这两个符号写错，整道题就白做了</p></div></header>
+      <div class="cmps"><article class="cmp mint">
+      <span class="tag2">改　写</span>
+      <h3>大小不变，用「=」</h3><p class="b hl" style="--hc:#0FA98B">500000 = 50 万</p><p class="sp"></p><p>方法：去掉末尾 4 个 0，添「万」字</p><p>改写成「亿」就去掉 8 个 0</p><p class="sp"></p><p class="hl" style="--hc:#5C6E7E">大小一点没变，所以是等号</p></article><article class="cmp rose">
+      <span class="tag2">近似数</span>
+      <h3>四舍五入，用「≈」</h3><p class="b hl" style="--hc:#E23D7C">386420 ≈ 39 万</p><p class="sp"></p><p>看万位右边第一位（千位）：6</p><p>满 5 进 1 → 38 + 1 = 39 万</p><p class="sp"></p><p class="hl" style="--hc:#5C6E7E">大小变了，所以是约等号</p></article></div>
+      <div class="pit"><i>!</i><p>另外两个必考点：0 是最小的自然数，没有最大的自然数；算盘上 1 颗上珠 = 5、1 颗下珠 = 1，上 1 下 3 表示 8 不是 4。</p></div></section>
+<section class="page"><header class="ph"><span class="badge yellow">实践</span><div><h2>1 亿有多大 ①　推算三步</h2><p class="sub">1 亿数不完，但能推算出来</p></div></header>
+      <div class="stepwrap withside">
+        <ol class="steps"><li class="yellow"><span class="n">1</span>
+        <div><b>量出一小份</b><i>100 张纸厚 1 厘米 —— 这一步必须真去量</i></div></li><li class="yellow"><span class="n">2</span>
+        <div><b>算出是多少倍</b><i>1 亿是 100 的 100 万倍</i></div></li><li class="yellow"><span class="n">3</span>
+        <div><b>换成人能想象的单位</b><i>1000000 厘米 = 10000 米 = 10 千米</i></div></li></ol><aside class="side yellow">
+      <h3>1 亿张纸有多高</h3><p class="b hl" style="--hc:#FF5A36">≈ 10 千米</p><p class="sp"></p><p>珠穆朗玛峰才 8.8 千米</p><p class="sp"></p><p class="b">本质是乘法模型：</p><p>总量 = 一份的量 × 份数</p></aside></div>
+      <div class="pit"><i>!</i><p>最后一步最容易翻车 —— 算出 1000000 厘米就停下了。1 米 = 100 厘米，1 千米 = 1000 米，要一路换到能想象为止。</p></div></section>
+<section class="page"><header class="ph"><span class="badge yellow">实践</span><div><h2>1 亿有多大 ②　换几样东西再感受一遍</h2><p class="sub">同一套方法，换个对象再算一次</p></div></header>
+      
+      <div class="cards c3"><article class="card orange">
+    <span class="ic">米</span>
+    <div class="cb"><h3>1 亿粒米有多重</h3><p>100 粒米约 2 克</p><p class="b hl" style="--hc:#FF5A36">×1000000 → 2000 千克 = 2 吨</p><p>按每人每天 400 克算</p><p>够一个人吃 5000 天</p></div>
+  </article><article class="card grape">
+    <span class="ic">秒</span>
+    <div class="cb"><h3>数 1 亿要多久</h3><p>1 秒数 1 个</p><p class="b hl" style="--hc:#7C56E8">1 亿秒 ≈ 1157 天 ≈ 3.2 年</p><p>还得不吃不睡</p><p>感受一下「亿」有多大</p></div>
+  </article><article class="card mint">
+    <span class="ic">步</span>
+    <div class="cb"><h3>1 亿步能走多远</h3><p>每步约 5 分米</p><p class="b hl" style="--hc:#0FA98B">= 50000 千米</p><p>赤道一圈约 40000 千米</p><p>能绕地球 1 圈多</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>写答案时，单位和数量级都要交代清楚：「约 2 吨」比「2000000 克」好懂得多。</p></div></section>
+<section class="page"><header class="ph"><span class="badge rose">二</span><div><h2>角的度量 ①　角是「转」出来的</h2><p class="sub">2026 新教材换了说法 —— 角是一条射线绕着端点旋转形成的图形</p></div></header>
+      <div class="fx rose">转 1 周 = 周角 360°　　转 ½ 周 = 平角 180°　　转 ¼ 周 = 直角 90°</div>
+      <div class="cards c2"><article class="card grape">
+    <span class="ic">线</span>
+    <div class="cb"><h3>线段 · 射线 · 直线</h3><p class="b">线段：2 个端点，能量长度</p><p>射线：1 个端点，量不了</p><p>直线：没有端点，量不了</p><p class="b hl" style="--hc:#0FA98B">过一点画无数条，过两点只画一条</p></div>
+  </article><article class="card rose">
+    <span class="ic">度</span>
+    <div class="cb"><h3>1° 是怎么来的</h3><p>把圆平均分成 360 份</p><p class="b hl" style="--hc:#E23D7C">其中 1 份所对的角 = 1 度</p><p>记作 1°</p><p class="sp"></p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>「旋转」这个说法特别好用 —— 平角看着像一条直线，学生总记不住它是角；一想「它是转半圈转出来的」就通了。</p></div></section>
+<section class="page"><header class="ph"><span class="badge rose">二</span><div><h2>角的度量 ②　量角三步 + 内外圈大坑</h2><p class="sub">这三步背下来，量角就不会错</p></div></header>
+      <div class="stepwrap withside">
+        <ol class="steps"><li class="rose"><span class="n">1</span>
+        <div><b>中心对顶点</b><i>量角器的中心点和角的顶点重合</i></div></li><li class="rose"><span class="n">2</span>
+        <div><b>0 刻度线对一边</b><i>0 刻度线和角的一条边完全重合</i></div></li><li class="rose"><span class="n">3</span>
+        <div><b>另一边读数</b><i>另一条边落在哪儿，就是几度</i></div></li></ol><aside class="side rose">
+      <h3>内外圈怎么选</h3><p class="b">角的一边从哪边的 0 开始，</p><p class="b hl" style="--hc:#E23D7C">就读哪一圈。</p><p class="sp"></p><p class="b hl" style="--hc:#0FA98B">再加一道保险：</p><p>先眼看这个角比直角大还是小，</p><p>读出来的数要对得上 ——</p><p>明明是锐角却读到 120°，</p><p>一定是读错圈了。</p></aside></div>
+      <div class="pit"><i>!</i><p>内圈外圈读反，是这个单元第一大失分点。两道保险同时用：看 0 在哪边 + 先估大小。</p></div></section>
+<section class="page"><header class="ph"><span class="badge rose">二</span><div><h2>角的度量 ③　角的分类 + 画角</h2><p class="sub">五类角的范围，两头都要卡死</p></div></header>
+      <div class="fx rose">锐角 &lt; 90°　｜　直角 = 90°　｜　90° &lt; 钝角 &lt; 180°　｜　平角 = 180°　｜　周角 = 360°</div>
+      <div class="cards c3"><article class="card grape">
+    <span class="ic">换</span>
+    <div class="cb"><h3>换算关系</h3><p class="b">1 平角 = 2 直角</p><p class="b">1 周角 = 2 平角 = 4 直角</p><p>填空题常直接考这两条</p></div>
+  </article><article class="card mint">
+    <span class="ic">画</span>
+    <div class="cb"><h3>画角五步</h3><p>① 画一条射线</p><p>② 中心对端点、0 线对射线</p><p>③ 在要求的度数处点一个点</p><p>④ 连成射线　⑤ 标弧线和度数</p></div>
+  </article><article class="card rose">
+    <span class="ic">!</span>
+    <div class="cb"><h3>两个必考判断</h3><p class="b hl" style="--hc:#E23D7C">180° 是平角，不是钝角</p><p>钝角必须 &gt; 90° 且 &lt; 180°</p><p class="b hl" style="--hc:#E23D7C">角的大小只跟张口有关</p><p>边画多长都不影响</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>画完角不标弧线和度数要扣分 —— 这一分丢得最冤，养成画完就标的习惯。</p></div></section>
+<section class="page"><header class="ph"><span class="badge orange">三</span><div><h2>多位数乘两位数 ①　口算：拆开算</h2><p class="sub">口算的本质就是拆数</p></div></header>
+      
+      <div class="cards c2"><article class="card orange">
+    <span class="ic">拆</span>
+    <div class="cb"><h3>拆成整十 + 个位</h3><p class="b hl" style="--hc:#16202B">16 × 3</p><p>10 × 3 = 30</p><p>6 × 3 = 18</p><p class="b hl" style="--hc:#FF5A36">30 + 18 = 48</p></div>
+  </article><article class="card mint">
+    <span class="ic">0</span>
+    <div class="cb"><h3>末尾有 0：先不看，后添回</h3><p class="b hl" style="--hc:#16202B">160 × 30</p><p>先算 16 × 3 = 48</p><p>两个因数末尾一共 2 个 0</p><p class="b hl" style="--hc:#0FA98B">答案 4800</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>末尾的 0 是「先不管、最后添」；中间的 0 完全不同 —— 中间的 0 必须占位，不能跳过。下一页细讲。</p></div></section>
+<section class="page"><header class="ph"><span class="badge orange">三</span><div><h2>多位数乘两位数 ②　笔算三步（本单元核心）</h2><p class="sub">24 × 13 = 312，每一步都有讲究</p></div></header>
+      <div class="stepwrap withside">
+        <ol class="steps"><li class="orange"><span class="n">1</span>
+        <div><b>用个位 3 去乘 24，得 72</b><i>这一行的末位对齐个位</i></div></li><li class="orange"><span class="n">2</span>
+        <div><b>用十位 1 去乘 24，得 24</b><i>这个 1 表示 1 个十，实际是 240</i></div></li><li class="orange"><span class="n">3</span>
+        <div><b>第二行末位写在十位下面 —— 整行往左错一位</b><i>★ 全单元最大的坑就在这一步</i></div></li><li class="orange"><span class="n">4</span>
+        <div><b>两行相加 = 312</b><i>别忘了最后这一步</i></div></li></ol><aside class="side orange">
+      <h3>记死这句话</h3><p class="b">用十位上的数去乘，</p><p class="b">得数的末位就写在</p><p class="b hl" style="--hc:#FF5A36">十位下面。</p><p class="sp"></p><p class="b hl" style="--hc:#E23D7C">写成对齐个位 ×</p><p>答案会差出一大截。</p></aside></div>
+      <div class="pit"><i>!</i><p>错位这一条不是「知道」就行，要练到手上有肌肉记忆 —— 每天两道竖式，连续一周。</p></div></section>
+<section class="page"><header class="ph"><span class="badge orange">三</span><div><h2>多位数乘两位数 ③　中间的 0 · 积的变化规律 · 估算</h2><p class="sub">三个各自独立的考点，都不难但都爱错</p></div></header>
+      
+      <div class="cards c3"><article class="card rose">
+    <span class="ic">0</span>
+    <div class="cb"><h3>因数中间有 0</h3><p class="b">408 × 25</p><p>0 乘任何数得 0，</p><p class="b hl" style="--hc:#E23D7C">但这一位要占位，该写 0 就写 0</p><p>跳过去，位数就全乱了</p></div>
+  </article><article class="card mint">
+    <span class="ic">变</span>
+    <div class="cb"><h3>积的变化规律</h3><p>一个因数不变，另一个乘几，</p><p class="b hl" style="--hc:#0FA98B">积也跟着乘几</p><p>12×5=60 → 12×50=600</p><p class="hl" style="--hc:#5C6E7E">进阶：一个 ×2、另一个 ÷2 → 积不变</p></div>
+  </article><article class="card grape">
+    <span class="ic">估</span>
+    <div class="cb"><h3>估算往哪边估</h3><p>把因数看成最接近的整十整百</p><p class="b hl" style="--hc:#FF5A36">问「钱够不够」→ 往大了估</p><p class="b hl" style="--hc:#0FA98B">问「装不装得下」→ 往小了估</p><p>闷头四舍五入容易答反</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>估算题先读清楚问的是什么，再决定往哪边估。「大约需要多少钱」和「够不够」是两种问法。</p></div></section>
+<section class="page"><header class="ph"><span class="badge mint">四</span><div><h2>加法模型和乘法模型 ①　加法模型</h2><p class="sub">★ 2026 新教材新增单元 —— 应用题不是靠猜，是靠认出它属于哪个模型</p></div></header>
+      <div class="fx mint">总量 = 分量 ＋ 分量　　　分量 = 总量 − 另一个分量</div>
+      <div class="cards c2"><article class="card mint">
+    <span class="ic">例</span>
+    <div class="cb"><h3>怎么用</h3><p>图书馆上午来了 15 位老师、32 位学生</p><p class="b hl" style="--hc:#0FA98B">上午总人数 = 15 + 32 = 47（人）</p><p>「老师人数」「学生人数」是分量</p><p>「总人数」是总量</p></div>
+  </article><article class="card grape">
+    <span class="ic">认</span>
+    <div class="cb"><h3>认出「总量－分量」的三种说法</h3><p>① 借出 15 本，还剩 30 本 → 原有 = 45</p><p>② 鸡比兔多 15 只 → 先求鸡，再求一共</p><p>③ 骑走 20 辆，放回 5 辆 → 一加一减</p><p class="hl" style="--hc:#5C6E7E">别漏掉任何一步</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>看到「还剩」两个字别顺手就减 —— 剩下的和拿走的都是分量，原有的才是总量，要往回加。</p></div></section>
+<section class="page"><header class="ph"><span class="badge mint">四</span><div><h2>加法模型和乘法模型 ②　乘法模型之一：单价 × 数量</h2><p class="sub">三个量，知道两个就能求第三个</p></div></header>
+      <div class="fx mint">总价 = 单价 × 数量　　单价 = 总价 ÷ 数量　　数量 = 总价 ÷ 单价</div>
+      <div class="cards c2"><article class="card yellow">
+    <span class="ic">价</span>
+    <div class="cb"><h3>三个量分别是什么</h3><p class="b hl" style="--hc:#FF5A36">单价</p><p>每件商品的价格，如 18 元/箱</p><p class="b hl" style="--hc:#FF5A36">数量</p><p>买了多少，如 3 箱</p><p class="b hl" style="--hc:#FF5A36">总价</p><p>一共花了多少，18 × 3 = 54 元</p></div>
+  </article><article class="card sky">
+    <span class="ic">练</span>
+    <div class="cb"><h3>三种问法</h3><p>牛奶 18 元/箱，买 3 箱花多少？</p><p class="hl" style="--hc:#0FA98B">→ 求总价，用乘法</p><p>买 6 个碗花了 108 元，每个多少？</p><p class="hl" style="--hc:#0FA98B">→ 求单价，108 ÷ 6 = 18 元</p><p>有 108 元，18 元一个能买几个？</p><p class="hl" style="--hc:#0FA98B">→ 求数量，108 ÷ 18 = 6 个</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>做题先在草稿上写清楚「已知哪两个、求哪一个」，再套公式 —— 比闷头列式稳得多。</p></div></section>
+<section class="page"><header class="ph"><span class="badge mint">四</span><div><h2>加法模型和乘法模型 ③　速度 × 时间 + 两种算法</h2><p class="sub">路程 = 速度 × 时间　速度 = 路程 ÷ 时间　时间 = 路程 ÷ 速度</p></div></header>
+      <div class="cmps"><article class="cmp sky">
+      <span class="tag2">速　度</span>
+      <h3>必须写复合单位</h3><p>小红 9 分走 675 米，小明 9 分走 480 米</p><p class="hl" style="--hc:#5C6E7E">→ 时间一样，走得远的快</p><p>小丽 6 分走 480 米</p><p class="hl" style="--hc:#5C6E7E">→ 路程一样，用时少的快</p><p class="sp"></p><p class="b">速度 = 每单位时间走的路程</p><p class="b hl" style="--hc:#E23D7C">写「75 米」×　那是路程</p><p class="b hl" style="--hc:#0FA98B">写「75 米/分」√</p></article><article class="cmp grape">
+      <span class="tag2">两种算法</span>
+      <h3>一道题两条路</h3><p>苹果原价 12 元/kg，现价 9 元，买 4 kg 省多少？</p><p class="sp"></p><p class="b">算法一：原总价 − 现总价</p><p>12×4 − 9×4 = 48 − 36 = 12 元</p><p class="sp"></p><p class="b">算法二：每千克省的 × 数量</p><p>(12−9)×4 = 3×4 = 12 元</p><p class="sp"></p><p class="b hl" style="--hc:#7C56E8">12×4 − 9×4 = (12−9)×4</p><p class="hl" style="--hc:#5C6E7E">这就是四下要学的乘法分配律</p></article></div>
+      <div class="pit"><i>!</i><p>速度不写复合单位，是这个单元唯一的「必丢分」点 —— 每分钟走 75 米，答案必须写「75 米/分」。</p></div></section>
+<section class="page"><header class="ph"><span class="badge grape">五</span><div><h2>平行四边形和梯形 ①　平行与垂直</h2><p class="sub">同一平面内，两条直线只有两种关系 —— 没有第三种</p></div></header>
+      <div class="fx grape">不相交 → 互相平行 a ∥ b　　　相交成直角 → 互相垂直 a ⊥ b</div>
+      <div class="cards c2"><article class="card mint">
+    <span class="ic">垂</span>
+    <div class="cb"><h3>垂直的两个重要结论</h3><p>① 从直线外一点到这条直线，</p><p class="b hl" style="--hc:#0FA98B">　垂直的那条线段最短</p><p>　它的长度叫「点到直线的距离」</p><p>② 两条平行线之间的距离处处相等</p></div>
+  </article><article class="card rose">
+    <span class="ic">!</span>
+    <div class="cb"><h3>两个必错判断</h3><p class="b hl" style="--hc:#E23D7C">「不相交的两条直线互相平行」×</p><p>　少了「同一平面内」这个前提</p><p class="b hl" style="--hc:#E23D7C">「这条直线是平行线」×</p><p>　平行垂直都是两条线「互相」的关系</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>画平行四边形和梯形的高，画的全是垂直线段 —— 必须画虚线、标直角符号，这是上面两条结论的直接应用。</p></div></section>
+<section class="page"><header class="ph"><span class="badge grape">五</span><div><h2>平行四边形和梯形 ②　两种图形的定义</h2><p class="sub">差别只在「几组对边平行」，但后果完全不同</p></div></header>
+      <div class="cmps"><article class="cmp grape">
+      <span class="tag2">平行四边形</span>
+      <h3>两组对边分别平行</h3><p class="b">对边相等、对角相等</p><p class="sp"></p><p>高：从一条边上任意一点向对边画垂线，</p><p>这点到垂足之间的线段叫高，</p><p>垂足所在的那条边叫底</p><p class="sp"></p><p class="b hl" style="--hc:#7C56E8">容易变形（不稳定性）</p><p>伸缩门、升降晾衣架用的就是它</p><p class="hl" style="--hc:#5C6E7E">三角形正好相反 —— 具有稳定性</p></article><article class="cmp orange">
+      <span class="tag2">梯　形</span>
+      <h3>只有一组对边平行</h3><p class="b hl" style="--hc:#FF5A36">「只有」两个字是命根子</p><p class="sp"></p><p>平行的两条边叫上底、下底</p><p>不平行的两条边叫腰</p><p class="sp"></p><p class="b">等腰梯形</p><p>两腰相等</p><p class="b">直角梯形</p><p>有两个角是直角</p></article></div>
+      <div class="pit"><i>!</i><p>两组对边都平行的是平行四边形，不是梯形。平行四边形不属于梯形，梯形也不属于平行四边形 —— 两者并列，互不包含。</p></div></section>
+<section class="page"><header class="ph"><span class="badge grape">五</span><div><h2>平行四边形和梯形 ③　四边形家族关系</h2><p class="sub">谁包含谁，理清楚就不会乱</p></div></header>
+      <div class="fx grape">四边形 ⊃ 平行四边形 ⊃ 长方形 ⊃ 正方形　　　梯形与平行四边形并列</div>
+      <div class="cards c3"><article class="card sky">
+    <span class="ic">长</span>
+    <div class="cb"><h3>长方形</h3><p>两组对边分别平行 + 四个角都是直角</p><p class="b hl" style="--hc:#2D7FF9">→ 是特殊的平行四边形</p></div>
+  </article><article class="card mint">
+    <span class="ic">正</span>
+    <div class="cb"><h3>正方形</h3><p>四个角都是直角 + 四条边都相等</p><p class="b hl" style="--hc:#0FA98B">→ 既是特殊的长方形</p><p class="b hl" style="--hc:#0FA98B">　也是特殊的平行四边形</p></div>
+  </article><article class="card orange">
+    <span class="ic">梯</span>
+    <div class="cb"><h3>梯形</h3><p>只有一组对边平行</p><p class="b hl" style="--hc:#FF5A36">→ 和平行四边形并列</p><p>　互不包含</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>常考判断：「正方形是特殊的长方形」√　「平行四边形是特殊的梯形」×　「长方形是平行四边形」√</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">六</span><div><h2>条形统计图 ①　怎么画</h2><p class="sub">统计表看清准确的数，条形图一眼看出高低 —— 各有各的用处</p></div></header>
+      <div class="stepwrap withside">
+        <ol class="steps"><li class="sky"><span class="n">1</span>
+        <div><b>横轴写项目，纵轴写数量（要标单位）</b><i>纵轴不标单位要扣分</i></div></li><li class="sky"><span class="n">2</span>
+        <div><b>直条宽度一样、间隔一样</b><i>宽窄不一是常见失分点</i></div></li><li class="sky"><span class="n">3</span>
+        <div><b>在直条上面标出具体的数</b><i>不标数，看图的人得自己数格子</i></div></li><li class="sky"><span class="n">4</span>
+        <div><b>别忘了写标题</b><i>最容易漏的一步</i></div></li></ol><aside class="side sky">
+      <h3>1 格代表几</h3><p>数据小 → 1 格代表 1</p><p>数据一大，纸不够高 →</p><p class="b hl" style="--hc:#2D7FF9">让 1 格代表 2、5、10……</p><p class="sp"></p><p class="b">1 格代表几变了，</p><p class="b">直条高矮全变了，</p><p class="b hl" style="--hc:#E23D7C">但数据本身一个没变。</p></aside></div>
+      <div class="pit"><i>!</i><p>读图第一件事永远是：先看清 1 格代表几。不看就数格子，答案准错 —— 这是本单元最主要的失分点。</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">六</span><div><h2>条形统计图 ②　看图要会说话</h2><p class="sub">题目常问「你发现了什么」「你有什么建议」</p></div></header>
+      <div class="fx sky">答题模板：谁最多 / 谁最少　→　相差多少　→　所以建议……</div>
+      <div class="cards c3"><article class="card sky">
+    <span class="ic">①</span>
+    <div class="cb"><h3>先读数</h3><p>看清 1 格代表几</p><p>把每个直条的数读出来</p><p class="hl" style="--hc:#5C6E7E">晴 9 天、阴 6 天、多云 9 天……</p></div>
+  </article><article class="card mint">
+    <span class="ic">②</span>
+    <div class="cb"><h3>再比较</h3><p>谁最多、谁最少</p><p>相差多少（用减法）</p><p class="hl" style="--hc:#5C6E7E">晴和多云最多，雷阵雨最少，相差 7 天</p></div>
+  </article><article class="card grape">
+    <span class="ic">③</span>
+    <div class="cb"><h3>最后给结论</h3><p>要拿数据说话</p><p class="hl" style="--hc:#7C56E8">「晴天有 9 天，占了将近三分之一，</p><p class="hl" style="--hc:#7C56E8">　所以这个月适合安排户外活动」</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>只写「我觉得晴天多」拿不到分，必须带上具体数字。三句话模板，分就稳了。</p></div></section>
+<section class="page"><header class="ph"><span class="badge yellow">实践</span><div><h2>寻找宝藏 ①　描述位置的标准说法</h2><p class="sub">在校园平面图上找宝藏，要同时用上三样东西</p></div></header>
+      <div class="fx yellow">宝藏在校门「北偏东 30°」方向、距离 200 米处</div>
+      <div class="cards c3"><article class="card sky">
+    <span class="ic">向</span>
+    <div class="cb"><h3>方向</h3><p>东、南、西、北四个基本方向</p><p class="b hl" style="--hc:#2D7FF9">先说方向</p></div>
+  </article><article class="card rose">
+    <span class="ic">角</span>
+    <div class="cb"><h3>角度</h3><p>偏了多少度，用量角器量</p><p class="b hl" style="--hc:#E23D7C">再说角度</p></div>
+  </article><article class="card mint">
+    <span class="ic">距</span>
+    <div class="cb"><h3>距离</h3><p>多少米，按比例尺换算</p><p class="b hl" style="--hc:#0FA98B">最后说距离</p></div>
+  </article></div>
+      <div class="pit"><i>!</i><p>三样缺一个都定不下位置。只说「在北边」，方圆几百米都算北边。</p></div></section>
+<section class="page"><header class="ph"><span class="badge yellow">实践</span><div><h2>寻找宝藏 ②　两个最容易栽的地方</h2><p class="sub">说反了、忘了换观测点，全盘皆错</p></div></header>
+      <div class="cmps"><article class="cmp rose">
+      <span class="tag2">写反了</span>
+      <h3>先写的字是起点</h3><p class="b hl" style="--hc:#0FA98B">北偏东 30°</p><p>从「正北」开始，朝「东」转 30°</p><p class="sp"></p><p class="b hl" style="--hc:#E23D7C">东偏北 30°</p><p>从「正东」开始，朝「北」转 30°</p><p class="sp"></p><p class="b hl" style="--hc:#E23D7C">这是完全不同的两个方向！</p></article><article class="cmp grape">
+      <span class="tag2">忘了换</span>
+      <h3>观测点会换人</h3><p>① 先找到观测点（从哪儿开始看）</p><p>② 用量角器量出偏角</p><p>③ 按图上距离和比例尺算实际距离</p><p>④ 按线索一步步走</p><p class="sp"></p><p class="b">走到第二个点之后，</p><p class="b hl" style="--hc:#7C56E8">观测点换人了！</p><p>方向要从新的点重新算，</p><p>不能还按校门口那个方向。</p></article></div>
+      <div class="pit"><i>!</i><p>做多步寻宝题，每走一步就在草稿上重画一次「十字方向线」，把新的观测点标出来。</p></div></section>
+<section class="page"><header class="ph"><span class="badge sky">七</span><div><h2>复习与关联 ①　全册一张表</h2><p class="sub">每个单元只记一句话，就能把整册串起来</p></div></header>
+      <table class="tb"><thead><tr><th>单元</th><th>一句话抓住</th></tr></thead>
+      <tbody><tr><th style="--rc:#2D7FF9">一 万以上数</th><td>四位一级；每级末尾的 0 不读，中间连着几个只读一个「零」</td></tr><tr><th style="--rc:#FFC02E">实践 1 亿</th><td>量小样本 → 算倍数 → 换成能想象的单位</td></tr><tr><th style="--rc:#E23D7C">二 角的度量</th><td>中心对顶点、0 线对一边；钝角要 &gt; 90° 且 &lt; 180°</td></tr><tr><th style="--rc:#FF5A36">三 乘两位数</th><td>第二行用十位乘，末位写在十位下面 —— 往左错一位</td></tr><tr><th style="--rc:#0FA98B">四 数量模型</th><td>总量 = 分量＋分量；总价 = 单价×数量；路程 = 速度×时间</td></tr><tr><th style="--rc:#7C56E8">五 平行四边形</th><td>同一平面内只有相交和不相交；梯形「只有一组」对边平行</td></tr><tr><th style="--rc:#2D7FF9">六 条形统计图</th><td>读图第一件事 —— 先看清 1 格代表几</td></tr><tr><th style="--rc:#FFC02E">实践 寻找宝藏</th><td>方向 + 角度 + 距离，先写的那个字是起点</td></tr></tbody></table></section>
+<section class="page"><header class="ph"><span class="badge rose">七</span><div><h2>复习与关联 ②　最爱扣分的 14 个坑</h2><p class="sub">全是真题里反复出现的，一条一条过</p></div></header>
+      <ol class="pits"><li><span class="n">1</span><div><b>读数零读多了</b><i>40080000 读「四千零八万」</i></div></li><li><span class="n">2</span><div><b>改写/近似数混符号</b><i>改写用 =，近似数用 ≈</i></div></li><li><span class="n">3</span><div><b>以为 0 不是自然数</b><i>0 是最小的自然数</i></div></li><li><span class="n">4</span><div><b>算盘上珠当成 1</b><i>上珠 = 5，上 1 下 3 是 8</i></div></li><li><span class="n">5</span><div><b>量角器读错圈</b><i>边从哪边的 0 开始读哪圈</i></div></li><li><span class="n">6</span><div><b>把 180° 当钝角</b><i>180° 是平角</i></div></li><li><span class="n">7</span><div><b>以为边长角就大</b><i>角只跟张口有关</i></div></li><li><span class="n">8</span><div><b>竖式第二行没错位</b><i>十位乘 → 末位对十位</i></div></li><li><span class="n">9</span><div><b>因数中间的 0 跳过</b><i>中间 0 要占位</i></div></li><li><span class="n">10</span><div><b>估算方向搞反</b><i>够不够往大估，装不装得下往小估</i></div></li><li><span class="n">11</span><div><b>速度不写复合单位</b><i>要写 75 米/分</i></div></li><li><span class="n">12</span><div><b>看到「还剩」就减</b><i>剩下的和拿走的都是分量</i></div></li><li><span class="n">13</span><div><b>说「这条直线是平行线」</b><i>平行是两条线互相的关系</i></div></li><li><span class="n">14</span><div><b>把平行四边形当梯形</b><i>梯形「只有一组」对边平行</i></div></li></ol></section>
+</div>
+
+<div class="foot">
+  <button id="prev">← 上一页</button>
+  <div class="prog"><span id="bar"></span></div>
+  <span class="pn"><b id="cur">1</b> / 25</span>
+  <button id="next">下一页 →</button>
+</div>
+
+<script>
+(function(){
+  var P=[].slice.call(document.querySelectorAll(".page"));
+  var CH=[[0,0],[1,1],[2,4],[5,6],[7,9],[10,12],[13,15],[16,18],[19,20],[21,22],[23,24]];
+  var i=0;
+  function show(k){
+    i=Math.max(0,Math.min(P.length-1,k));
+    P.forEach(function(p,n){p.classList.toggle("on",n===i)});
+    document.getElementById("cur").textContent=i+1;
+    document.getElementById("bar").style.width=((i+1)/P.length*100)+"%";
+    document.getElementById("prev").disabled=i===0;
+    document.getElementById("next").disabled=i===P.length-1;
+    var ci=CH.findIndex(function(c){return i>=c[0]&&i<=c[1]});
+    [].forEach.call(document.querySelectorAll(".chip"),function(b,n){
+      b.classList.toggle("on",n===ci);
+      if(n===ci) b.scrollIntoView({block:"nearest",inline:"center"});
+    });
+    window.scrollTo(0,0);
+    try{localStorage.setItem("pg:四上数学精华版",i)}catch(e){}
+  }
+  document.getElementById("prev").onclick=function(){show(i-1)};
+  document.getElementById("next").onclick=function(){show(i+1)};
+  document.addEventListener("click",function(e){
+    var g=e.target.closest("[data-goto]"); if(!g) return;
+    e.preventDefault(); show(+g.dataset.goto);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();show(i+1)}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(i-1)}
+    if(e.key==="Home")show(0); if(e.key==="End")show(P.length-1);
+  });
+  var x0=null;
+  document.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>60) show(i+(dx<0?1:-1));
+  },{passive:true});
+  var saved=0; try{saved=+localStorage.getItem("pg:四上数学精华版")||0}catch(e){}
+  show(saved);
+})();
+</script>
+
+</body>
+</html>

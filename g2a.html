@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{margin:0}
+body{margin:0;background:#fafaf9;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>二上数学精华版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EDF2F6; --grid:rgba(45,127,249,.11);
+  --card:#FFFFFF; --card2:#F5F8FB;
+  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7;
+  --shadow:rgba(22,32,43,.22);
+  --orange:#FF5A36; --yellow:#FFC02E; --mint:#0FA98B;
+  --sky:#2D7FF9; --grape:#7C56E8; --rose:#E23D7C;
+  --ok:#0FA98B; --bad:#E23D7C;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F1720; --grid:rgba(126,180,255,.08);
+    --card:#18232F; --card2:#1E2B39;
+    --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+    --shadow:rgba(0,0,0,.5);
+    --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+    --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+    --ok:#2FD3AE; --bad:#FF6FA5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1720; --grid:rgba(126,180,255,.08);
+  --card:#18232F; --card2:#1E2B39;
+  --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+  --shadow:rgba(0,0,0,.5);
+  --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+  --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+  --ok:#2FD3AE; --bad:#FF6FA5;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 90px}
+h1,h2,h3,h4,.kk{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400;letter-spacing:.02em}
+.num{font-family:"Fredoka","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+
+.hero{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--shadow);padding:26px 24px 22px}
+.hero h1{margin:6px 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.2;text-wrap:balance}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.lede{margin:0 0 4px;max-width:62ch;color:var(--soft);font-size:16.5px}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;background:var(--card2);color:var(--ink);padding:5px 13px 6px;font-size:14px;text-decoration:none;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;transition:transform .12s,background .12s}
+.chip:hover{transform:translate(-1px,-2px);background:var(--yellow);color:#16202B}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.chip.sx{border-style:dashed}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.lv{--lc:var(--sky);background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);margin-top:34px;overflow:hidden}
+.lv.sx{border-style:dashed}
+.lv-head{display:flex;align-items:center;gap:13px;padding:14px 20px;background:var(--lc);border-bottom:3px solid var(--ink);color:#fff}
+.lv-badge{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:18px;border:2px solid var(--ink)}
+.lv-head h2{margin:0;font-size:clamp(19px,3.4vw,25px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.lv-head .tag{margin-left:auto;font-size:12.5px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.lv-body{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:880px){.lv-body{grid-template-columns:1fr}}
+.talk{padding:20px 22px;border-right:2px dashed var(--line)}
+@media (max-width:880px){.talk{border-right:none;border-bottom:2px dashed var(--line)}}
+.play{padding:20px 22px;background:var(--card2)}
+.talk p{margin:0 0 11px}
+.say{font-size:16.5px}
+.say b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 34%,transparent) 62%);padding:0 2px}
+
+h4.sub{margin:20px 0 9px;font-size:18px;color:var(--lc);display:flex;align-items:center;gap:9px}
+h4.sub:first-child{margin-top:0}
+h4.sub .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--lc);color:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:14px;font-weight:700}
+h4.sub::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--lc) 28%,transparent);border-radius:1px}
+
+.note{display:flex;gap:10px;align-items:flex-start;border-left:4px solid var(--lc);background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;margin:12px 0 0;font-size:15px;line-height:1.68}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.warn{--lc:var(--rose)}
+.note strong{color:var(--ink)}
+.kj{margin-top:12px;padding:12px 15px;background:var(--ink);color:var(--paper);border-radius:12px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:.03em}
+.kj span{color:var(--yellow)}
+table.tb{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+table.tb th,table.tb td{border:2px solid var(--line);padding:6px 9px;text-align:left}
+table.tb th{background:color-mix(in srgb,var(--lc) 16%,transparent);font-weight:700}
+table.tb td b{color:var(--lc)}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.lbl{font-size:13.5px;color:var(--soft);font-weight:700}
+button.btn{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15px;border:2px solid var(--ink);border-radius:11px;background:var(--card);color:var(--ink);padding:5px 14px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);transition:transform .1s,box-shadow .1s,background .1s}
+button.btn:hover{background:var(--yellow);color:#16202B}
+button.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+button.btn.pri{background:var(--lc,var(--sky));color:#fff}
+button.btn.pri:hover{filter:brightness(1.1)}
+button.btn.sm{font-size:13.5px;padding:3px 10px 4px;border-radius:9px}
+.stepper{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:11px;background:var(--card);padding:2px 4px}
+.stepper button{border:none;background:none;font-size:19px;line-height:1;cursor:pointer;color:var(--ink);width:27px;height:27px;border-radius:7px;font-family:"Fredoka",sans-serif}
+.stepper button:hover{background:var(--yellow);color:#16202B}
+.stepper .v{min-width:32px;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px}
+select,input[type=number]{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 8px}
+input[type=number]{width:96px}
+.readout{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;text-align:center}
+.readout .big{font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(21px,4.4vw,30px);line-height:1.3;color:var(--lc,var(--sky))}
+.readout .sub{font-size:14.5px;color:var(--soft)}
+.stepnote{margin-top:10px;font-size:15px;background:var(--card);border:2px dashed var(--line);border-radius:11px;padding:9px 12px}
+.svgbox{background:var(--card);border:2px solid var(--ink);border-radius:13px;padding:8px;display:grid;place-items:center;overflow-x:auto}
+.svgbox svg{max-width:100%;height:auto;display:block}
+.tool{border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:16px;background:var(--card)}
+.tool>.tt{font-family:"ZCOOL KuaiLe",sans-serif;font-size:16px;color:var(--lc);margin-bottom:9px}
+
+/* 分类整理 */
+.pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:50px;padding:6px;border:2px dashed var(--line);border-radius:12px;background:var(--card)}
+.pool span{font-size:30px;line-height:1;cursor:pointer;transition:transform .12s}
+.pool span:hover{transform:scale(1.16)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.bin{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:7px;text-align:center;min-height:76px}
+.bin .bt{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:3px}
+.bin .bi{font-size:24px;line-height:1.25;word-break:break-all}
+.bin .bc{font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:var(--lc)}
+
+/* 点阵 */
+.dots{display:grid;gap:6px;justify-content:center;margin:8px 0}
+.dt{width:22px;height:22px;border-radius:50%;background:var(--lc);border:2px solid var(--ink)}
+.dt.row0{background:var(--yellow)}
+
+/* 口诀表 */
+.mt{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-family:"Fredoka",sans-serif;font-size:12px}
+.mt b{border:1.5px solid var(--line);border-radius:5px;background:var(--card);text-align:center;padding:4px 0;font-weight:600;cursor:pointer}
+.mt b.hd{background:var(--ink);color:var(--paper);cursor:default}
+.mt b.on{background:var(--lc);color:#fff;border-color:var(--ink)}
+.mt b.dim{opacity:.28}
+
+/* 乘除关系 */
+.tri{display:grid;gap:7px;margin:10px 0}
+.trow{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-size:17px}
+.trow .tg{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:var(--card)}
+.trow .tg.a{background:var(--yellow);color:#16202B}
+.trow .tg.b{background:var(--mint);color:#fff}
+.trow .tg.c{background:var(--grape);color:#fff}
+
+/* 尺子 */
+.rulerbox{overflow-x:auto}
+
+.pits{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.pits h2{margin:0;padding:14px 20px;background:var(--rose);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.pitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.pit{padding:15px 20px;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.pit h3{margin:0 0 5px;font-size:16.5px;color:var(--rose)}
+.pit p{margin:0;font-size:15px;color:var(--soft)}
+.pit p b{color:var(--ink)}
+
+.quiz{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.quiz h2{margin:0;padding:14px 20px;background:var(--grape);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.quiz.drill h2{background:var(--orange)}
+.qbody{padding:18px 20px}
+.q{padding:13px 0;border-bottom:2px dashed var(--line)}
+.q:last-of-type{border-bottom:none}
+.q .qt{font-size:16.5px;margin-bottom:9px}
+.q .qt em{font-style:normal;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--grape)}
+.utag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ut,var(--sky));border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px 2px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;border:2px solid var(--ink);border-radius:10px;background:var(--card2);color:var(--ink);padding:5px 15px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.opt:hover{background:var(--yellow);color:#16202B}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;box-shadow:none}
+.fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.4em}
+.fb b{color:var(--ink)}
+.trap{margin-top:8px;font-size:15px;border-left:4px solid var(--rose);background:color-mix(in srgb,var(--rose) 10%,transparent);border-radius:0 10px 10px 0;padding:9px 12px;display:none}
+.trap.show{display:block}
+.trap b{color:var(--ink)}
+.trap .tl{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;color:var(--rose);font-size:15px;display:block;margin-bottom:2px}
+.score{margin-top:16px;padding:13px 16px;border:2px solid var(--ink);border-radius:13px;background:var(--ink);color:var(--paper);font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:18px;text-align:center}
+.score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
+footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">人教版 · 2026 年秋在用 · 二年级上册 · 精华版</div>
+  <h1>二年级最大的事：<span class="hl">学会乘法和除法</span></h1>
+  <p class="lede">这一册的重头是<b>乘法口诀</b>和<b>表内除法</b>。新教材把乘除法整个提前到了二年级，而且<b>先学 1~6，再学 7~9</b>，中间插进厘米和米。右边全是能点能拖的工具 —— 口诀表能点、点阵会变、尺子能量。</p>
+  <div class="chips">
+    <a class="chip" href="#u1" style="--c:var(--sky)"><i class="dot"></i>一 分类与整理</a>
+    <a class="chip" href="#u2" style="--c:var(--rose)"><i class="dot"></i>二 1~6 表内乘法</a>
+    <a class="chip" href="#u3" style="--c:var(--orange)"><i class="dot"></i>三 1~6 表内除法</a>
+    <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 校园小导游</a>
+    <a class="chip" href="#u4" style="--c:var(--mint)"><i class="dot"></i>四 厘米和米</a>
+    <a class="chip sx" href="#s2" style="--c:var(--yellow)"><i class="dot"></i>实践 身体上的尺子</a>
+    <a class="chip" href="#u5" style="--c:var(--grape)"><i class="dot"></i>五 7~9 乘除法</a>
+    <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>12 个坑</a>
+    <a class="chip" href="#drill" style="--c:var(--rose)"><i class="dot"></i>易错题 18 道</a>
+    <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>六 复习与关联</a>
+  </div>
+</header>
+
+<!-- 一 分类与整理 -->
+<section class="lv" id="u1" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">一</div><h2>分类与整理</h2><span class="tag">点着分一分</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>分类的关键是「按什么分」</h4>
+      <p class="say">一堆东西可以按<b>形状</b>分，也可以按<b>颜色</b>分，还可以按<b>用途</b>分。<b>标准不一样，分出来的结果就不一样，但都对。</b></p>
+      <p class="say">做题时必须能说出一句：<b>「我是按 ___ 分的。」</b>说不出来就是没想清楚。</p>
+
+      <h4 class="sub"><span class="n">2</span>两条铁律</h4>
+      <p class="say">① <b>不重不漏</b> —— 每个东西只能进一个堆，一个也不能剩下<br>② <b>各堆加起来 = 总数</b> —— 这是唯一的检查办法</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>本单元唯一的失分点：</strong>分完不做加总检查。<b>各堆数量相加必须等于原来的总数</b>，对不上就是漏了或者重了。这个习惯要练到自动。</div></div>
+
+      <h4 class="sub"><span class="n">3</span>整理成统计表</h4>
+      <p class="say">分完要填表。记录常用画「<b>正</b>」字：一笔一个，写满一个「正」正好 <b>5 个</b>。</p>
+
+      <h4 class="sub"><span class="n">4</span>看表回答问题</h4>
+      <p class="say">「一共多少」→ <b>加法</b><br>「最多的比最少的多几个」→ <b>减法</b><br>「还差几个到 20」→ <b>减法</b></p>
+      <div class="note"><span class="ic">📊</span><div><strong>会分析才算会：</strong>数据出来要能说一句结论 ——「圆形最多，所以……」。考试常让你「提一条建议」。</div></div>
+      <div class="kj">先说清<span>按什么分</span><br>不重不漏，各堆加起来 = <span>总数</span><br>一个「正」= <span>5</span> 个</div>
+    </div>
+    <div class="play">
+      <div class="row">
+        <span class="lbl">这一堆东西：</span>
+        <button class="btn sm pri" data-by="shape">按形状分</button>
+        <button class="btn sm" data-by="color">按颜色分</button>
+        <button class="btn sm" id="cReset">重新洗一堆</button>
+      </div>
+      <div class="pool" id="pool"></div>
+      <div class="bins" id="bins"></div>
+      <div class="readout" style="margin-top:10px"><div class="big num" id="cSum">—</div><div class="sub" id="cChk">—</div></div>
+      <div class="stepnote" id="cNote">同一堆东西，换个标准就分成不同的堆 —— 但总数永远不变。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 二 1~6 表内乘法 -->
+<section class="lv" id="u2" style="--lc:var(--rose)">
+  <div class="lv-head"><div class="lv-badge">二</div><h2>1~6 的表内乘法</h2><span class="tag">点阵 + 口诀表</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>乘法是什么</h4>
+      <p class="say"><b>求几个相同加数的和</b>，可以用乘法。<br>3+3+3+3 = 12，写成 <b>3 × 4 = 12</b> 或 <b>4 × 3 = 12</b>。</p>
+      <p class="say">读法：<b>3 乘 4</b>。<b>×</b> 叫乘号，两边的数叫<b>乘数</b>，结果叫<b>积</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>加数必须相同才能用乘法。</strong>2+3+4 有 3 个加数但不一样，<b>不能</b>写成乘法。这是判断题最爱考的。</div></div>
+
+      <h4 class="sub"><span class="n">2</span>看图写乘法</h4>
+      <p class="say"><b>几行几列，一乘就出来。</b>4 行 3 列 → 3×4 或 4×3，都是 12。<br>关键是先看清<b>「一份是几个」「有几份」</b>。</p>
+
+      <h4 class="sub"><span class="n">3</span>口诀怎么背</h4>
+      <p class="say">口诀是<b>小数在前</b>：三四十二（不说四三十二）。<br>积小于 10 的中间加「得」：<b>二三得六</b>、<b>一五得五</b>。</p>
+      <p class="say">1~6 的口诀一共 <b>21 句</b>（一一得一到六六三十六）。<b>每句能算两道乘法</b>（三四十二 → 3×4 和 4×3）。</p>
+
+      <h4 class="sub"><span class="n">4</span>0 和 1 的特殊规矩</h4>
+      <p class="say"><b>1 乘任何数都得那个数</b>：1×7=7<br><b>0 乘任何数都得 0</b>：0×9=0</p>
+      <div class="note warn"><span class="ic">⚠️</span><div>别把乘法的 0 和加法的 0 搞混：<b>0×5=0</b>（一个也没有），但 <b>0+5=5</b>。</div></div>
+
+      <h4 class="sub"><span class="n">5</span>乘加乘减</h4>
+      <p class="say"><b>先算乘，再算加减</b>：3×4+2 = 12+2 = 14。<br>这条规矩到三年级的混合运算还要用。</p>
+      <div class="kj">乘法 = 求<span>几个相同加数</span>的和<br>口诀<span>小数在前</span>，积小于 10 加「得」<br>一句口诀算<span>两道</span>乘法</div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">⭕ 点阵：几行几列</div>
+        <div class="row">
+          <span class="lbl">几行</span><span class="stepper"><button data-m="r-">−</button><span class="v num" id="mR">4</span><button data-m="r+">＋</button></span>
+          <span class="lbl">每行几个</span><span class="stepper"><button data-m="c-">−</button><span class="v num" id="mC">3</span><button data-m="c+">＋</button></span>
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="readout"><div class="big num" id="mAns">—</div><div class="sub kk" id="mKou">—</div></div>
+        <div class="stepnote" id="mAdd">—</div>
+      </div>
+      <div class="tool"><div class="tt">📋 乘法口诀表（点一格看口诀）</div>
+        <div class="row">
+          <button class="btn sm pri" id="mtSmall">只看 1~6</button>
+          <button class="btn sm" id="mtAll">看全表 1~9</button>
+        </div>
+        <div class="mt" id="mtGrid"></div>
+        <div class="readout" style="margin-top:10px"><div class="big kk" id="mtKou">点一格试试</div><div class="sub" id="mtTwo">—</div></div>
+      </div>
+      <div class="tool"><div class="tt">➗ 能不能写成乘法</div>
+        <div class="row"><button class="btn pri" id="cvGo">出一道题</button></div>
+        <div class="readout"><div class="big num" id="cvQ">—</div><div class="sub" id="cvHint">—</div></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" data-cv="1">能</button><button class="btn sm" data-cv="0">不能</button>
+        </div>
+        <div class="stepnote" id="cvFb">加数全都一样才能写成乘法。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三 1~6 表内除法 -->
+<section class="lv" id="u3" style="--lc:var(--orange)">
+  <div class="lv-head"><div class="lv-badge">三</div><h2>1~6 的表内除法</h2><span class="tag">分东西演示</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>除法就是「平均分」</h4>
+      <p class="say">关键两个字还是<b>平均</b> —— 每份必须<b>一样多</b>。<br>12 个苹果，<b>÷</b> 叫除号，读作「12 除以 3」。</p>
+
+      <h4 class="sub"><span class="n">2</span>两种分法，都用除法</h4>
+      <table class="tb"><tr><th>问法</th><th>意思</th><th>算式</th></tr>
+      <tr><td><b>平均分成 3 份</b>，每份几个</td><td>已知<b>份数</b>，求每份</td><td>12 ÷ 3 = 4</td></tr>
+      <tr><td><b>每份 3 个</b>，能分几份</td><td>已知<b>每份</b>，求份数</td><td>12 ÷ 3 = 4</td></tr></table>
+      <p class="say">算式一样，但<b>意思不同</b>。答句要跟着问法写：一个答「每份 4 个」，一个答「能分 4 份」。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>答句写反是高频扣分点。</strong>先看清问的是<b>每份几个</b>还是<b>能分几份</b>，再写答。</div></div>
+
+      <h4 class="sub"><span class="n">3</span>用乘法口诀算除法</h4>
+      <p class="say"><b>12 ÷ 3 = ?</b> → 想「三几十二」→ <b>三四十二</b> → 商是 <b>4</b>。<br>所以口诀背熟了，除法是白捡的。</p>
+
+      <h4 class="sub"><span class="n">4</span>一句口诀，四个算式</h4>
+      <p class="say"><b>三四十二</b> 能写出：<br>3×4=12　4×3=12　12÷3=4　12÷4=3<br>这叫<b>乘除法互逆</b>，填空题最爱考。</p>
+
+      <h4 class="sub"><span class="n">5</span>0 和 1 在除法里</h4>
+      <p class="say"><b>0 除以任何不是 0 的数都得 0</b>：0÷5=0<br><b>任何数除以 1 都得它自己</b>：7÷1=7<br><b>0 不能作除数</b> —— 5÷0 没有意义（0 个 0 也凑不出 5）。</p>
+      <div class="kj">除法 = <span>平均分</span>，每份一样多<br>算除法想<span>乘法口诀</span><br>一句口诀 → <span>4</span> 个算式</div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">🍎 分一分（两种分法）</div>
+        <div class="row">
+          <span class="lbl">一共</span><span class="stepper"><button data-d="t-">−</button><span class="v num" id="dT">12</span><button data-d="t+">＋</button></span>
+          <button class="btn sm pri" id="dMode">平均分成几份</button>
+        </div>
+        <div class="row">
+          <span class="lbl" id="dLbl">分成几份</span>
+          <span class="stepper"><button data-d="k-">−</button><span class="v num" id="dK">3</span><button data-d="k+">＋</button></span>
+        </div>
+        <div class="svgbox"><svg id="dSvg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="平均分演示"></svg></div>
+        <div class="readout" style="margin-top:8px"><div class="big num" id="dAns">—</div><div class="sub" id="dSay">—</div></div>
+        <div class="stepnote" id="dNote">—</div>
+      </div>
+      <div class="tool"><div class="tt">🔁 一句口诀写四个算式</div>
+        <div class="row">
+          <span class="stepper"><button data-f="a-">−</button><span class="v num" id="fA">3</span><button data-f="a+">＋</button></span>
+          <span class="lbl">×</span>
+          <span class="stepper"><button data-f="b-">−</button><span class="v num" id="fB">4</span><button data-f="b+">＋</button></span>
+        </div>
+        <div class="tri" id="fourEq"></div>
+        <div class="stepnote" id="fNote">—</div>
+      </div>
+      <div class="tool"><div class="tt">🧠 想乘法口诀算除法</div>
+        <div class="row"><button class="btn pri" id="qdGo">出一道除法</button><button class="btn" id="qdShow">看想法</button></div>
+        <div class="readout"><div class="big num" id="qdQ">—</div><div class="sub" id="qdA">点「出一道除法」</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 实践 校园小导游 -->
+<section class="lv sx" id="s1" style="--lc:var(--yellow)">
+  <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">校园小导游</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">乘除法用起来</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>这个活动在练什么</h4>
+      <p class="say">把刚学的<b>乘法和除法</b>拿到校园里用：数一数、算一算、说一说。不是新知识，是<b>把知识变成能解决的问题</b>。</p>
+
+      <h4 class="sub"><span class="n">2</span>三类常见问题</h4>
+      <table class="tb"><tr><th>场景</th><th>怎么想</th><th>用什么</th></tr>
+      <tr><td>每排 6 棵树，有 4 排</td><td>求总数</td><td><b>乘法</b> 6×4</td></tr>
+      <tr><td>24 人平均分成 4 组</td><td>求每份</td><td><b>除法</b> 24÷4</td></tr>
+      <tr><td>24 人每组 6 人</td><td>求份数</td><td><b>除法</b> 24÷6</td></tr></table>
+
+      <h4 class="sub"><span class="n">3</span>读题三步</h4>
+      <p class="say">① 知道了什么　② 要求什么　③ 用乘还是用除<br><b>求总数用乘，求每份或份数用除。</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两步问题要看清第一步。</strong>「每排 6 棵有 4 排，送走 5 棵还剩几棵？」<b>先乘再减</b>：6×4=24，24−5=19。第一步算出来要记住。</div></div>
+
+      <h4 class="sub"><span class="n">4</span>说清楚也算本事</h4>
+      <p class="say">当小导游要能说：「我们操场有 4 排树，<b>每排 6 棵</b>，一共 <b>24 棵</b>。」<br><b>把「每份是几」说出来</b>，别人才听得懂。</p>
+      <div class="kj">求<span>总数</span> → 乘法<br>求<span>每份</span>或<span>份数</span> → 除法<br>两步题：第一步结果<span>记住</span></div>
+    </div>
+    <div class="play">
+      <div class="row"><span class="lbl">校园场景生成器</span><button class="btn pri" id="sGo">换一个场景</button></div>
+      <div class="readout"><div class="big" style="font-size:19px;line-height:1.5" id="sQ">点「换一个场景」</div></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" data-sa="mul">用乘法</button>
+        <button class="btn sm" data-sa="div">用除法</button>
+        <button class="btn" id="sShow">看答案</button>
+      </div>
+      <div class="stepnote" id="sFb">先判断用乘还是用除，再看答案。</div>
+      <div class="tool"><div class="tt">🌳 两步问题：先乘再加减</div>
+        <div class="row">
+          <span class="lbl">每排</span><span class="stepper"><button data-w="a-">−</button><span class="v num" id="wA">6</span><button data-w="a+">＋</button></span>
+          <span class="lbl">棵，共</span><span class="stepper"><button data-w="b-">−</button><span class="v num" id="wB">4</span><button data-w="b+">＋</button></span>
+          <span class="lbl">排，送走</span><span class="stepper"><button data-w="c-">−</button><span class="v num" id="wC">5</span><button data-w="c+">＋</button></span>
+          <span class="lbl">棵</span>
+        </div>
+        <div class="readout"><div class="big num" id="wAns">—</div><div class="sub" id="wSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 四 厘米和米 -->
+<section class="lv" id="u4" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">四</div><h2>厘米和米</h2><span class="tag">尺子能量</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>为什么要有统一单位</h4>
+      <p class="say">用手掌量、用脚长量，每个人量出来都不一样。所以要有<b>大家都认的单位</b> —— 厘米和米。</p>
+
+      <h4 class="sub"><span class="n">2</span>两个单位，一个进率</h4>
+      <p class="say"><b>1 米 = 100 厘米</b>（这一册只学这两个单位）<br>量<b>短</b>的用厘米（铅笔、橡皮、手指），量<b>长</b>的用米（教室、身高、操场）。</p>
+
+      <h4 class="sub"><span class="n">3</span>用尺子量的三条规矩</h4>
+      <p class="say">① 物体<b>左端对准 0 刻度</b>　② 尺子<b>放平贴紧</b>　③ 看<b>右端对着几</b>，就是几厘米</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>断尺读数（必考）：</strong>没从 0 开始时，用 <b>右端读数 − 左端读数</b>。从 3 量到 11，长度是 <b>8 厘米</b>，不是 11。<br>还有一种：尺子断了从 2 开始，也一样用减法。</div></div>
+
+      <h4 class="sub"><span class="n">4</span>估一估</h4>
+      <p class="say">先用身体估，再用尺子量。<b>1 厘米</b> ≈ 手指甲宽；<b>1 米</b> ≈ 张开双臂的一多半。<br>填单位靠常识：「铅笔长 18 <b>厘米</b>」对，写「18 米」就成了金箍棒。</p>
+
+      <h4 class="sub"><span class="n">5</span>线段</h4>
+      <p class="say"><b>线段是直的，有两个端点，可以量出长度。</b>画线段要用尺子，从 0 刻度画到要的长度。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>常考：数线段。</strong>一条线上有 3 个点，能数出 <b>3</b> 条线段（1+2）；4 个点是 <b>6</b> 条（1+2+3）。按顺序数，别漏。</div></div>
+      <div class="kj">1 米 = <span>100</span> 厘米<br>左端对 <span>0</span> 刻度，右端读几就是几<br>断尺：<span>右端 − 左端</span></div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">📐 尺子读数（含断尺）</div>
+        <div class="rulerbox svgbox"><svg id="ruler" viewBox="0 0 340 120" width="340" height="120" role="img" aria-label="尺子读数"></svg></div>
+        <div class="row" style="margin-top:10px">
+          <span class="lbl">左端</span><span class="stepper"><button data-r="a-">−</button><span class="v num" id="rA">0</span><button data-r="a+">＋</button></span>
+          <span class="lbl">右端</span><span class="stepper"><button data-r="b-">−</button><span class="v num" id="rB">8</span><button data-r="b+">＋</button></span>
+          <span class="lbl">厘米</span>
+        </div>
+        <div class="readout"><div class="big num" id="rAns">—</div><div class="sub" id="rSub">—</div></div>
+      </div>
+      <div class="tool"><div class="tt">🔄 米和厘米换算</div>
+        <div class="row">
+          <input type="number" id="uV" value="3" min="0" step="any">
+          <select id="uU"><option value="m">米</option><option value="cm" selected>厘米</option></select>
+        </div>
+        <div class="readout"><div class="big num" id="uAns">—</div><div class="sub" id="uSub">—</div></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" data-p="1|m">1 米</button>
+          <button class="btn sm" data-p="250|cm">250 厘米</button>
+          <button class="btn sm" data-p="18|cm">18 厘米</button>
+        </div>
+      </div>
+      <div class="tool"><div class="tt">🔢 数一数：几条线段</div>
+        <div class="row">
+          <span class="lbl">线上有几个点</span>
+          <span class="stepper"><button data-sg="-">−</button><span class="v num" id="sgN">4</span><button data-sg="+">＋</button></span>
+        </div>
+        <div class="svgbox"><svg id="sgSvg" viewBox="0 0 320 90" width="320" height="90" role="img" aria-label="数线段"></svg></div>
+        <div class="readout"><div class="big num" id="sgAns">—</div><div class="sub" id="sgSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 实践 身体上的尺子 -->
+<section class="lv sx" id="s2" style="--lc:var(--yellow)">
+  <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">身体上的尺子</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">用身体估长度</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>身上自带的量具</h4>
+      <table class="tb"><tr><th>身体部位</th><th>大约</th><th>能量什么</th></tr>
+      <tr><td><b>指甲宽</b></td><td>1 厘米</td><td>橡皮、纽扣</td></tr>
+      <tr><td><b>一拃</b>（张开拇指到中指）</td><td>12~15 厘米</td><td>课本、桌面</td></tr>
+      <tr><td><b>一步</b></td><td>40~50 厘米</td><td>教室长度</td></tr>
+      <tr><td><b>双臂张开</b></td><td>约等于身高</td><td>黑板、绳子</td></tr></table>
+
+      <h4 class="sub"><span class="n">2</span>怎么用它估</h4>
+      <p class="say">先量出<b>自己</b>的一拃有多少厘米（比如 13 厘米），然后数出物体有几拃，<b>一乘就出来</b>。<br>桌子 6 拃 × 13 厘米 = 约 <b>78 厘米</b>。</p>
+      <div class="note"><span class="ic">✋</span><div><strong>这就是乘法的用处：</strong>估长度 = <b>一份的长度 × 份数</b>。学过的乘法在这里直接派上用场。</div></div>
+
+      <h4 class="sub"><span class="n">3</span>估和量的关系</h4>
+      <p class="say"><b>先估，再量，然后比一比差多少。</b>估得越来越准，说明对长度有感觉了 —— 这才是这个活动的目的。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>身体尺子每人不一样。</strong>所以用它只能<b>估</b>，要准确必须用真尺子。考试问「为什么大家量出来不一样」，答案就是这个。</div></div>
+      <div class="kj">估长度 = <span>一份长度 × 份数</span><br>身体尺子只能<span>估</span>，要准用<span>真尺子</span></div>
+    </div>
+    <div class="play">
+      <div class="row">
+        <span class="lbl">我的一拃是</span>
+        <span class="stepper"><button data-b="z-">−</button><span class="v num" id="bZ">13</span><button data-b="z+">＋</button></span>
+        <span class="lbl">厘米</span>
+      </div>
+      <div class="row">
+        <span class="lbl">物体有</span>
+        <span class="stepper"><button data-b="n-">−</button><span class="v num" id="bN">6</span><button data-b="n+">＋</button></span>
+        <span class="lbl">拃长</span>
+      </div>
+      <div class="svgbox"><svg id="bSvg" viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="用拃估长度"></svg></div>
+      <div class="readout" style="margin-top:8px"><div class="big num" id="bAns">—</div><div class="sub" id="bSub">—</div></div>
+      <div class="stepnote" id="bNote">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- 五 7~9 的表内乘除法 -->
+<section class="lv" id="u5" style="--lc:var(--grape)">
+  <div class="lv-head"><div class="lv-badge">五</div><h2>7~9 的表内乘、除法</h2><span class="tag">口诀表补齐</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>把口诀表补完</h4>
+      <p class="say">1~6 已经会了，这一单元补上 <b>7、8、9</b>。全表一共 <b>45 句</b>，补完就齐了。</p>
+      <p class="say">难背的就那几句：<b>七八五十六、六八四十八、七九六十三、八九七十二</b>。集中练这几句就够。</p>
+
+      <h4 class="sub"><span class="n">2</span>9 的口诀有捷径</h4>
+      <p class="say"><b>9 × 几 = 几十 减 几</b>：<br>9×7 = 70 − 7 = <b>63</b>　　9×8 = 80 − 8 = <b>72</b></p>
+      <p class="say">还有一条检查法：<b>9 的乘法结果，十位和个位加起来都是 9</b>（63 → 6+3=9，72 → 7+2=9）。算完扫一眼就能自查。</p>
+
+      <h4 class="sub"><span class="n">3</span>7 和 8 的窍门</h4>
+      <p class="say"><b>拆开算</b>：7×8 不熟？拆成 7×4 + 7×4 = 28+28 = <b>56</b>。<br>或者 8×7 = 8×5 + 8×2 = 40+16 = <b>56</b>。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>先记 5 的和 10 的。</strong>5×几、10×几最好背，拿它们当跳板去凑别的，比死记快。</div></div>
+
+      <h4 class="sub"><span class="n">4</span>除法还是想口诀</h4>
+      <p class="say"><b>56 ÷ 7 = ?</b> → 想「七几五十六」→ <b>七八五十六</b> → 商 <b>8</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>本单元最大的失分点还是口诀不熟。</strong>口诀卡一秒，除法就卡一秒，后面三年级的笔算除法会更卡。<b>这一册必须背到条件反射。</b></div></div>
+
+      <h4 class="sub"><span class="n">5</span>解决问题：倍</h4>
+      <p class="say">「小明 4 个，小红是他的 3 <b>倍</b>」→ 求几倍是多少，用<b>乘法</b> 4×3=12<br>「小红 12 个，是小明的几倍」→ 求是几倍，用<b>除法</b> 12÷4=3</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><b>「倍」后面不写单位</b>：答「3 倍」，不能写「3 个」。倍是关系，不是数量。</div></div>
+      <div class="kj">9 × 几 = <span>几十减几</span><br>9 的积：十位 + 个位 = <span>9</span><br>求几倍是多少 → <span>×</span>　求是几倍 → <span>÷</span></div>
+    </div>
+    <div class="play">
+      <div class="tool"><div class="tt">🎯 难句专练（7、8、9）</div>
+        <div class="row"><button class="btn pri" id="hGo">出一道</button><button class="btn" id="hShow">看答案</button></div>
+        <div class="readout"><div class="big num" id="hQ">—</div><div class="sub" id="hA">点「出一道」，专挑最难背的那几句</div></div>
+      </div>
+      <div class="tool"><div class="tt">✨ 9 的乘法捷径</div>
+        <div class="row">
+          <span class="lbl">9 ×</span>
+          <span class="stepper"><button data-n9="-">−</button><span class="v num" id="n9">7</span><button data-n9="+">＋</button></span>
+        </div>
+        <div class="readout"><div class="big num" id="n9Ans">—</div><div class="sub" id="n9Sub">—</div></div>
+        <div class="stepnote" id="n9Chk">—</div>
+      </div>
+      <div class="tool"><div class="tt">🧩 拆开算 7×8</div>
+        <div class="row">
+          <span class="stepper"><button data-sp="a-">−</button><span class="v num" id="spA">7</span><button data-sp="a+">＋</button></span>
+          <span class="lbl">×</span>
+          <span class="stepper"><button data-sp="b-">−</button><span class="v num" id="spB">8</span><button data-sp="b+">＋</button></span>
+        </div>
+        <div class="tri" id="spOut"></div>
+        <div class="stepnote" id="spNote">—</div>
+      </div>
+      <div class="tool"><div class="tt">📊 倍：乘还是除</div>
+        <div class="row">
+          <span class="lbl">小明</span><span class="stepper"><button data-t="a-">−</button><span class="v num" id="tA">4</span><button data-t="a+">＋</button></span>
+          <span class="lbl">个，小红是他的</span><span class="stepper"><button data-t="k-">−</button><span class="v num" id="tK">3</span><button data-t="k+">＋</button></span>
+          <span class="lbl">倍</span>
+        </div>
+        <div class="tri" id="tBars"></div>
+        <div class="readout"><div class="big num" id="tAns">—</div><div class="sub" id="tSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pits" id="pits">
+  <h2>⚠️ 二上最爱扣分的 12 个坑</h2>
+  <div class="pitlist">
+    <div class="pit"><h3>分类后不做加总检查</h3><p>各堆相加必须等于总数。<b>对不上就是漏了或重了。</b></p></div>
+    <div class="pit"><h3>说不出按什么分的</h3><p>标准不同结果不同都对。<b>但必须能说出标准。</b></p></div>
+    <div class="pit"><h3>加数不同也写成乘法</h3><p>2+3+4 不能写乘法。<b>加数必须全一样。</b></p></div>
+    <div class="pit"><h3>口诀说成「四三十二」</h3><p>口诀<b>小数在前</b>：三四十二。</p></div>
+    <div class="pit"><h3>0 的乘除搞混</h3><p>0×5=0，0+5=5。<b>0 不能作除数。</b></p></div>
+    <div class="pit"><h3>除法答句写反</h3><p>看清问「每份几个」还是「能分几份」。</p></div>
+    <div class="pit"><h3>忘了平均分</h3><p>每份必须一样多。<b>不平均不能用除法。</b></p></div>
+    <div class="pit"><h3>断尺直接读右端</h3><p>从 3 量到 11 是 8 厘米。<b>右端减左端。</b></p></div>
+    <div class="pit"><h3>米和厘米填反</h3><p>铅笔 18 厘米不是 18 米。<b>填完念一遍。</b></p></div>
+    <div class="pit"><h3>1 米 = 10 厘米</h3><p>是 <b>100</b> 厘米。别和分米的进率混。</p></div>
+    <div class="pit"><h3>「倍」后面加单位</h3><p>只能写「3 倍」。<b>倍是关系不是数量。</b></p></div>
+    <div class="pit"><h3>乘加没先算乘</h3><p>3×4+2 = 14。<b>先乘后加减。</b></p></div>
+  </div>
+</section>
+
+<section class="quiz drill" id="drill">
+  <h2>🕳️ 易错题特训（18 道）</h2>
+  <div class="qbody" id="dbody"></div>
+</section>
+
+<section class="quiz" id="quiz">
+  <h2>🏆 六 复习与关联 —— 期末大挑战（15 题）</h2>
+  <div class="qbody" id="qbody"></div>
+</section>
+
+<footer>
+  单元与页码按人教社电子课本《数学·二年级上册》目录核对 · 2026 年秋季在用版本<br>
+  一 分类与整理(1) / 二 1~6的表内乘法(10) / 三 1~6的表内除法(30) / 校园小导游(49) /<br>
+  四 厘米和米(55) / 身体上的尺子(68) / 五 7~9的表内乘、除法(73) / 六 复习与关联(91)
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+const NS="http://www.w3.org/2000/svg";
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const CN=["","一","二","三","四","五","六","七","八","九"];
+function cn(n){
+  if(n<10) return CN[n]||"零";
+  if(n===10) return "十";
+  if(n<20) return "十"+(n%10?CN[n%10]:"");
+  const t=Math.floor(n/10),o=n%10;
+  return CN[t]+"十"+(o?CN[o]:"");
+}
+function kou(a,b){
+  const s=Math.min(a,b),l=Math.max(a,b),p=a*b;
+  return CN[s]+CN[l]+(p<10?"得":"")+cn(p);
+}
+
+/* ===== 一 分类与整理 ===== */
+(function(){
+  const SHAPES=[["🔴","圆","红"],["🔵","圆","蓝"],["🟡","圆","黄"],
+                ["🟥","方","红"],["🟦","方","蓝"],["🟨","方","黄"],
+                ["🔺","三角","红"],["🔷","三角","蓝"]];
+  let items=[], by="shape";
+  function shuffle(){
+    items=[];
+    const n=12+Math.floor(Math.random()*5);
+    for(let i=0;i<n;i++) items.push(SHAPES[Math.floor(Math.random()*SHAPES.length)]);
+    render();
+  }
+  function render(){
+    const p=$("#pool"); p.innerHTML="";
+    items.forEach(it=>{const s=el("span");s.textContent=it[0];p.appendChild(s);});
+    const key = by==="shape"?1:2;
+    const groups={};
+    items.forEach(it=>{ (groups[it[key]] = groups[it[key]]||[]).push(it[0]); });
+    const b=$("#bins"); b.innerHTML="";
+    const names=Object.keys(groups).sort();
+    names.forEach(nm=>{
+      const d=el("div","bin");
+      d.innerHTML='<div class="bt">'+nm+(by==="shape"?"形":"色")+'</div><div class="bi">'+groups[nm].join("")+
+                  '</div><div class="bc num">'+groups[nm].length+' 个</div>';
+      b.appendChild(d);
+    });
+    const sum=names.reduce((a,nm)=>a+groups[nm].length,0);
+    $("#cSum").textContent=names.map(nm=>groups[nm].length).join(" + ")+" = "+sum;
+    $("#cChk").innerHTML="原来一共 <b>"+items.length+"</b> 个 → "+(sum===items.length?"✅ 各堆加起来正好对上":"❌ 对不上");
+    $("#cNote").innerHTML="现在按 <b>"+(by==="shape"?"形状":"颜色")+"</b> 分，分成 <b>"+names.length+"</b> 堆。"+
+      "换个标准会分成不同的堆数，<b>但总数永远是 "+items.length+"</b> —— 这就是检查的办法。";
+  }
+  document.querySelectorAll("[data-by]").forEach(b=>b.addEventListener("click",()=>{
+    by=b.dataset.by;
+    document.querySelectorAll("[data-by]").forEach(x=>x.classList.toggle("pri",x===b));
+    render();
+  }));
+  $("#cReset").addEventListener("click",shuffle);
+  shuffle();
+})();
+
+/* ===== 二 表内乘法 ===== */
+(function(){
+  let r=4,c=3;
+  function render(){
+    $("#mR").textContent=r; $("#mC").textContent=c;
+    const d=$("#dots"); d.style.gridTemplateColumns="repeat("+c+", 22px)"; d.innerHTML="";
+    for(let i=0;i<r*c;i++){ const s=el("span","dt"+(i<c?" row0":"")); d.appendChild(s); }
+    $("#mAns").textContent=c+" × "+r+" = "+(r*c)+"　（"+r+" × "+c+" 也是 "+(r*c)+"）";
+    $("#mKou").textContent="口诀："+kou(r,c);
+    const adds=new Array(r).fill(c).join(" + ");
+    $("#mAdd").innerHTML="黄色是<b>一份</b>（"+c+" 个），一共 <b>"+r+" 份</b>。<br>"+
+      "写成加法：<b>"+adds+" = "+(r*c)+"</b>　→ "+r+" 个 "+c+" 相加，就能写成乘法。";
+  }
+  document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.m;
+    if(k==="r+"&&r<9)r++; if(k==="r-"&&r>1)r--;
+    if(k==="c+"&&c<9)c++; if(k==="c-"&&c>1)c--;
+    render();
+  }));
+  // 口诀表
+  let max=6;
+  function mtR(){
+    const g=$("#mtGrid"); g.innerHTML="";
+    g.style.gridTemplateColumns="repeat(10, 1fr)";
+    const hd=el("b","hd"); hd.textContent="×"; g.appendChild(hd);
+    for(let j=1;j<=9;j++){ const h=el("b","hd"); h.textContent=j; g.appendChild(h); }
+    for(let i=1;i<=9;i++){
+      const h=el("b","hd"); h.textContent=i; g.appendChild(h);
+      for(let j=1;j<=9;j++){
+        const cell=el("b");
+        const inRange = i<=max && j<=max;
+        cell.textContent=i*j;
+        if(!inRange) cell.classList.add("dim");
+        cell.addEventListener("click",()=>{
+          g.querySelectorAll("b").forEach(x=>x.classList.remove("on"));
+          cell.classList.add("on");
+          $("#mtKou").textContent=kou(i,j);
+          $("#mtTwo").innerHTML="能算两道乘法：<b>"+i+"×"+j+"="+(i*j)+"</b>　<b>"+j+"×"+i+"="+(i*j)+"</b>"+
+            "<br>还能算两道除法："+(i*j)+"÷"+i+"="+j+"　"+(i*j)+"÷"+j+"="+i;
+        });
+        g.appendChild(cell);
+      }
+    }
+  }
+  $("#mtSmall").addEventListener("click",()=>{max=6;$("#mtSmall").classList.add("pri");$("#mtAll").classList.remove("pri");mtR();});
+  $("#mtAll").addEventListener("click",()=>{max=9;$("#mtAll").classList.add("pri");$("#mtSmall").classList.remove("pri");mtR();});
+  // 能不能写成乘法
+  let cvAns=null;
+  $("#cvGo").addEventListener("click",()=>{
+    const same=Math.random()<0.5;
+    let parts;
+    if(same){ const v=2+Math.floor(Math.random()*5), n=2+Math.floor(Math.random()*4); parts=new Array(n).fill(v); }
+    else { parts=[]; const n=3; for(let i=0;i<n;i++) parts.push(2+Math.floor(Math.random()*6));
+           if(new Set(parts).size===1) parts[0]+=1; }
+    cvAns={same:new Set(parts).size===1, parts};
+    $("#cvQ").textContent=parts.join(" + ")+" = ?";
+    $("#cvHint").textContent="这个加法能写成乘法吗？";
+    $("#cvFb").textContent="加数全都一样才能写成乘法。";
+  });
+  document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{
+    if(!cvAns){$("#cvFb").textContent="先点「出一道题」。";return;}
+    const pick=b.dataset.cv==="1";
+    const {same,parts}=cvAns;
+    const v=parts[0], n=parts.length, sum=parts.reduce((x,y)=>x+y,0);
+    $("#cvFb").innerHTML=(pick===same?"✅ 对了！":"❌ 不对。")+
+      (same? "加数全是 <b>"+v+"</b>，一共 <b>"+n+"</b> 个 → 可以写成 <b>"+v+"×"+n+"="+sum+"</b>。"
+           : "加数<b>不一样</b>（"+parts.join("、")+"），<b>不能</b>写成乘法，只能老老实实相加 = "+sum+"。");
+    cvAns=null;
+  }));
+  render(); mtR();
+})();
+
+/* ===== 三 表内除法 ===== */
+(function(){
+  let T=12,K=3,mode=0;  // 0=分成几份 1=每份几个
+  function render(){
+    $("#dT").textContent=T; $("#dK").textContent=K;
+    $("#dMode").textContent = mode===0?"平均分成几份":"每份几个";
+    $("#dLbl").textContent  = mode===0?"分成几份":"每份几个";
+    const svg=$("#dSvg"); svg.innerHTML="";
+    const groups = mode===0 ? K : Math.max(1,Math.floor(T/K));
+    const per    = mode===0 ? Math.floor(T/K) : K;
+    const ok = T % K === 0;
+    const gw=Math.min(96,300/Math.max(groups,1));
+    for(let g=0;g<groups;g++){
+      const x=10+g*gw;
+      svg.appendChild(mk("rect",{x:x,y:20,width:gw-8,height:130,rx:10,fill:"none",
+        stroke:"var(--orange)","stroke-width":3,"stroke-dasharray":"6 4"}));
+      for(let i=0;i<per;i++){
+        const cc=Math.min(3,per);
+        const rr=Math.floor(i/cc), col=i%cc;
+        const cs=Math.min(20,(gw-20)/cc);
+        svg.appendChild(mk("circle",{cx:x+8+col*cs+cs/2,cy:36+rr*cs,r:cs*0.42,
+          fill:"var(--orange)",stroke:"var(--ink)","stroke-width":2}));
+      }
+      const t=mk("text",{x:x+(gw-8)/2,y:166,"text-anchor":"middle","font-size":12,fill:"var(--soft)"});
+      t.textContent=per+" 个"; svg.appendChild(t);
+    }
+    $("#dAns").textContent=T+" ÷ "+K+" = "+(ok?Math.floor(T/K):(Math.floor(T/K)+" …… "+(T%K)));
+    if(mode===0){
+      $("#dSay").textContent="平均分成 "+K+" 份，每份 "+Math.floor(T/K)+" 个";
+      $("#dNote").innerHTML="已知<b>份数</b>求<b>每份</b>。答句要写：<b>每份 "+Math.floor(T/K)+" 个</b>。"+
+        (ok?"":"<br>⚠️ "+T+" 不能被 "+K+" 整除，剩 "+(T%K)+" 个 —— 有余数的除法是二年级下册的内容。");
+    }else{
+      $("#dSay").textContent="每份 "+K+" 个，能分 "+Math.floor(T/K)+" 份";
+      $("#dNote").innerHTML="已知<b>每份</b>求<b>份数</b>。答句要写：<b>能分 "+Math.floor(T/K)+" 份</b>。"+
+        "<br>算式和上一种<b>一模一样</b>，但意思不同 —— 答句千万别写反。";
+    }
+  }
+  $("#dMode").addEventListener("click",()=>{mode=1-mode;render();});
+  document.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.d;
+    if(k==="t+"&&T<36)T++; if(k==="t-"&&T>2)T--;
+    if(k==="k+"&&K<9)K++; if(k==="k-"&&K>1)K--;
+    render();
+  }));
+  // 四个算式
+  let fa=3,fb=4;
+  function four(){
+    $("#fA").textContent=fa; $("#fB").textContent=fb;
+    const p=fa*fb;
+    const box=$("#fourEq"); box.innerHTML="";
+    [[fa+" × "+fb+" = "+p,"a"],[fb+" × "+fa+" = "+p,"a"],
+     [p+" ÷ "+fa+" = "+fb,"b"],[p+" ÷ "+fb+" = "+fa,"b"]].forEach(([t,c])=>{
+      const r=el("div","trow");
+      const g=el("span","tg "+c); g.textContent=t; r.appendChild(g);
+      box.appendChild(r);
+    });
+    $("#fNote").innerHTML="一句口诀 <b>"+kou(fa,fb)+"</b> 能写出上面 <b>4</b> 个算式 —— 两道乘法、两道除法。这叫<b>乘除法互逆</b>，填空题最爱考。";
+  }
+  document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.f;
+    if(k==="a+"&&fa<9)fa++; if(k==="a-"&&fa>1)fa--;
+    if(k==="b+"&&fb<9)fb++; if(k==="b-"&&fb>1)fb--;
+    four();
+  }));
+  // 想口诀算除法
+  let qd=null;
+  $("#qdGo").addEventListener("click",()=>{
+    const a=2+Math.floor(Math.random()*5), b=2+Math.floor(Math.random()*5);
+    qd={a,b,p:a*b};
+    $("#qdQ").textContent=qd.p+" ÷ "+a+" = ?";
+    $("#qdA").textContent="先自己想口诀，再点「看想法」";
+  });
+  $("#qdShow").addEventListener("click",()=>{
+    if(!qd){$("#qdA").textContent="先点「出一道除法」。";return;}
+    $("#qdQ").textContent=qd.p+" ÷ "+qd.a+" = "+qd.b;
+    $("#qdA").innerHTML="想：「"+CN[qd.a]+"几"+cn(qd.p)+"」→ <b>"+kou(qd.a,qd.b)+"</b> → 商是 <b>"+qd.b+"</b>";
+  });
+  render(); four();
+})();
+
+/* ===== 实践 校园小导游 ===== */
+(function(){
+  const SC=[
+    {t:"操场上有 4 排树，每排 6 棵，一共多少棵？",op:"mul",e:"6 × 4 = 24 棵。求总数用乘法。"},
+    {t:"24 个同学平均分成 4 组，每组多少人？",op:"div",e:"24 ÷ 4 = 6 人。已知份数求每份，用除法。"},
+    {t:"24 个同学每组 6 人，能分成几组？",op:"div",e:"24 ÷ 6 = 4 组。已知每份求份数，用除法。"},
+    {t:"图书角有 5 层，每层放 8 本书，一共多少本？",op:"mul",e:"8 × 5 = 40 本。求总数用乘法。"},
+    {t:"35 盆花摆成 5 排，每排多少盆？",op:"div",e:"35 ÷ 5 = 7 盆。求每份，用除法。"},
+    {t:"每张桌子坐 6 人，7 张桌子坐多少人？",op:"mul",e:"6 × 7 = 42 人。求总数用乘法。"},
+    {t:"48 本书平均放进 8 个书架，每个几本？",op:"div",e:"48 ÷ 8 = 6 本。求每份，用除法。"},
+    {t:"跳绳的有 9 组，每组 4 人，一共多少人？",op:"mul",e:"4 × 9 = 36 人。求总数用乘法。"}
+  ];
+  let cur=null;
+  $("#sGo").addEventListener("click",()=>{
+    cur=SC[Math.floor(Math.random()*SC.length)];
+    $("#sQ").textContent=cur.t;
+    $("#sFb").textContent="先判断用乘还是用除，再看答案。";
+  });
+  document.querySelectorAll("[data-sa]").forEach(b=>b.addEventListener("click",()=>{
+    if(!cur){$("#sFb").textContent="先点「换一个场景」。";return;}
+    const ok=b.dataset.sa===cur.op;
+    $("#sFb").innerHTML=(ok?"✅ 对了！":"❌ 不对，应该用<b>"+(cur.op==="mul"?"乘法":"除法")+"</b>。")+" "+cur.e;
+  }));
+  $("#sShow").addEventListener("click",()=>{
+    if(!cur){$("#sFb").textContent="先点「换一个场景」。";return;}
+    $("#sFb").innerHTML="答案：<b>"+cur.e+"</b>";
+  });
+  let wa=6,wb=4,wc=5;
+  function w(){
+    $("#wA").textContent=wa; $("#wB").textContent=wb; $("#wC").textContent=wc;
+    const tot=wa*wb, left=tot-wc;
+    $("#wAns").textContent=wa+" × "+wb+" = "+tot+"，"+tot+" − "+wc+" = "+(left<0?0:left);
+    $("#wSub").innerHTML= left<0
+      ? "送走的比总数还多，题目不成立 —— 把「送走」调小一点。"
+      : "第一步先<b>乘</b>算出一共 <b>"+tot+"</b> 棵，第二步再<b>减</b>，还剩 <b>"+left+"</b> 棵。<b>第一步的结果要记住。</b>";
+  }
+  document.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.w;
+    if(k==="a+"&&wa<9)wa++; if(k==="a-"&&wa>1)wa--;
+    if(k==="b+"&&wb<9)wb++; if(k==="b-"&&wb>1)wb--;
+    if(k==="c+"&&wc<40)wc++; if(k==="c-"&&wc>0)wc--;
+    w();
+  }));
+  w();
+})();
+
+/* ===== 四 厘米和米 ===== */
+(function(){
+  let ra=0,rb=8;
+  function ruler(){
+    $("#rA").textContent=ra; $("#rB").textContent=rb;
+    const svg=$("#ruler"); svg.innerHTML="";
+    const X0=18,U=28,Y=58;
+    svg.appendChild(mk("rect",{x:X0-8,y:Y,width:11*U+16,height:42,rx:6,
+      fill:"#FFECB2",stroke:"var(--ink)","stroke-width":4}));
+    for(let i=0;i<=11;i++){
+      svg.appendChild(mk("line",{x1:X0+i*U,y1:Y,x2:X0+i*U,y2:Y+18,stroke:"var(--ink)","stroke-width":2.5}));
+      const t=mk("text",{x:X0+i*U,y:Y+36,"text-anchor":"middle","font-size":11,fill:"var(--ink)","font-family":"Fredoka, sans-serif"});
+      t.textContent=i; svg.appendChild(t);
+      if(i<11) for(let j=1;j<10;j++)
+        svg.appendChild(mk("line",{x1:X0+i*U+j*U/10,y1:Y,x2:X0+i*U+j*U/10,y2:Y+(j===5?11:7),stroke:"var(--ink)","stroke-width":1}));
+    }
+    svg.appendChild(mk("rect",{x:X0+ra*U,y:26,width:(rb-ra)*U,height:22,rx:5,
+      fill:"var(--mint)",stroke:"var(--ink)","stroke-width":3}));
+    [ra,rb].forEach(v=>svg.appendChild(mk("line",{x1:X0+v*U,y1:20,x2:X0+v*U,y2:Y+22,
+      stroke:"var(--rose)","stroke-width":2.5,"stroke-dasharray":"4 3"})));
+    const t=mk("text",{x:X0+(ra+rb)*U/2,y:18,"text-anchor":"middle","font-size":12,fill:"var(--rose)","font-weight":700});
+    t.textContent="小棒"; svg.appendChild(t);
+    const L=rb-ra;
+    $("#rAns").textContent="长 "+L+" 厘米";
+    $("#rSub").innerHTML= ra===0
+      ? "左端对准 <b>0</b> 刻度 → 右端指着几就是几厘米。"
+      : "⚠️ <b>断尺！</b>没从 0 开始 → 用 <b>右端 "+rb+" − 左端 "+ra+" = "+L+"</b> 厘米，<b>不是 "+rb+"</b>。";
+  }
+  document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.r;
+    if(k==="a+"&&ra<rb-1)ra++; if(k==="a-"&&ra>0)ra--;
+    if(k==="b+"&&rb<11)rb++; if(k==="b-"&&rb>ra+1)rb--;
+    ruler();
+  }));
+  function uc(){
+    const v=parseFloat($("#uV").value)||0, u=$("#uU").value;
+    const cm = u==="m" ? v*100 : v;
+    const fmt=x=>{const s=(+x).toFixed(4).replace(/0+$/,"").replace(/\.$/,"");return s===""?"0":s;};
+    $("#uAns").textContent=fmt(cm)+" 厘米 = "+fmt(cm/100)+" 米";
+    $("#uSub").innerHTML="<b>1 米 = 100 厘米</b>　米换厘米 <b>×100</b>，厘米换米 <b>÷100</b>。"+
+      (cm>=100? "<br>"+fmt(cm)+" 厘米 = "+Math.floor(cm/100)+" 米 "+fmt(cm%100)+" 厘米" : "");
+  }
+  $("#uV").addEventListener("input",uc); $("#uU").addEventListener("change",uc);
+  document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
+    const [v,u]=b.dataset.p.split("|"); $("#uV").value=v; $("#uU").value=u; uc();
+  }));
+  let sg=4;
+  function sgR(){
+    $("#sgN").textContent=sg;
+    const svg=$("#sgSvg"); svg.innerHTML="";
+    const X0=30,W=260,y=40;
+    svg.appendChild(mk("line",{x1:X0,y1:y,x2:X0+W,y2:y,stroke:"var(--mint)","stroke-width":5,"stroke-linecap":"round"}));
+    for(let i=0;i<sg;i++){
+      const x=X0+(sg===1?0:i*W/(sg-1));
+      svg.appendChild(mk("circle",{cx:x,cy:y,r:7,fill:"var(--ink)"}));
+      const t=mk("text",{x:x,y:y+26,"text-anchor":"middle","font-size":11,fill:"var(--soft)"});
+      t.textContent=String.fromCharCode(65+i); svg.appendChild(t);
+    }
+    const tot=sg*(sg-1)/2;
+    const parts=[]; for(let i=1;i<sg;i++) parts.push(i);
+    $("#sgAns").textContent="一共 "+tot+" 条线段";
+    $("#sgSub").innerHTML="算法："+(parts.length?parts.join(" ＋ ")+" = ":"")+"<b>"+tot+"</b>　按顺序数：先数单个的，再数两个连起来的。";
+  }
+  document.querySelectorAll("[data-sg]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.sg==="+"&&sg<7)sg++; if(b.dataset.sg==="-"&&sg>2)sg--; sgR();
+  }));
+  ruler(); uc(); sgR();
+})();
+
+/* ===== 实践 身体上的尺子 ===== */
+(function(){
+  let z=13,n=6;
+  function render(){
+    $("#bZ").textContent=z; $("#bN").textContent=n;
+    const svg=$("#bSvg"); svg.innerHTML="";
+    const X0=20,W=280,y=58;
+    const seg=W/n;
+    svg.appendChild(mk("rect",{x:X0,y:y-16,width:W,height:32,rx:6,
+      fill:"color-mix(in srgb, var(--yellow) 40%, transparent)",stroke:"var(--ink)","stroke-width":3}));
+    for(let i=1;i<n;i++)
+      svg.appendChild(mk("line",{x1:X0+i*seg,y1:y-16,x2:X0+i*seg,y2:y+16,
+        stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"4 3"}));
+    for(let i=0;i<n;i++){
+      const t=mk("text",{x:X0+i*seg+seg/2,y:y+6,"text-anchor":"middle","font-size":13,fill:"var(--ink)"});
+      t.textContent="拃"; svg.appendChild(t);
+    }
+    const lab=mk("text",{x:X0+W/2,y:y+40,"text-anchor":"middle","font-size":12,fill:"var(--soft)"});
+    lab.textContent=n+" 拃 × "+z+" 厘米"; svg.appendChild(lab);
+    const tot=z*n;
+    $("#bAns").textContent=z+" × "+n+" = "+tot+" 厘米";
+    $("#bSub").textContent= tot>=100 ? ("大约 "+Math.floor(tot/100)+" 米 "+(tot%100)+" 厘米") : "大约 "+tot+" 厘米";
+    $("#bNote").innerHTML="估长度就是 <b>一份的长度 × 份数</b> —— 这正是刚学的乘法。"+
+      "<br>⚠️ 每个人的一拃不一样，所以这只能<b>估</b>；要准确必须用<b>真尺子</b>量。";
+  }
+  document.querySelectorAll("[data-b]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.b;
+    if(k==="z+"&&z<20)z++; if(k==="z-"&&z>8)z--;
+    if(k==="n+"&&n<9)n++; if(k==="n-"&&n>1)n--;
+    render();
+  }));
+  render();
+})();
+
+/* ===== 五 7~9 乘除法 ===== */
+(function(){
+  const HARD=[[7,8],[6,8],[7,9],[8,9],[6,7],[7,7],[8,8],[9,9],[6,9]];
+  let h=null;
+  $("#hGo").addEventListener("click",()=>{
+    const p=HARD[Math.floor(Math.random()*HARD.length)];
+    const div=Math.random()<0.4;
+    h={a:p[0],b:p[1],div};
+    $("#hQ").textContent= div ? (p[0]*p[1]+" ÷ "+p[0]+" = ?") : (p[0]+" × "+p[1]+" = ?");
+    $("#hA").textContent="这几句最难背，先自己说";
+  });
+  $("#hShow").addEventListener("click",()=>{
+    if(!h){$("#hA").textContent="先点「出一道」。";return;}
+    const p=h.a*h.b;
+    $("#hQ").textContent= h.div ? (p+" ÷ "+h.a+" = "+h.b) : (h.a+" × "+h.b+" = "+p);
+    $("#hA").innerHTML="口诀：<b>"+kou(h.a,h.b)+"</b>"+(h.div?"　→ 想「"+CN[h.a]+"几"+cn(p)+"」":"");
+  });
+  let k9=7;
+  function n9(){
+    $("#n9").textContent=k9;
+    const p=9*k9, t=Math.floor(p/10), o=p%10;
+    $("#n9Ans").textContent="9 × "+k9+" = "+p;
+    $("#n9Sub").innerHTML="捷径：<b>"+k9+"0 − "+k9+" = "+p+"</b>（几十减几）";
+    $("#n9Chk").innerHTML="自查：十位 <b>"+t+"</b> ＋ 个位 <b>"+o+"</b> = <b>"+(t+o)+"</b>"+
+      ((t+o)===9?"　✅ 等于 9，9 的乘法都这样":"　（"+k9+" 比较小，规律从 9×2 开始明显）");
+  }
+  document.querySelectorAll("[data-n9]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.n9==="+"&&k9<9)k9++; if(b.dataset.n9==="-"&&k9>2)k9--; n9();
+  }));
+  let sa=7,sb=8;
+  function sp(){
+    $("#spA").textContent=sa; $("#spB").textContent=sb;
+    const half=Math.floor(sb/2), rest=sb-half;
+    const box=$("#spOut"); box.innerHTML="";
+    [[sa+" × "+half+" = "+(sa*half),"a"],[sa+" × "+rest+" = "+(sa*rest),"b"],
+     [(sa*half)+" + "+(sa*rest)+" = "+(sa*sb),"c"]].forEach(([t,c])=>{
+      const r=el("div","trow"); const g=el("span","tg "+c); g.textContent=t; r.appendChild(g); box.appendChild(r);
+    });
+    $("#spNote").innerHTML="把 <b>"+sb+"</b> 拆成 <b>"+half+"</b> 和 <b>"+rest+"</b>，分别乘再相加 = <b>"+(sa*sb)+"</b>。"+
+      "<br>口诀：<b>"+kou(sa,sb)+"</b>　—— 口诀不熟的时候，拆开算也能得到答案。";
+  }
+  document.querySelectorAll("[data-sp]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.sp;
+    if(k==="a+"&&sa<9)sa++; if(k==="a-"&&sa>2)sa--;
+    if(k==="b+"&&sb<9)sb++; if(k==="b-"&&sb>2)sb--;
+    sp();
+  }));
+  let ta=4,tk=3;
+  function tb(){
+    $("#tA").textContent=ta; $("#tK").textContent=tk;
+    const big=ta*tk;
+    const box=$("#tBars"); box.innerHTML="";
+    [["小明",ta,"a"],["小红",big,"b"]].forEach(([nm,v,c])=>{
+      const r=el("div","trow");
+      const l=el("span"); l.className="lbl"; l.style.width="3em"; l.textContent=nm; r.appendChild(l);
+      for(let i=0;i<Math.min(v,20);i++){ const d=el("span","tg "+c); d.style.padding="2px 5px"; d.textContent="●"; r.appendChild(d); }
+      box.appendChild(r);
+    });
+    $("#tAns").textContent=ta+" × "+tk+" = "+big;
+    $("#tSub").innerHTML="求<b>几倍是多少</b> → 乘法。<br>反过来问「小红是小明的几倍」→ 除法："+big+" ÷ "+ta+" = <b>"+tk+" 倍</b>（<b>不写单位</b>）。";
+  }
+  document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.t;
+    if(k==="a+"&&ta<6)ta++; if(k==="a-"&&ta>1)ta--;
+    if(k==="k+"&&tk<5)tk++; if(k==="k-"&&tk>1)tk--;
+    tb();
+  }));
+  n9(); sp(); tb();
+})();
+
+/* ===== 出题器 ===== */
+function buildQuiz(mount,QS,opts){
+  const body=document.querySelector(mount);
+  const e2=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+  let done=0,right=0;
+  QS.forEach((item,qi)=>{
+    const d=e2("div","q"),t=e2("div","qt");
+    t.innerHTML=(item.u?'<span class="utag" style="--ut:'+item.u[1]+'">'+item.u[0]+'</span>':"")+"<b>"+(qi+1)+".</b> "+item.q;
+    d.appendChild(t);
+    const os=e2("div","opts"),fb=e2("div","fb"),tp=e2("div","trap");
+    if(item.trap)tp.innerHTML='<span class="tl">🕳️ 坑在哪</span>'+item.trap;
+    item.o.forEach((txt,oi)=>{
+      const b=e2("button","opt");b.type="button";b.textContent=txt;
+      b.addEventListener("click",()=>{
+        if(d.dataset.done)return;
+        d.dataset.done="1";done++;
+        os.querySelectorAll(".opt").forEach((x,ix)=>{x.disabled=true;if(ix===item.a)x.classList.add("right");});
+        if(oi===item.a){right++;fb.innerHTML=opts.okText+(item.e?" "+item.e:"");}
+        else{b.classList.add("wrong");fb.innerHTML=opts.noText+"正确答案是「<b>"+item.o[item.a]+"</b>」"+(item.e?"："+item.e:"");}
+        if(item.trap)tp.classList.add("show");
+        upd();
+      });
+      os.appendChild(b);
+    });
+    d.appendChild(os);d.appendChild(fb);if(item.trap)d.appendChild(tp);
+    body.appendChild(d);
+  });
+  const sc=e2("div","score");body.appendChild(sc);
+  function upd(){sc.innerHTML=opts.label(done,QS.length,right)+(done===QS.length?"　"+opts.tail(right,QS.length):"");}
+  upd();
+}
+const U={u1:["一 分类整理","var(--sky)"],u2:["二 表内乘法","var(--rose)"],u3:["三 表内除法","var(--orange)"],
+ s1:["实践 小导游","var(--yellow)"],u4:["四 厘米和米","var(--mint)"],s2:["实践 身体尺子","var(--yellow)"],
+ u5:["五 7~9乘除法","var(--grape)"]};
+
+buildQuiz("#dbody",[
+ {u:U.u1,q:"一堆图形，小明按形状分成 3 堆，小红按颜色分成 4 堆。谁分错了？",
+  o:["小明错","小红错","都没错"],a:2,
+  trap:"以为分类只有一个标准。<b>按什么分是自己定的</b>，标准不同结果就不同，只要「不重不漏」都对。但必须能说出<b>「我是按什么分的」</b>。"},
+ {u:U.u1,q:"一共 15 个图形，分成三堆是 5、4、5 个。有问题吗？",
+  o:["没问题","有，加起来只有 14 个"],a:1,
+  trap:"分完不做加总检查。5+4+5 = <b>14</b>，比总数 15 少 1 → <b>漏了一个</b>。<b>各堆相加必须等于总数</b>，这是唯一的检查办法。"},
+ {u:U.u2,q:"<em>2 + 3 + 4</em> 能写成乘法吗？",o:["能，3 × 3","不能"],a:1,
+  trap:"看到有 3 个加数就写成乘法。<b>加数必须全都一样</b>才能用乘法。2、3、4 不一样，只能老实相加 = 9。"},
+ {u:U.u2,q:"<em>4 × 3</em> 的口诀怎么说？",o:["四三十二","三四十二"],a:1,
+  trap:"口诀要<b>小数在前</b>，说「三四十二」。虽然 4×3 和 3×4 都等于 12，但口诀只有一种说法。"},
+ {u:U.u2,q:"<em>0 × 6 = ?</em>",o:["0","6"],a:0,
+  trap:"和加法的 0 搞混了。<b>0 乘任何数都得 0</b>（一个也没有）；但 <b>0 + 6 = 6</b>。"},
+ {u:U.u2,q:"<em>3 × 4 + 2 = ?</em>",o:["14","18"],a:0,
+  trap:"从左往右算成 (3×4+2)... 或者先加。<b>先算乘，再算加减</b>：3×4=12，12+2=<b>14</b>。"},
+ {u:U.u3,q:"12 个苹果<b>每份 3 个</b>，能分几份？答句怎么写？",
+  o:["每份 4 个","能分 4 份"],a:1,
+  trap:"答句写反 —— 高频扣分点。算式都是 12÷3=4，但问「能分几份」就答<b>「能分 4 份」</b>；问「每份几个」才答「每份 4 个」。"},
+ {u:U.u3,q:"把 12 个苹果分成 3 堆：5 个、4 个、3 个。能写成 <em>12 ÷ 3</em> 吗？",
+  o:["能","不能，没有平均分"],a:1,
+  trap:"只看到「分成 3 堆」就写除法。除法的前提是<b>平均分</b> —— 每份必须一样多。5、4、3 不一样，不能用除法。"},
+ {u:U.u3,q:"<em>5 ÷ 0 = ?</em>",o:["0","5","没有意义"],a:2,
+  trap:"以为除以 0 得 0。<b>0 不能作除数</b> —— 多少个 0 也凑不出 5，所以没有意义。但 <b>0 ÷ 5 = 0</b> 是可以的。"},
+ {u:U.s1,q:"每排 6 棵树，有 4 排，<b>送走 5 棵</b>后还剩几棵？",o:["19 棵","24 棵","5 棵"],a:0,
+  trap:"漏了第一步或者直接减。<b>两步题</b>：先乘 6×4=<b>24</b>，再减 24−5=<b>19</b>。第一步的结果要记住。"},
+ {u:U.s1,q:"「24 个同学平均分成 4 组」求的是什么？",o:["每组几人","有几组"],a:0,
+  trap:"没看清已知什么。「分成 4 组」说明<b>份数已知</b>，求的是<b>每份</b>（每组几人）：24÷4=6 人。"},
+ {u:U.u4,q:"小棒左端对着尺子的 <em>3</em>，右端对着 <em>11</em>，长多少？",o:["11 厘米","8 厘米"],a:1,
+  trap:"直接读右端。这是<b>断尺读数</b>，要用 <b>右端 − 左端</b>：11−3 = <b>8 厘米</b>。只有左端对准 0 才能直接读。"},
+ {u:U.u4,q:"<em>1 米 = （　）厘米</em>",o:["10","100","1000"],a:1,
+  trap:"和分米的进率搞混（1 分米 = 10 厘米）。二年级只学两个单位：<b>1 米 = 100 厘米</b>。"},
+ {u:U.u4,q:"一支铅笔大约长 18 ______",o:["米","厘米"],a:1,
+  trap:"单位填反。18 米是金箍棒。<b>填完念一遍，听着离谱就是错的。</b>"},
+ {u:U.u4,q:"一条线上有 <em>4 个点</em>，能数出几条线段？",o:["3 条","6 条","4 条"],a:1,
+  trap:"只数了相邻的 3 条。要把<b>隔开的也算上</b>：1+2+3 = <b>6 条</b>。按顺序数才不漏。"},
+ {u:U.s2,q:"用「一拃」量桌子，为什么每个人量出来不一样？",
+  o:["有人量错了","每个人的一拃长短不同"],a:1,
+  trap:"以为是量错了。<b>身体尺子每人不一样</b>，所以只能用来<b>估</b>；要准确必须用真尺子 —— 这也正是需要统一单位的原因。"},
+ {u:U.u5,q:"<em>9 × 8 = ?</em>（用「几十减几」的捷径）",o:["72","81","64"],a:0,
+  trap:"9 的口诀最容易背错。捷径：<b>80 − 8 = 72</b>。自查：十位 7 ＋ 个位 2 = <b>9</b>，9 的乘法结果都符合这条。"},
+ {u:U.u5,q:"小明 4 个，小红是他的 3 倍。小红有多少？答句怎么写？",
+  o:["12 倍","12 个"],a:1,
+  trap:"把「倍」带到答句里。求出的是<b>数量</b>，答「12 <b>个</b>」。只有回答「是几倍」时才写「3 <b>倍</b>」，而且<b>倍后面不加单位</b>。"}
+],{okText:"✅ <b>躲过去了！</b>",noText:"❌ 掉坑里了。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　躲过 <span class="num">'+r+'</span> 个坑',
+  tail:(r,n)=>r===n?"🛡️ 一个坑都没踩，太稳了":(r>=Math.ceil(n*0.8)?"👍 大部分躲过了，把踩到的再读一遍":(r>=Math.ceil(n*0.55)?"💪 过半了，错的都是必考点":"📚 别急，「坑在哪」才是这一节要看的"))});
+
+buildQuiz("#qbody",[
+ {q:"按颜色分和按形状分，哪个对？",o:["按颜色","按形状","都对"],a:2,e:"标准不同结果不同，只要不重不漏都对。"},
+ {q:"<em>5 + 5 + 5 = ?</em> 写成乘法",o:["5 × 3","5 + 3"],a:0,e:"3 个 5 相加 = 5×3 = 15。"},
+ {q:"<em>2 × 6</em> 的口诀是？",o:["二六十二","六二十二"],a:0,e:"小数在前：二六十二。"},
+ {q:"<em>1 × 8 = ?</em>",o:["1","8"],a:1,e:"1 乘任何数都得那个数。"},
+ {q:"<em>18 ÷ 3 = ?</em>",o:["6","5","9"],a:0,e:"想「三六十八」→ 商 6。"},
+ {q:"<em>0 ÷ 7 = ?</em>",o:["0","7","没有意义"],a:0,e:"0 除以任何不是 0 的数都得 0。"},
+ {q:"一句口诀「四五二十」能写几个算式？",o:["2 个","4 个"],a:1,e:"两道乘法、两道除法，共 4 个。"},
+ {q:"24 人平均分成 6 组，每组几人？",o:["4 人","6 人"],a:0,e:"24÷6=4 人。求每份用除法。"},
+ {q:"<em>1 米 = （　）厘米</em>",o:["10","100"],a:1,e:"二年级只学这两个单位，进率 100。"},
+ {q:"小棒从尺子的 2 量到 9，长多少？",o:["9 厘米","7 厘米"],a:1,e:"断尺读数：9−2=7 厘米。"},
+ {q:"教室长大约 8 ______",o:["厘米","米"],a:1,e:"量长的东西用米。"},
+ {q:"<em>7 × 8 = ?</em>",o:["54","56","63"],a:1,e:"七八五十六。"},
+ {q:"<em>9 × 6 = ?</em>",o:["54","56"],a:0,e:"捷径：60−6=54。十位5+个位4=9 ✔"},
+ {q:"<em>63 ÷ 9 = ?</em>",o:["7","8"],a:0,e:"想「九七六十三」→ 商 7。"},
+ {q:"小明 3 个，小红是他的 4 倍，小红几个？",o:["12 个","7 个"],a:0,e:"求几倍是多少用乘法：3×4=12 个。"}
+],{okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
+  tail:(r,n)=>r===n?"🏆 满分！这本书通关了":(r>=12?"🎉 很稳！错的回到那一关再玩一遍":(r>=9?"💪 及格啦，再试一轮":"📚 从第一关开始点着玩一遍，比读十遍管用"))});
+})();
+</script>
+
+</body>
+</html>

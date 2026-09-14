@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{margin:0}
+body{margin:0;background:#fafaf9;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>四下数学精华版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EDF2F6; --grid:rgba(45,127,249,.11);
+  --card:#FFFFFF; --card2:#F5F8FB;
+  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7;
+  --shadow:rgba(22,32,43,.22);
+  --orange:#FF5A36; --yellow:#FFC02E; --mint:#0FA98B;
+  --sky:#2D7FF9; --grape:#7C56E8; --rose:#E23D7C;
+  --ok:#0FA98B; --bad:#E23D7C;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F1720; --grid:rgba(126,180,255,.08);
+    --card:#18232F; --card2:#1E2B39;
+    --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+    --shadow:rgba(0,0,0,.5);
+    --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+    --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+    --ok:#2FD3AE; --bad:#FF6FA5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1720; --grid:rgba(126,180,255,.08);
+  --card:#18232F; --card2:#1E2B39;
+  --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+  --shadow:rgba(0,0,0,.5);
+  --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+  --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+  --ok:#2FD3AE; --bad:#FF6FA5;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 90px}
+h1,h2,h3,h4,.kk{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400;letter-spacing:.02em}
+.num{font-family:"Fredoka","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+
+.hero{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--shadow);padding:26px 24px 22px}
+.hero h1{margin:6px 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.2;text-wrap:balance}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.lede{margin:0 0 4px;max-width:62ch;color:var(--soft);font-size:16.5px}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;background:var(--card2);color:var(--ink);padding:5px 13px 6px;font-size:14px;text-decoration:none;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;transition:transform .12s,background .12s}
+.chip:hover{transform:translate(-1px,-2px);background:var(--yellow);color:#16202B}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.chip.sx{border-style:dashed}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.lv{--lc:var(--sky);background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);margin-top:34px;overflow:hidden}
+.lv.sx{border-style:dashed}
+.lv-head{display:flex;align-items:center;gap:13px;padding:14px 20px;background:var(--lc);border-bottom:3px solid var(--ink);color:#fff}
+.lv-badge{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:18px;border:2px solid var(--ink)}
+.lv-head h2{margin:0;font-size:clamp(19px,3.4vw,25px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.lv-head .tag{margin-left:auto;font-size:12.5px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.lv-body{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:880px){.lv-body{grid-template-columns:1fr}}
+.talk{padding:20px 22px;border-right:2px dashed var(--line)}
+@media (max-width:880px){.talk{border-right:none;border-bottom:2px dashed var(--line)}}
+.play{padding:20px 22px;background:var(--card2)}
+.talk p{margin:0 0 11px}
+.say{font-size:16.5px}
+.say b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 34%,transparent) 62%);padding:0 2px}
+
+h4.sub{margin:20px 0 9px;font-size:18px;color:var(--lc);display:flex;align-items:center;gap:9px}
+h4.sub:first-child{margin-top:0}
+h4.sub .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--lc);color:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:14px;font-weight:700}
+h4.sub::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--lc) 28%,transparent);border-radius:1px}
+
+.note{display:flex;gap:10px;align-items:flex-start;border-left:4px solid var(--lc);background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;margin:12px 0 0;font-size:15px;line-height:1.68}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.warn{--lc:var(--rose)}
+.note strong{color:var(--ink)}
+.kj{margin-top:12px;padding:12px 15px;background:var(--ink);color:var(--paper);border-radius:12px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:.03em}
+.kj span{color:var(--yellow)}
+table.tb{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+table.tb th,table.tb td{border:2px solid var(--line);padding:6px 9px;text-align:left}
+table.tb th{background:color-mix(in srgb,var(--lc) 16%,transparent);font-weight:700}
+table.tb td b{color:var(--lc)}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.lbl{font-size:13.5px;color:var(--soft);font-weight:700}
+button.btn{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15px;border:2px solid var(--ink);border-radius:11px;background:var(--card);color:var(--ink);padding:5px 14px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);transition:transform .1s,box-shadow .1s,background .1s}
+button.btn:hover{background:var(--yellow);color:#16202B}
+button.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+button.btn.pri{background:var(--lc,var(--sky));color:#fff}
+button.btn.pri:hover{filter:brightness(1.1)}
+button.btn.sm{font-size:13.5px;padding:3px 10px 4px;border-radius:9px}
+.stepper{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:11px;background:var(--card);padding:2px 4px}
+.stepper button{border:none;background:none;font-size:19px;line-height:1;cursor:pointer;color:var(--ink);width:27px;height:27px;border-radius:7px;font-family:"Fredoka",sans-serif}
+.stepper button:hover{background:var(--yellow);color:#16202B}
+.stepper .v{min-width:32px;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px}
+select,input[type=number]{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 8px}
+input[type=number]{width:96px}
+.readout{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;text-align:center}
+.readout .big{font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(21px,4.4vw,30px);line-height:1.3;color:var(--lc,var(--sky))}
+.readout .sub{font-size:14.5px;color:var(--soft)}
+.stepnote{margin-top:10px;font-size:15px;background:var(--card);border:2px dashed var(--line);border-radius:11px;padding:9px 12px}
+.svgbox{background:var(--card);border:2px solid var(--ink);border-radius:13px;padding:8px;display:grid;place-items:center;overflow-x:auto}
+.svgbox svg{max-width:100%;height:auto;display:block}
+.tool{border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:16px;background:var(--card)}
+.tool>.tt{font-family:"ZCOOL KuaiLe",sans-serif;font-size:16px;color:var(--lc);margin-bottom:9px}
+
+/* 分类整理 */
+.pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:50px;padding:6px;border:2px dashed var(--line);border-radius:12px;background:var(--card)}
+.pool span{font-size:30px;line-height:1;cursor:pointer;transition:transform .12s}
+.pool span:hover{transform:scale(1.16)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.bin{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:7px;text-align:center;min-height:76px}
+.bin .bt{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:3px}
+.bin .bi{font-size:24px;line-height:1.25;word-break:break-all}
+.bin .bc{font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:var(--lc)}
+
+/* 点阵 */
+.dots{display:grid;gap:6px;justify-content:center;margin:8px 0}
+.dt{width:22px;height:22px;border-radius:50%;background:var(--lc);border:2px solid var(--ink)}
+.dt.row0{background:var(--yellow)}
+
+/* 口诀表 */
+.mt{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-family:"Fredoka",sans-serif;font-size:12px}
+.mt b{border:1.5px solid var(--line);border-radius:5px;background:var(--card);text-align:center;padding:4px 0;font-weight:600;cursor:pointer}
+.mt b.hd{background:var(--ink);color:var(--paper);cursor:default}
+.mt b.on{background:var(--lc);color:#fff;border-color:var(--ink)}
+.mt b.dim{opacity:.28}
+
+/* 乘除关系 */
+.tri{display:grid;gap:7px;margin:10px 0}
+.trow{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-size:17px}
+.trow .tg{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:var(--card)}
+.trow .tg.a{background:var(--yellow);color:#16202B}
+.trow .tg.b{background:var(--mint);color:#fff}
+.trow .tg.c{background:var(--grape);color:#fff}
+
+/* 尺子 */
+.rulerbox{overflow-x:auto}
+
+.pits{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.pits h2{margin:0;padding:14px 20px;background:var(--rose);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.pitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.pit{padding:15px 20px;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.pit h3{margin:0 0 5px;font-size:16.5px;color:var(--rose)}
+.pit p{margin:0;font-size:15px;color:var(--soft)}
+.pit p b{color:var(--ink)}
+
+.quiz{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.quiz h2{margin:0;padding:14px 20px;background:var(--grape);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.quiz.drill h2{background:var(--orange)}
+.qbody{padding:18px 20px}
+.q{padding:13px 0;border-bottom:2px dashed var(--line)}
+.q:last-of-type{border-bottom:none}
+.q .qt{font-size:16.5px;margin-bottom:9px}
+.q .qt em{font-style:normal;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--grape)}
+.utag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ut,var(--sky));border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px 2px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;border:2px solid var(--ink);border-radius:10px;background:var(--card2);color:var(--ink);padding:5px 15px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.opt:hover{background:var(--yellow);color:#16202B}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;box-shadow:none}
+.fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.4em}
+.fb b{color:var(--ink)}
+.trap{margin-top:8px;font-size:15px;border-left:4px solid var(--rose);background:color-mix(in srgb,var(--rose) 10%,transparent);border-radius:0 10px 10px 0;padding:9px 12px;display:none}
+.trap.show{display:block}
+.trap b{color:var(--ink)}
+.trap .tl{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;color:var(--rose);font-size:15px;display:block;margin-bottom:2px}
+.score{margin-top:16px;padding:13px 16px;border:2px solid var(--ink);border-radius:13px;background:var(--ink);color:var(--paper);font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:18px;text-align:center}
+.score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
+footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* 每章后面的练习 */
+.quiz.chap{margin-top:18px}
+.quiz.chap h2{background:var(--lc);font-size:clamp(17px,3vw,21px);padding:12px 20px}
+.quiz.chap .qbody{padding:14px 20px}
+.quiz.chap .q{padding:11px 0}
+.quiz.chap .qt{font-size:15.5px}
+</style>
+<style>
+label{font-size:14px;color:var(--soft);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--lc,var(--sky));cursor:pointer}
+input[type=range]{accent-color:var(--lc,var(--sky));cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(3,46px);gap:4px;justify-content:center;margin:8px 0}
+.cg b{height:42px;border:2px solid var(--ink);border-radius:9px;background:var(--card);display:grid;place-items:center;
+  font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;cursor:pointer;color:var(--soft);user-select:none}
+.cg b.on{background:var(--mint);color:#fff}
+.cg b:hover{background:var(--yellow);color:#16202B}
+.syc{cursor:pointer}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">人教版 · 四年级下册 · 精华版</div>
+  <h1>四年级下册：<span class="hl">小数登场，三角形讲理</span></h1>
+  <p class="lede">这一册两件大事：<b>小数</b>从头学一遍（意义、性质、小数点搬家、加减法），<b>三角形</b>把该讲的道理全讲透（三边关系、分类、内角和 180°）。中间还有<b>运算律</b> —— 这是整个小学阶段最能省时间的一章。右边的工具能拖小数点、能试三根小棒能不能围成三角形、能看鸡兔同笼怎么假设。</p>
+  <div class="note warn" style="max-width:none;margin-top:16px"><span class="ic">📖</span><div><strong>关于版本：</strong>四年级<b>上册</b>已经换成 2026 年审定的新教材，但<b>下册新版目前还没出版</b>，人教社官网在用的仍是 <b>2013 年审定版</b>。本册按<b>现行 2013 审定版</b>编写，目录与内容和官方电子课本逐条核对过。等新版出来我再更新。</div></div>
+  <div class="chips">
+    <a class="chip" href="#u1" style="--c:var(--sky)"><i class="dot"></i>一 四则运算</a>
+    <a class="chip" href="#u2" style="--c:var(--mint)"><i class="dot"></i>二 观察物体（二）</a>
+    <a class="chip" href="#u3" style="--c:var(--orange)"><i class="dot"></i>三 运算律</a>
+    <a class="chip" href="#u4" style="--c:var(--rose)"><i class="dot"></i>四 小数的意义和性质</a>
+    <a class="chip" href="#u5" style="--c:var(--grape)"><i class="dot"></i>五 三角形</a>
+    <a class="chip" href="#u6" style="--c:var(--rose)"><i class="dot"></i>六 小数加减法</a>
+    <a class="chip" href="#u7" style="--c:var(--mint)"><i class="dot"></i>七 图形的运动（二）</a>
+    <a class="chip" href="#u8" style="--c:var(--sky)"><i class="dot"></i>八 平均数与统计图</a>
+    <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 营养午餐</a>
+    <a class="chip" href="#u9" style="--c:var(--grape)"><i class="dot"></i>九 鸡兔同笼</a>
+    <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>16 个坑</a>
+    <a class="chip" href="#drill" style="--c:var(--rose)"><i class="dot"></i>易错题 20 道</a>
+    <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>十 总复习</a>
+  </div>
+</header>
+
+<!-- ============ 一 四则运算 ============ -->
+<section class="lv" id="u1" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">一</div><h2>四则运算</h2><span class="tag">运算顺序演示</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>加、减法的意义</h4>
+      <p class="say"><b>加法</b>：把两个数合并成一个数的运算。<b>减法</b>：已知两数的和与其中一个加数，求另一个加数的运算。</p>
+      <p class="say">所以<b>减法是加法的逆运算</b> —— 一个往前走，一个往回走。</p>
+      <h4 class="sub"><span class="n">2</span>加减法各部分间的关系</h4>
+      <div class="kj">和 = 加数 ＋ 加数　　加数 = <span>和 − 另一个加数</span><br>差 = 被减数 − 减数　　被减数 = <span>差 ＋ 减数</span>　　减数 = <span>被减数 − 差</span></div>
+      <p class="say">已知被减数 100、差 37，求减数 → <b>100 − 37 = 63</b>。</p>
+      <div class="note"><span class="ic">🔁</span><div><strong>验算就靠它：</strong>算完减法，用「差 ＋ 减数」看等不等于被减数；算完加法，用「和 − 一个加数」看等不等于另一个加数。</div></div>
+      <h4 class="sub"><span class="n">3</span>乘、除法的意义</h4>
+      <p class="say"><b>乘法</b>：求几个相同加数的和的简便运算。<b>除法</b>：已知两个因数的积与其中一个因数，求另一个因数的运算。</p>
+      <p class="say"><b>除法是乘法的逆运算。</b></p>
+      <h4 class="sub"><span class="n">4</span>乘除法各部分间的关系</h4>
+      <div class="kj">积 = 因数 × 因数　　因数 = <span>积 ÷ 另一个因数</span><br>商 = 被除数 ÷ 除数　　被除数 = <span>商 × 除数</span>（有余数还要 ＋ 余数）</div>
+      <p class="say">有余数的除法：<b>被除数 = 商 × 除数 ＋ 余数</b>。比如 37 ÷ 5 = 7……2，验算 7×5+2 = 37。</p>
+      <h4 class="sub"><span class="n">5</span>0 的运算（判断题重灾区）</h4>
+      <p class="say">a ＋ 0 = a　｜　a − 0 = a　｜　a − a = 0<br>a × 0 = 0　｜　<b>0 ÷ a = 0（a ≠ 0）</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>0 不能作除数。</strong><b>5÷0</b> 没有意义（找不到一个数乘 0 等于 5）；<b>0÷0</b> 也不行（任何数乘 0 都等于 0，商不唯一）。这句话年年考。</div></div>
+      <h4 class="sub"><span class="n">6</span>运算顺序（背成口诀）</h4>
+      <p class="say">① 没有括号：<b>先乘除，后加减</b><br>② 有括号：<b>先算小括号，再算中括号</b>，最后算括号外面的<br>③ 同级运算：<b>从左往右</b></p>
+      <div class="kj">先<span>括号</span>，再<span>乘除</span>，后<span>加减</span><br>同级运算，<span>从左往右</span></div>
+      <h4 class="sub"><span class="n">7</span>同级从左往右 —— 最容易漏的一条</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong><b>24 ÷ 6 × 2</b> 要先算 24÷6=4，再 4×2=<b>8</b>；</strong>不是先算 6×2 得 24÷12=2。<b>看到「÷」后面跟着「×」，就要立刻提高警惕。</b>加减同理：50 − 20 + 10 = 40，不是 50 − 30 = 20。</div></div>
+      <h4 class="sub"><span class="n">8</span>括号里面也要守规矩</h4>
+      <p class="say"><b>100 − (30 + 5 × 4)</b>：括号里有乘有加，<b>先算乘</b> → 100 − (30+20) = 100 − 50 = <b>50</b>。</p>
+      <p class="say"><b>[120 − (20 + 30)] ÷ 7</b>：先小括号 → [120−50]÷7 → 70÷7 = <b>10</b>。</p>
+      <div class="note"><span class="ic">📐</span><div><strong>写脱式的规矩：</strong>每一步只算一个地方，<b>没轮到算的部分要原样抄下来</b>，等号对齐写在下一行。</div></div>
+      <h4 class="sub"><span class="n">9</span>解决问题：先想「先求什么」</h4>
+      <p class="say">两步、三步应用题的关键不是列式，是<b>想清楚顺序</b>：要求最后那个问题，<b>必须先知道什么</b>？</p>
+      <p class="say">「买 3 支笔用了 12 元，买 5 支要多少钱？」→ 要求 5 支的钱，必须先知道<b>每支多少钱</b> → 12÷3=4 → 4×5=20。</p>
+      <div class="note"><span class="ic">🧭</span><div><strong>草稿上写两行：</strong><b>先求：____　再求：____</b>。写清楚了再列式，几乎不会错。</div></div>
+      <h4 class="sub"><span class="n">10</span>本单元要能一口气说出来的</h4>
+      <div class="kj">同级运算<span>从左往右</span><br><span>0 不能作除数</span><br>被减数 = <span>差 ＋ 减数</span>，因数 = <span>积 ÷ 另一个因数</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">运算顺序演示器</div>
+        <div class="row">
+          <button class="btn sm" data-ex="24÷6×2">24÷6×2</button>
+          <button class="btn sm" data-ex="96÷(12+4)×3">96÷(12+4)×3</button>
+          <button class="btn sm" data-ex="100-(30+5×4)">100−(30+5×4)</button>
+          <button class="btn sm" data-ex="[120-(20+30)]÷7">[120−(20+30)]÷7</button>
+        </div>
+        <div class="readout"><div class="big num" id="exNow">—</div><div class="sub" id="exWhy">点上面的式子看一步步怎么算</div></div>
+        <div class="stepnote" id="exSteps">—</div>
+      </div>
+      <div class="tool">
+        <div class="tt">各部分关系 · 反着求</div>
+        <div class="row">
+          <select id="rlKind">
+            <option value="add">加法：和 / 加数</option>
+            <option value="sub">减法：被减数 / 减数 / 差</option>
+            <option value="mul">乘法：积 / 因数</option>
+            <option value="div">除法：被除数 / 除数 / 商</option>
+          </select>
+        </div>
+        <div id="rlRows"></div>
+        <div class="stepnote" id="rlNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u1" style="--lc:var(--sky)">
+  <h2>📝 一 四则运算 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u1"></div>
+</section>
+
+<!-- ============ 二 观察物体 ============ -->
+<section class="lv" id="u2" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">二</div><h2>观察物体（二）</h2><span class="tag">三视图</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>从三个方向看</h4>
+      <p class="say">看一个立体图形，要看<b>前面（正面）、上面、左面</b>三个方向，画出来的平面图形就是<b>三视图</b>。</p>
+      <table class="tb"><tr><th>看哪个面</th><th>怎么数</th></tr><tr><td>正面</td><td>有几列，每列最高几层</td></tr><tr><td>上面</td><td>有几行几列（占地形状）</td></tr><tr><td>左面</td><td>有几行，每行最高几层</td></tr></table>
+      <h4 class="sub"><span class="n">2</span>画视图只画轮廓</h4>
+      <p class="say">看到几个正方形就画几个，<b>不画立体感，不画看不见的部分</b>，也不画分隔的粗细。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>画法：</strong>在方格纸上照着数格子涂色，涂出来的形状就是视图。</div></div>
+      <h4 class="sub"><span class="n">3</span>两条重要结论</h4>
+      <p class="say">① <b>从一个方向看到的形状一样，摆法不一定一样。</b>同一个正面图，可能对应好几种摆法。</p>
+      <p class="say">② <b>要确定一个立体图形的摆法，通常需要三个方向的视图。</b></p>
+      <div class="note"><span class="ic">🔍</span><div><strong>所以题目常这么问：</strong>「正面看是这样，可以怎么摆？」→ 答案不止一种，要把几种都列出来。「至少用几个小正方体？」→ 在满足条件的前提下取最少。</div></div>
+      <h4 class="sub"><span class="n">4</span>数方块：被挡住的也要数</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>后排的、底层的，看不见但它在那儿。</strong>只看正面数，一定会少。<b>数的时候按「层」或者按「排」有序地数</b>，别东一个西一个。</div></div>
+      <h4 class="sub"><span class="n">5</span>做题的下手顺序</h4>
+      <p class="say">① 先看<b>上面图</b>，确定<b>占地</b>（哪些位置有方块）<br>② 再看<b>正面图 / 左面图</b>，确定<b>每个位置摞几层</b><br>③ 摆出来后，<b>回头用三张视图逐一核对</b></p>
+      <h4 class="sub"><span class="n">6</span>本单元要能一口气说出来的</h4>
+      <div class="kj">一个方向看着一样，<span>摆法不一定一样</span><br>要定下摆法，通常要<span>三个视图</span><br>数方块，<span>被挡住的也要数</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">摆一摆 · 看三视图</div>
+        <div class="row"><span class="lbl">点格子加减方块（数字 = 那一格摞几层）：</span></div>
+        <div id="cubeGrid"></div>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="cubeReset">重摆</button><span class="lbl" id="cubeN">共 0 个小正方体</span></div>
+        <div class="svgbox" id="cubeViews"></div>
+        <div class="stepnote" id="cubeNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u2" style="--lc:var(--mint)">
+  <h2>📝 二 观察物体（二）· 本章练习（8 题）</h2>
+  <div class="qbody" data-bank="u2"></div>
+</section>
+
+<!-- ============ 三 运算律 ============ -->
+<section class="lv" id="u3" style="--lc:var(--orange)">
+  <div class="lv-head"><div class="lv-badge">三</div><h2>运算律</h2><span class="tag">最省时间的一章</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>加法运算定律</h4>
+      <p class="say"><b>加法交换律</b>：a ＋ b = b ＋ a<br><b>加法结合律</b>：(a ＋ b) ＋ c = a ＋ (b ＋ c)</p>
+      <p class="say">用法就俩字：<b>凑整</b>。88 ＋ 104 ＋ 96 = 88 ＋ (104 ＋ 96) = 88 ＋ 200 = <b>288</b>。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>怎么找该凑的两个数：</strong>看<b>个位</b>能不能凑成 10（4 和 6、3 和 7），或者两数相加是整百。</div></div>
+      <h4 class="sub"><span class="n">2</span>乘法交换律和结合律</h4>
+      <p class="say"><b>交换律</b>：a × b = b × a　　<b>结合律</b>：(a × b) × c = a × (b × c)</p>
+      <p class="say">要背熟的<b>黄金搭档</b>：<b>25 × 4 = 100</b>，<b>125 × 8 = 1000</b>。看到 25 就找 4，看到 125 就找 8。</p>
+      <p class="say">25 × 17 × 4 = 25 × 4 × 17 = 100 × 17 = <b>1700</b>。</p>
+      <h4 class="sub"><span class="n">3</span>乘法分配律（最重要的一条）</h4>
+      <div class="kj">(a ＋ b) × c = <span>a × c ＋ b × c</span></div>
+      <p class="say">(25 ＋ 7) × 4 = 25×4 ＋ 7×4 = 100 ＋ 28 = <b>128</b>。<b>外面的数要分给括号里的每一个。</b></p>
+      <p class="say">减法一样成立：(a − b) × c = a×c − b×c。</p>
+      <h4 class="sub"><span class="n">4</span>分配律 vs 结合律 —— 最容易混的地方</h4>
+      <table class="tb"><tr><th>括号里是</th><th>用哪条</th><th>怎么做</th></tr><tr><td><b>加 / 减</b></td><td>乘法分配律</td><td>外面的数<b>分给每一个</b></td></tr><tr><td><b>乘</b></td><td>乘法结合律</td><td>只是<b>换个顺序乘</b></td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>错法对照：</strong>(25＋7)×4 = 25×4 <b>＋ 7</b>　✗ 漏乘了<br>(25×7)×4 = 25×4 <b>× 7×4</b>　✗ 把 4 用了两次</div></div>
+      <h4 class="sub"><span class="n">5</span>分配律反着用（提取公因数）</h4>
+      <p class="say">36 × 99 ＋ 36 = 36×99 ＋ 36<b>×1</b> = 36×(99＋1) = 36×100 = <b>3600</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>「＋36」要看成「＋36×1」</strong>这一步一旦想通，这类题就再也不会错。同理 45×99 ＋ 45 = 45×100 = 4500。</div></div>
+      <h4 class="sub"><span class="n">6</span>连减、连除的性质</h4>
+      <p class="say"><b>a − b − c = a − (b ＋ c)</b>　　<b>a ÷ b ÷ c = a ÷ (b × c)</b></p>
+      <p class="say">528 − 53 − 47 = 528 − (53＋47) = 528 − 100 = <b>428</b>。<br>1000 ÷ 25 ÷ 4 = 1000 ÷ (25×4) = 1000 ÷ 100 = <b>10</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>添括号要变号：</strong><b>减号后面</b>添括号，括号里的<b>加变减、减变加</b>；<b>除号后面</b>添括号，<b>乘除互换</b>。这一步漏了，答案必错。</div></div>
+      <h4 class="sub"><span class="n">7</span>拆数凑整</h4>
+      <p class="say">102 × 45 = (100＋2)×45 = 4500＋90 = <b>4590</b><br>99 × 45 = (100−1)×45 = 4500−45 = <b>4455</b></p>
+      <div class="note"><span class="ic">🔢</span><div><strong>看到这些数就往整百上靠：</strong><b>99、98、102、101</b> 拆成「整百 ± 几」；<b>48、52</b> 拆成「50 ± 几」。</div></div>
+      <h4 class="sub"><span class="n">8</span>简算的下手顺序</h4>
+      <p class="say">① 先扫一眼有没有 <b>25×4、125×8</b> 这样的黄金搭档<br>② 再看有没有能<b>凑整十整百</b>的加数<br>③ 看有没有 <b>99、102</b> 这类要拆的数<br>④ 看括号里是加还是乘，定用分配律还是结合律</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>别硬凑。</strong>有些题就是不能简算，老老实实按运算顺序算。为了简算而改错运算顺序，比不简算还糟。</div></div>
+      <h4 class="sub"><span class="n">9</span>本单元要能一口气说出来的</h4>
+      <div class="kj">括号里是<span>加减</span> → 分配律（分给每一个）<br>括号里是<span>乘</span> → 结合律（换顺序）<br>添括号<span>要变号</span><br>25 找 4，125 找 8</div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">简便计算演示器</div>
+        <div class="row">
+          <button class="btn sm" data-sc="0">88+104+96</button>
+          <button class="btn sm" data-sc="1">25×17×4</button>
+          <button class="btn sm" data-sc="2">(25+7)×4</button>
+          <button class="btn sm" data-sc="3">36×99+36</button>
+          <button class="btn sm" data-sc="4">528−53−47</button>
+          <button class="btn sm" data-sc="5">102×45</button>
+        </div>
+        <div class="readout"><div class="big num" id="scOut">—</div><div class="sub" id="scLaw">—</div></div>
+        <div class="stepnote" id="scStep">点一个式子，看它用了哪条定律</div>
+      </div>
+      <div class="tool">
+        <div class="tt">分配律 vs 结合律 · 别踩错</div>
+        <div class="row">
+          <span class="lbl">括号里是</span>
+          <select id="dsOp"><option value="+">加法 (a＋b)×c</option><option value="*">乘法 (a×b)×c</option></select>
+        </div>
+        <div class="stepnote" id="dsOut">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u3" style="--lc:var(--orange)">
+  <h2>📝 三 运算律 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u3"></div>
+</section>
+
+<!-- ============ 四 小数的意义和性质 ============ -->
+<section class="lv" id="u4" style="--lc:var(--rose)">
+  <div class="lv-head"><div class="lv-badge">四</div><h2>小数的意义和性质</h2><span class="tag">小数点会搬家</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>小数是怎么来的</h4>
+      <p class="say">把 <b>1 米平均分成 10 份</b>，1 份是 1 分米 = <b>1/10 米 = 0.1 米</b>；<br>平均分成 <b>100 份</b>，1 份是 1 厘米 = <b>1/100 米 = 0.01 米</b>。</p>
+      <p class="say"><b>分母是 10、100、1000…… 的分数，可以用小数表示。</b></p>
+      <h4 class="sub"><span class="n">2</span>小数的数位和计数单位</h4>
+      <table class="tb"><tr><th>数位</th><th>十分位</th><th>百分位</th><th>千分位</th></tr><tr><td><b>计数单位</b></td><td>0.1（十分之一）</td><td>0.01</td><td>0.001</td></tr></table>
+      <p class="say"><b>每相邻两个计数单位之间的进率还是 10</b> —— 和整数完全一样。0.1 里面有 <b>10</b> 个 0.01。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>小数没有「个分位」。</strong>小数点左边第一位是<b>个位</b>，右边第一位是<b>十分位</b>。写成「个分位」直接算错。</div></div>
+      <h4 class="sub"><span class="n">3</span>小数的读法和写法</h4>
+      <p class="say"><b>读</b>：整数部分按整数读，小数点读「点」，<b>小数部分的每一位按顺序一个一个读</b>。3.05 读作「三点零五」，不是「三点五」。</p>
+      <p class="say"><b>写</b>：整数部分按整数写，小数点写「.」，小数部分依次写出每一位的数字。</p>
+      <div class="note"><span class="ic">🔊</span><div><strong>小数部分不读「十百千」：</strong>0.25 读「零点二五」，不是「零点二十五」。</div></div>
+      <h4 class="sub"><span class="n">4</span>小数的性质</h4>
+      <p class="say"><b>小数的末尾添上 0 或者去掉 0，小数的大小不变。</b>0.30 = 0.3 = 0.300</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「末尾」不是「后面」！</strong>0.30 去掉末尾的 0 得 0.3（对）；<b>3.05 的 0 在中间，不能去</b> —— 去了就变成 3.5，差了十万八千里。</div></div>
+      <p class="say"><b>化简</b>：去掉末尾的 0（7.50 → 7.5）。<b>改写成指定位数</b>：在末尾添 0（3.2 → 3.200）。</p>
+      <h4 class="sub"><span class="n">5</span>小数的大小比较</h4>
+      <p class="say"><b>先比整数部分</b>；整数部分相同<b>比十分位</b>；十分位相同<b>比百分位</b>……一位一位往后比。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>位数多的小数不一定大。</strong><b>0.9 &gt; 0.85</b>，虽然 0.85 看着位数多。<b>从高位比，不是比数长度。</b></div></div>
+      <div class="note"><span class="ic">🧩</span><div><strong>排序题技巧：</strong>先把位数补齐（0.9 → 0.90），再一位一位比，就不容易乱。</div></div>
+      <h4 class="sub"><span class="n">6</span>小数点移动引起大小变化（本单元核心）</h4>
+      <p class="say"><b>向右</b>移动一位、两位、三位 → 小数<b>扩大到原来的 10 倍、100 倍、1000 倍</b><br><b>向左</b>移动一位、两位、三位 → 小数<b>缩小到原来的 1/10、1/100、1/1000</b></p>
+      <div class="kj">每移<span>一位</span>，大小差<span>10 倍</span></div>
+      <h4 class="sub"><span class="n">7</span>位数不够要补 0</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>补位不补，全盘皆错。</strong>0.09 的小数点向左移两位 → <b>0.0009</b>（前面补 0）；2.5 向右移三位 → <b>2500</b>（末尾补 0）。</div></div>
+      <div class="note"><span class="ic">📌</span><div><strong>做题口诀：</strong><b>先数移几位，再看位数够不够，不够就补 0。</b>移完回头数一遍位数。</div></div>
+      <h4 class="sub"><span class="n">8</span>小数与单位换算</h4>
+      <p class="say"><b>高级单位 → 低级单位：乘进率（小数点向右移）</b><br><b>低级单位 → 高级单位：除以进率（小数点向左移）</b></p>
+      <p class="say">1.09 m = <b>1090</b> mm（×1000，右移三位）<br>5350 m = <b>5.35</b> km（÷1000，左移三位）</p>
+      <div class="kj">大单位换小单位 → <span>数变大</span> → 小数点<span>往右</span><br>小单位换大单位 → <span>数变小</span> → 小数点<span>往左</span></div>
+      <h4 class="sub"><span class="n">9</span>常用进率要背熟</h4>
+      <table class="tb"><tr><th>类别</th><th>进率</th></tr><tr><td>长度</td><td>1 km = 1000 m　1 m = 10 dm = 100 cm = 1000 mm</td></tr><tr><td>质量</td><td>1 t = 1000 kg　1 kg = 1000 g</td></tr><tr><td>面积</td><td>1 m² = 100 dm² = 10000 cm²</td></tr><tr><td>人民币</td><td>1 元 = 10 角 = 100 分</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>面积单位进率是 100，不是 10。</strong>这一条最容易错 —— 长度进率 10，面积进率 100。</div></div>
+      <h4 class="sub"><span class="n">10</span>改写成「万」「亿」作单位</h4>
+      <p class="say">384400 km = <b>38.44 万</b>千米 —— 在<b>万位的右边</b>点上小数点，去掉末尾的 0，添「万」字。<b>大小不变，用「=」。</b></p>
+      <p class="say">改写成「亿」就在<b>亿位右边</b>点小数点。</p>
+      <h4 class="sub"><span class="n">11</span>小数的近似数</h4>
+      <p class="say">用<b>四舍五入</b>。「保留一位小数」= 看<b>百分位</b>；「精确到百分位」= 看<b>千分位</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>近似数末尾的 0 不能去掉！</strong>0.98 保留一位小数是 <b>1.0</b>，<b>不能写成 1</b>。那个 0 表示「精确到十分位」，去掉就说不清精确程度了。这一分丢得最冤。</div></div>
+      <h4 class="sub"><span class="n">12</span>本单元要能一口气说出来的</h4>
+      <div class="kj">性质只管<span>末尾</span>的 0，中间的不能动<br>比大小<span>从高位</span>一位一位比<br>小数点每移一位差<span>10 倍</span>，位数不够<span>补 0</span><br>近似数末尾的 0 <span>不能去</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">小数点搬家</div>
+        <div class="row">
+          <span class="lbl">原数</span><input type="number" id="dpN" value="2.5" step="any" style="width:110px">
+          <button class="btn sm" data-dp="-1">◀ 左移一位</button>
+          <button class="btn sm" data-dp="1">右移一位 ▶</button>
+          <button class="btn sm" id="dpReset">复位</button>
+        </div>
+        <div class="readout"><div class="big num" id="dpOut">—</div><div class="sub" id="dpSub">—</div></div>
+        <div class="stepnote" id="dpNote">—</div>
+      </div>
+      <div class="tool">
+        <div class="tt">单位换算器</div>
+        <div class="row">
+          <input type="number" id="ucV" value="1.09" step="any" style="width:100px">
+          <select id="ucFrom"></select>
+          <span class="lbl">=</span>
+          <span class="big num" id="ucOut">—</span>
+          <select id="ucTo"></select>
+        </div>
+        <div class="stepnote" id="ucNote">—</div>
+      </div>
+      <div class="tool">
+        <div class="tt">小数性质 · 哪个 0 能去</div>
+        <div class="row">
+          <button class="btn sm" data-z="0.30">0.30</button>
+          <button class="btn sm" data-z="3.05">3.05</button>
+          <button class="btn sm" data-z="0.300">0.300</button>
+          <button class="btn sm" data-z="10.50">10.50</button>
+          <button class="btn sm" data-z="0.09">0.09</button>
+        </div>
+        <div class="readout"><div class="big num" id="zOut">—</div><div class="sub" id="zSub">—</div></div>
+      </div>
+      <div class="tool">
+        <div class="tt">求近似数</div>
+        <div class="row">
+          <input type="number" id="apN" value="0.98" step="any" style="width:110px">
+          <select id="apK"><option value="1">保留一位小数</option><option value="2">保留两位小数</option><option value="0">保留整数</option></select>
+        </div>
+        <div class="readout"><div class="big num" id="apOut">—</div><div class="sub" id="apSub">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u4" style="--lc:var(--rose)">
+  <h2>📝 四 小数的意义和性质 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u4"></div>
+</section>
+
+<!-- ============ 五 三角形 ============ -->
+<section class="lv" id="u5" style="--lc:var(--grape)">
+  <div class="lv-head"><div class="lv-badge">五</div><h2>三角形</h2><span class="tag">三根小棒试一试</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>三角形的特性</h4>
+      <p class="say">由三条线段<b>围成</b>（每相邻两条线段的端点相连）的图形叫三角形。它有 <b>3 条边、3 个角、3 个顶点</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「围成」不是「组成」。</strong>三条线段必须首尾相连、封闭起来才叫围成。有缺口的不是三角形。</div></div>
+      <h4 class="sub"><span class="n">2</span>三角形的稳定性</h4>
+      <p class="say"><b>三角形具有稳定性</b> —— 三边确定了，形状就唯一确定。自行车架、房顶、电线塔都靠它。</p>
+      <p class="say"><b>平行四边形正好相反，容易变形</b>（不稳定性），伸缩门用的就是这个特点。</p>
+      <div class="note"><span class="ic">🔧</span><div><strong>应用题常考：</strong>篱笆松了要加固 → 钉一根<b>斜木条</b>，把四边形变成三角形。</div></div>
+      <h4 class="sub"><span class="n">3</span>三角形的高</h4>
+      <p class="say">从三角形的一个顶点向它的对边画垂线，<b>顶点到垂足之间的线段</b>就是高，那条对边叫<b>底</b>。</p>
+      <p class="say"><b>一个三角形有 3 条高</b>（每条边都能当底）。</p>
+      <div class="note warn"><span class="ic">✏️</span><div><strong>画高必须画虚线 + 标直角符号。</strong><b>钝角三角形有两条高在图形外面</b>（要把底边延长）；<b>直角三角形的两条直角边互为高</b>。这两种情况最容易画错。</div></div>
+      <h4 class="sub"><span class="n">4</span>三边关系（考得最狠）</h4>
+      <div class="kj">三角形<span>任意两边之和</span>大于第三边</div>
+      <p class="say">实战省事的办法：<b>只需要验「最短两边之和 &gt; 最长边」这一次</b>。这一条过了，另外两条自然成立。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「等于」不行。</strong>3、5、8 → 3＋5=8，<b>不大于</b>，围不成 —— 三根小棒会压成一条直线。必须是<b>严格大于</b>。</div></div>
+      <h4 class="sub"><span class="n">5</span>第三边的取值范围</h4>
+      <p class="say">已知两边是 3 和 5，第三边 x 要满足：<b>两边之差 &lt; x &lt; 两边之和</b>，即 <b>2 &lt; x &lt; 8</b>。</p>
+      <p class="say">如果只能取整数，x 可以是 <b>3、4、5、6、7</b>。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>记法：</strong><b>比差大，比和小</b>，两头都不能取等号。</div></div>
+      <h4 class="sub"><span class="n">6</span>按角分类</h4>
+      <p class="say"><b>锐角三角形</b>：三个角都是锐角<br><b>直角三角形</b>：有 1 个直角<br><b>钝角三角形</b>：有 1 个钝角</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「三个角都是锐角」才是锐角三角形。</strong>有一个锐角说明不了什么 —— <b>任何三角形都至少有两个锐角</b>。判断要看<b>最大的那个角</b>。</div></div>
+      <div class="note"><span class="ic">📐</span><div><strong>一个三角形最多有：</strong><b>1 个直角</b>、<b>1 个钝角</b>、<b>3 个锐角</b>。因为内角和只有 180°。</div></div>
+      <h4 class="sub"><span class="n">7</span>按边分类</h4>
+      <p class="say"><b>等腰三角形</b>：两条边相等。相等的两条边叫<b>腰</b>，另一条叫<b>底</b>；两个底角相等。</p>
+      <p class="say"><b>等边三角形</b>（正三角形）：三条边都相等，<b>每个角都是 60°</b>，所以它一定是锐角三角形。</p>
+      <div class="note"><span class="ic">🔺</span><div><strong>包含关系：</strong><b>等边三角形是特殊的等腰三角形</b>（腰和底也相等）。</div></div>
+      <h4 class="sub"><span class="n">8</span>三角形的内角和 = 180°</h4>
+      <p class="say">怎么验证：把三个角<b>撕下来拼在一起</b>，正好拼成一个<b>平角</b>；或者<b>量出来相加</b>。</p>
+      <p class="say">用法：<b>已知两个角，第三个 = 180° − 两角之和。</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>内角和跟三角形大小完全无关。</strong>再大的三角形内角和也是 180°。还有：<b>把一个三角形剪成两个小三角形，每个小的内角和还是 180°，不是 90°。</b></div></div>
+      <h4 class="sub"><span class="n">9</span>四边形的内角和</h4>
+      <p class="say">把四边形<b>沿对角线分成两个三角形</b> → 内角和 = 180° × 2 = <b>360°</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>这个方法能推广：</strong>五边形分成 3 个三角形 → 540°；六边形分成 4 个 → 720°。规律：<b>(边数 − 2) × 180°</b>。</div></div>
+      <h4 class="sub"><span class="n">10</span>本单元要能一口气说出来的</h4>
+      <div class="kj">任意两边之和<span>大于</span>第三边（等于不行）<br>第三边范围：<span>比差大，比和小</span><br>三个角<span>都是</span>锐角才叫锐角三角形<br>内角和永远 <span>180°</span>，四边形 360°</div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">三根小棒能围成三角形吗</div>
+        <div class="row">
+          <span class="lbl">a</span><span class="stepper"><button data-tr="a-1">−</button><span class="v num" id="trA">3</span><button data-tr="a1">+</button></span>
+          <span class="lbl">b</span><span class="stepper"><button data-tr="b-1">−</button><span class="v num" id="trB">5</span><button data-tr="b1">+</button></span>
+          <span class="lbl">c</span><span class="stepper"><button data-tr="c-1">−</button><span class="v num" id="trC">8</span><button data-tr="c1">+</button></span>
+        </div>
+        <div class="svgbox" id="trBox"></div>
+        <div class="readout" style="margin-top:10px"><div class="big num" id="trOk">—</div><div class="sub" id="trWhy">—</div></div>
+        <div class="stepnote" id="trNote">—</div>
+      </div>
+      <div class="tool">
+        <div class="tt">内角和 · 求第三个角</div>
+        <div class="row">
+          <span class="lbl">∠1</span><input type="number" id="iaA" value="60" min="1" max="178" style="width:80px">
+          <span class="lbl">∠2</span><input type="number" id="iaB" value="70" min="1" max="178" style="width:80px">
+        </div>
+        <div class="readout"><div class="big num" id="iaOut">—</div><div class="sub" id="iaKind">—</div></div>
+        <div class="stepnote" id="iaNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u5" style="--lc:var(--grape)">
+  <h2>📝 五 三角形 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u5"></div>
+</section>
+
+<!-- ============ 六 小数加减法 ============ -->
+<section class="lv" id="u6" style="--lc:var(--rose)">
+  <div class="lv-head"><div class="lv-badge">六</div><h2>小数的加法和减法</h2><span class="tag">小数点对齐</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>只有一条铁律</h4>
+      <div class="kj">小数点<span>对齐</span>　——　也就是<span>相同数位</span>对齐</div>
+      <p class="say">整数加减法是「末位对齐」，小数加减法是<b>「小数点对齐」</b>。位数不够的，<b>末尾用 0 补齐</b>（小数的性质保证大小不变）。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>千万别学整数那样末位对齐。</strong>算 6.8 ＋ 12.35 时，把 8 和 5 对齐就全错了。<b>先把小数点对成一条竖线</b>，再补 0 → 6.80 ＋ 12.35 = 19.15。</div></div>
+      <h4 class="sub"><span class="n">2</span>整数减小数：先补位</h4>
+      <p class="say"><b>10 − 3.45</b>：10 要先看成 <b>10.00</b>，再退位相减 = <b>6.55</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>整数的小数点在哪：</strong>在个位的右下角。10 = 10.0 = 10.00，想补几位就补几位。</div></div>
+      <h4 class="sub"><span class="n">3</span>算完别忘了两件事</h4>
+      <p class="say">① <b>得数的小数点要和上面对齐着点下来</b><br>② <b>末尾有 0 一般要化简</b>（7.50 → 7.5），但<b>近似数的 0 不能去</b></p>
+      <h4 class="sub"><span class="n">4</span>整数的运算律在小数里照样好使</h4>
+      <p class="say">加法交换律、结合律，减法的连减性质 —— <b>全部可以用到小数上</b>。</p>
+      <p class="say">3.6 ＋ 7.85 ＋ 6.4 = (3.6 ＋ 6.4) ＋ 7.85 = 10 ＋ 7.85 = <b>17.85</b></p>
+      <div class="note"><span class="ic">💡</span><div><strong>小数凑整看什么：</strong>看<b>小数部分能不能凑成 1</b>（0.6＋0.4、0.25＋0.75），或者<b>整体凑成整十</b>。</div></div>
+      <h4 class="sub"><span class="n">5</span>小数加减法解决问题</h4>
+      <p class="say">购物、身高、体重、路程这类题都用小数加减。<b>做完一定带单位</b>，并且检查小数位数合不合理。</p>
+      <div class="note"><span class="ic">🧾</span><div><strong>估算检查：</strong>6.8＋12.35 ≈ 7＋12 = 19，算出 19.15，合理。<b>算完用整数估一下</b>，能筛掉小数点点错位的低级错。</div></div>
+      <h4 class="sub"><span class="n">6</span>本单元要能一口气说出来的</h4>
+      <div class="kj"><span>小数点对齐</span>，不是末位对齐<br>位数不够<span>末尾补 0</span><br>得数小数点<span>对齐点下来</span>，末尾 0 要化简</div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">小数竖式 · 对齐演示</div>
+        <div class="row">
+          <input type="number" id="daA" value="6.8" step="any" style="width:100px">
+          <select id="daOp"><option value="+">＋</option><option value="-">−</option></select>
+          <input type="number" id="daB" value="12.35" step="any" style="width:100px">
+        </div>
+        <div class="row">
+          <button class="btn sm" data-da="6.8,+,12.35">6.8＋12.35</button>
+          <button class="btn sm" data-da="10,-,3.45">10−3.45</button>
+          <button class="btn sm" data-da="7.25,+,0.75">7.25＋0.75</button>
+        </div>
+        <div class="svgbox" id="daBox"></div>
+        <div class="stepnote" id="daNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u6" style="--lc:var(--rose)">
+  <h2>📝 六 小数的加法和减法 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u6"></div>
+</section>
+
+<!-- ============ 七 图形的运动 ============ -->
+<section class="lv" id="u7" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">七</div><h2>图形的运动（二）</h2><span class="tag">对称 · 平移</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>轴对称</h4>
+      <p class="say">沿一条直线对折，<b>两边完全重合</b> → 轴对称图形，这条直线叫<b>对称轴</b>（画成<b>点画线</b>，不是实线）。</p>
+      <h4 class="sub"><span class="n">2</span>对称轴的条数</h4>
+      <table class="tb"><tr><th>图形</th><th>对称轴条数</th></tr><tr><td>长方形</td><td>2 条</td></tr><tr><td>正方形</td><td>4 条</td></tr><tr><td>等腰三角形</td><td>1 条</td></tr><tr><td>等边三角形</td><td>3 条</td></tr><tr><td>等腰梯形</td><td>1 条</td></tr><tr><td>圆</td><td>无数条</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>平行四边形不是轴对称图形</strong>（一般的那种）。怎么对折都合不上 —— 这题特别爱考。</div></div>
+      <h4 class="sub"><span class="n">3</span>轴对称的性质</h4>
+      <p class="say"><b>对称点到对称轴的距离相等</b>，而且<b>对应点的连线垂直于对称轴</b>。</p>
+      <p class="say">这是画对称图形的<b>唯一依据</b>，不能凭感觉画。</p>
+      <h4 class="sub"><span class="n">4</span>画轴对称图形的另一半</h4>
+      <p class="say">三步：① 找出<b>关键点</b>（顶点、拐点）→ ② 数清每个点<b>到对称轴有几格</b>，在另一边数<b>同样多格</b>点上对应点 → ③ <b>按原来的顺序连线</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>数格子要从对称轴开始数，两边格数必须一样。</strong>别凭感觉画。画完<b>对折检查</b>（或者用尺子量一量对称点到轴的距离）。</div></div>
+      <h4 class="sub"><span class="n">5</span>平移</h4>
+      <p class="say">平移要说清<b>两件事：方向 + 格数</b>。「向右平移 4 格」。</p>
+      <p class="say"><b>平移只改变位置，不改变形状和大小。</b></p>
+      <h4 class="sub"><span class="n">6</span>数平移格数：看对应点</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>数格数要看「对应点」，不是看两个图形之间的空隙。</strong>找一个顶点，看它走了几格，整个图形就走了几格。<b>看空格是最常见的错法。</b></div></div>
+      <div class="note"><span class="ic">📏</span><div><strong>画平移后的图形：</strong>把每个关键点都按同样的方向和格数移动，再连线。</div></div>
+      <h4 class="sub"><span class="n">7</span>本单元要能一口气说出来的</h4>
+      <div class="kj">对称点到对称轴<span>距离相等</span><br>平行四边形<span>不是</span>轴对称图形<br>平移数格数看<span>对应点</span>，不看空隙</div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">轴对称 · 画另一半</div>
+        <div class="row"><span class="lbl">点左边格子画图，右边自动对称：</span><button class="btn sm" id="syReset">清空</button></div>
+        <div class="svgbox" id="syBox"></div>
+        <div class="stepnote" id="syNote">对称点到对称轴的格数相等 —— 左边点第 2 格，右边也点第 2 格。</div>
+      </div>
+      <div class="tool">
+        <div class="tt">平移</div>
+        <div class="row">
+          <span class="lbl">向右</span><span class="stepper"><button data-mv="x-1">−</button><span class="v num" id="mvX">4</span><button data-mv="x1">+</button></span>
+          <span class="lbl">向下</span><span class="stepper"><button data-mv="y-1">−</button><span class="v num" id="mvY">0</span><button data-mv="y1">+</button></span>
+        </div>
+        <div class="svgbox" id="mvBox"></div>
+        <div class="stepnote" id="mvNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u7" style="--lc:var(--mint)">
+  <h2>📝 七 图形的运动（二）· 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u7"></div>
+</section>
+
+<!-- ============ 八 平均数与条形统计图 ============ -->
+<section class="lv" id="u8" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">八</div><h2>平均数与条形统计图</h2><span class="tag">移多补少</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>平均数怎么求</h4>
+      <div class="kj">平均数 = <span>总数量 ÷ 总份数</span></div>
+      <p class="say">另一种理解：<b>移多补少</b> —— 多的匀给少的，匀平了就是平均数。</p>
+      <h4 class="sub"><span class="n">2</span>平均数是个「虚」的数</h4>
+      <p class="say">平均数<b>不一定等于其中某一个数</b>，甚至可能<b>一个人都不是这个数</b>。但它<b>一定在最大值和最小值之间</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>经典陷阱：</strong>河水平均深 1.2 m，小明身高 1.4 m，下河<b>安全吗</b>？<b>不安全</b> —— 平均 1.2 m 说明<b>有的地方比 1.2 深得多</b>。这题年年出。</div></div>
+      <h4 class="sub"><span class="n">3</span>总份数别数错</h4>
+      <p class="say">「4 人一共收集 60 个」→ 60÷<b>4</b>；「5 天一共走 100 km」→ 100÷<b>5</b>。<b>除以的是份数</b>，不是随便哪个数。</p>
+      <div class="note"><span class="ic">🔍</span><div><strong>复杂一点的：</strong>「男生 5 人共 60 分，女生 3 人共 45 分，全班平均分？」→ <b>(60+45) ÷ (5+3) = 105÷8</b>，不是 (12+15)÷2。<b>总数 ÷ 总份数，两个「总」都要算全。</b></div></div>
+      <h4 class="sub"><span class="n">4</span>用平均数比较两组数据</h4>
+      <p class="say">两个队人数不一样，比总分不公平，<b>比平均分才公平</b>。这正是平均数最重要的用途。</p>
+      <h4 class="sub"><span class="n">5</span>复式条形统计图</h4>
+      <p class="say">要比较<b>两组数据</b>（男生/女生、去年/今年），就用复式条形统计图 —— <b>两个直条并排画</b>。</p>
+      <p class="say">必须有 <b>图例</b>（说明哪个颜色代表谁），否则看不懂。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>三件必做的事：</strong>① 先看<b>图例</b> ② 再看<b>1 格代表几</b> ③ 同一项目的两个直条<b>并排紧挨，项目之间留空</b>。画图时这三样少一样都扣分。</div></div>
+      <h4 class="sub"><span class="n">6</span>横式和纵式</h4>
+      <p class="say">直条<b>竖着画</b>是纵向复式条形统计图，<b>横着画</b>是横向的。项目名字长的时候横着画更好看。</p>
+      <h4 class="sub"><span class="n">7</span>看图回答问题</h4>
+      <p class="say">常问：哪项相差最大 / 最小？合计多少？你有什么建议？</p>
+      <div class="note"><span class="ic">📊</span><div><strong>答题模板：</strong>「<b>____ 项相差最大，相差 ____</b>；<b>____ 项男女最接近</b>；所以建议……」—— 要拿数据说话。</div></div>
+      <h4 class="sub"><span class="n">8</span>本单元要能一口气说出来的</h4>
+      <div class="kj">平均数 = <span>总数量 ÷ 总份数</span>，是<span>匀</span>出来的<br>平均深 <span>≠</span> 处处深，下水不安全<br>读复式图三件事：<span>图例</span> → <span>刻度</span> → 读数</div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">平均数 · 移多补少</div>
+        <div class="row">
+          <span class="lbl">4 个人收集的数量：</span><button class="btn sm" id="avNew">换一组</button>
+          <button class="btn sm pri" id="avGo">移多补少</button>
+        </div>
+        <div class="svgbox" id="avBox"></div>
+        <div class="readout" style="margin-top:10px"><div class="big num" id="avOut">—</div><div class="sub" id="avSub">—</div></div>
+        <div class="stepnote" id="avNote">—</div>
+      </div>
+      <div class="tool">
+        <div class="tt">复式条形统计图</div>
+        <div class="row">
+          <span class="lbl">1 格代表：</span>
+          <select id="dbScale"><option value="1">1</option><option value="2" selected>2</option><option value="5">5</option></select>
+        </div>
+        <div class="svgbox" id="dbBox"></div>
+        <div class="stepnote" id="dbNote">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u8" style="--lc:var(--sky)">
+  <h2>📝 八 平均数与条形统计图 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u8"></div>
+</section>
+
+<!-- ============ 实践 营养午餐 ============ -->
+<section class="lv sx" id="s1" style="--lc:var(--yellow)">
+  <div class="lv-head"><div class="lv-badge">☘</div><h2>综合与实践 · 营养午餐</h2><span class="tag">用数据做决定</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>题目在问什么</h4>
+      <p class="say">给几种菜的<b>热量、脂肪、蛋白质</b>数据，要你配一份<b>合格的午餐</b>：热量<b>不低于</b>标准，脂肪<b>不超过</b>标准。</p>
+      <h4 class="sub"><span class="n">2</span>怎么做</h4>
+      <p class="say">① 把每种搭配的三项数据<b>分别加起来</b><br>② 拿总和去<b>对照标准</b>：热量 ≥ 2926 千焦，脂肪 ≤ 50 克<br>③ 两条<b>都满足</b>才算合格</p>
+      <h4 class="sub"><span class="n">3</span>「不低于」和「不超过」别搞反</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>方向搞反，整道题作废。</strong><b>不低于 = ≥（下限，不能太少）</b>；<b>不超过 = ≤（上限，不能太多）</b>。热量是下限，脂肪是上限。</div></div>
+      <div class="note"><span class="ic">✏️</span><div><strong>做题习惯：</strong>先在草稿上写清楚「<b>热量 ≥ ____，脂肪 ≤ ____</b>」再开始算。</div></div>
+      <h4 class="sub"><span class="n">4</span>统计一下大家的选择</h4>
+      <p class="say">全班选出最喜欢的搭配后，可以<b>用复式条形统计图</b>把男生女生的选择画出来，再算<b>平均每种搭配多少人选</b>。</p>
+      <p class="say">这一节其实是<b>统计 + 比较 + 决策</b>的综合练习。</p>
+      <h4 class="sub"><span class="n">5</span>答题要有数据支撑</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>不能只说「我觉得这个好」。</strong>要写成「<b>这份午餐热量 3200 千焦 ≥ 2926，脂肪 25 克 ≤ 50，两条都满足，所以合格</b>」。</div></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">配一份午餐</div>
+        <div id="lunchList"></div>
+        <div class="readout" style="margin-top:10px"><div class="big num" id="lunchOut">—</div><div class="sub" id="lunchSub">选 3 样菜试试</div></div>
+        <div class="stepnote" id="lunchNote">标准：热量不低于 2926 千焦，脂肪不超过 50 克。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_s1" style="--lc:var(--yellow)">
+  <h2>📝 综合与实践 · 营养午餐 · 本章练习（6 题）</h2>
+  <div class="qbody" data-bank="s1"></div>
+</section>
+
+<!-- ============ 九 鸡兔同笼 ============ -->
+<section class="lv" id="u9" style="--lc:var(--grape)">
+  <div class="lv-head"><div class="lv-badge">九</div><h2>数学广角 —— 鸡兔同笼</h2><span class="tag">假设法演示</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>一道一千五百年前的老题</h4>
+      <p class="say">出自我国古代数学名著《<b>孙子算经</b>》：「今有雉兔同笼，上有三十五头，下有九十四足，问雉兔各几何？」</p>
+      <p class="say">翻译：笼子里有鸡和兔，<b>头共 35 个，脚共 94 只</b>，鸡兔各几只？</p>
+      <h4 class="sub"><span class="n">2</span>列表法（数小的时候好用）</h4>
+      <p class="say">从鸡 1 只开始一个个试，把脚数算出来对比。<b>能做对，但数一大就太慢。</b></p>
+      <div class="note"><span class="ic">📋</span><div><strong>优化：</strong>可以<b>从中间开始试</b>（比如先试鸡 17 只），根据脚数多了还是少了再调整，比从 1 开始快得多。</div></div>
+      <h4 class="sub"><span class="n">3</span>假设法（必须掌握）</h4>
+      <p class="say"><b>假设全是鸡</b>：35 × 2 = 70 只脚<br>比实际少了：94 − 70 = <b>24</b> 只脚<br>一只兔换成一只鸡会少 <b>4 − 2 = 2</b> 只脚<br>所以兔有：24 ÷ 2 = <b>12</b> 只，鸡有：35 − 12 = <b>23</b> 只</p>
+      <div class="kj">假设全是<span>脚少</span>的 → 算出差 → 差 ÷ <span>每只相差的脚数</span> = <span>脚多</span>的只数</div>
+      <h4 class="sub"><span class="n">4</span>为什么会「少」</h4>
+      <p class="say">因为把<b>兔当成鸡</b>了。每有一只兔被当成鸡，就少算了 <b>2</b> 只脚。总共少了 24 只，说明有 <b>24 ÷ 2 = 12</b> 只兔被当成了鸡。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>理解了这一层，就不用死记公式了。</strong>「少的脚数 ÷ 每只少的脚数 = 被算错的只数」。</div></div>
+      <h4 class="sub"><span class="n">5</span>最容易搞反的一步</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>算出来的是谁，一定要想清楚。</strong>假设<b>全是鸡</b>，求出来的是<b>兔</b>的只数（脚多的那个）；假设全是兔，求出来的才是鸡。<b>搞反答案正好对调。</b>写完把脚数代回去验一遍最保险。</div></div>
+      <h4 class="sub"><span class="n">6</span>换个壳还是它</h4>
+      <p class="say">「买 2 元和 5 元的票」「答对得 10 分答错扣 5 分」「大船坐 6 人小船坐 4 人」—— <b>只要是两种东西、两个总数，全是鸡兔同笼</b>。</p>
+      <div class="kj">有<span>两类</span>东西 ＋ 知道<span>总个数</span>和<span>总的某个量</span> → 假设法</div>
+      <h4 class="sub"><span class="n">7</span>得失分问题要注意</h4>
+      <p class="say">「答对得 10 分，答错<b>扣</b> 5 分」—— 答错不是得 0 分，是<b>倒扣</b>。</p>
+      <p class="say">假设全对：20×10 = 200 分；实际 140 分，少了 60 分。<b>每错一题少 10+5 = 15 分</b>（丢掉的 10 分 + 倒扣的 5 分）。60÷15 = <b>4</b> 题错。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「扣分」题的每题之差是「得分 ＋ 扣分」，</strong>不是两者之差。这是这类题唯一的难点。</div></div>
+      <h4 class="sub"><span class="n">8</span>本单元要能一口气说出来的</h4>
+      <div class="kj">假设全是<span>鸡</span> → 求出来的是<span>兔</span><br>两类东西 + 两个总数 → <span>假设法</span><br>扣分题：每题之差 = <span>得分 ＋ 扣分</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">鸡兔同笼 · 假设法</div>
+        <div class="row">
+          <span class="lbl">头共</span><input type="number" id="chH" value="35" min="1" max="200" style="width:86px">
+          <span class="lbl">脚共</span><input type="number" id="chF" value="94" min="2" max="800" style="width:86px">
+        </div>
+        <div class="row">
+          <span class="lbl">假设全是</span>
+          <select id="chAs"><option value="chicken">鸡（2 只脚）</option><option value="rabbit">兔（4 只脚）</option></select>
+        </div>
+        <div class="readout"><div class="big num" id="chOut">—</div><div class="sub" id="chSub">—</div></div>
+        <div class="stepnote" id="chStep">—</div>
+        <div class="svgbox" id="chBox" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz chap" id="q_u9" style="--lc:var(--grape)">
+  <h2>📝 九 数学广角 · 鸡兔同笼 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u9"></div>
+</section>
+
+<section class="pits" id="pits">
+  <h2>⚠️ 四下最爱扣分的 16 个坑</h2>
+  <div class="pitlist" id="pitList"></div>
+</section>
+
+<section class="quiz" id="quiz">
+  <h2>🏆 十 总复习 —— 期末大挑战（20 题）</h2>
+  <div class="qbody" id="quizBody"></div>
+</section>
+
+<footer>
+  人教版小学数学 四年级下册 · 精华版（2013 年审定版 · 现行）<br>
+  目录与内容依据人民教育出版社官方电子课本核对 · 仅供学习使用
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function num(x){ return Math.round(x*1e10)/1e10; }
+
+/* ========== 一 运算顺序 ========== */
+var EX={
+"24÷6×2":{steps:[["24÷6×2","同级运算，从左往右 —— 先算 24÷6"],["4×2","再算 4×2"],["8","得数"]],
+  why:"同级运算从左往右。先算 6×2 得 24÷12=2 是错的。"},
+"96÷(12+4)×3":{steps:[["96÷(12+4)×3","有小括号，先算括号里"],["96÷16×3","括号算完，同级从左往右"],["6×3","再乘 3"],["18","得数"]],
+  why:"先括号，再同级从左往右。"},
+"100-(30+5×4)":{steps:[["100−(30+5×4)","先算括号里面；括号里有乘有加，先乘"],["100−(30+20)","括号里再算加"],["100−50","最后算减"],["50","得数"]],
+  why:"括号里面也要守「先乘除后加减」。"},
+"[120-(20+30)]÷7":{steps:[["[120−(20+30)]÷7","先算小括号"],["[120−50]÷7","再算中括号"],["70÷7","最后算除"],["10","得数"]],
+  why:"先小括号，再中括号，最后括号外。"}};
+function exGo(k){
+  var o=EX[k]; if(!o) return;
+  $("#exNow").textContent=o.steps[o.steps.length-1][0];
+  $("#exWhy").textContent=o.why;
+  $("#exSteps").innerHTML=o.steps.map(function(s,i){
+    return (i+1)+". <b>"+s[0]+"</b>　"+s[1];
+  }).join("<br>");
+}
+var RL={
+ add:{f:["加数 a","加数 b","和"],calc:function(v){return {c:v.a+v.b, t:"和 = 加数 ＋ 加数", back:"加数 = 和 − 另一个加数"}}},
+ sub:{f:["被减数","减数","差"],calc:function(v){return {c:v.a-v.b, t:"差 = 被减数 − 减数", back:"被减数 = 差 ＋ 减数　减数 = 被减数 − 差"}}},
+ mul:{f:["因数 a","因数 b","积"],calc:function(v){return {c:v.a*v.b, t:"积 = 因数 × 因数", back:"因数 = 积 ÷ 另一个因数"}}},
+ div:{f:["被除数","除数","商"],calc:function(v){return {c:v.b?num(v.a/v.b):"—", t:"商 = 被除数 ÷ 除数", back:"被除数 = 商 × 除数　除数 = 被除数 ÷ 商"}}}
+};
+function rlBuild(){
+  var o=RL[$("#rlKind").value];
+  $("#rlRows").innerHTML='<div class="row">'
+    +'<span class="lbl">'+o.f[0]+'</span><input type="number" class="rlI" data-k="a" value="24" style="width:84px">'
+    +'<span class="lbl">'+o.f[1]+'</span><input type="number" class="rlI" data-k="b" value="6" style="width:84px">'
+    +'<span class="lbl">'+o.f[2]+'</span><span class="big num" id="rlC">—</span></div>';
+  rlGo();
+}
+function rlGo(){
+  var o=RL[$("#rlKind").value], v={};
+  document.querySelectorAll(".rlI").forEach(function(e){v[e.dataset.k]=Number(e.value||0)});
+  var r=o.calc(v);
+  var c=$("#rlC"); if(c) c.textContent=r.c;
+  $("#rlNote").innerHTML="<b>"+r.t+"</b><br>反过来："+r.back
+    + ($("#rlKind").value==="div" && v.b===0 ? "<br><b style='color:var(--rose)'>⚠️ 0 不能作除数 —— 除数是 0 没有意义。</b>" : "");
+}
+
+/* ========== 二 观察物体 ========== */
+var CUBE=[[1,1,0],[1,0,0],[0,0,0]];   // 3x3 俯视，值 = 层数
+function cubeDraw(){
+  var g='<div class="cg">';
+  for(var r=0;r<3;r++) for(var c=0;c<3;c++)
+    g+='<b data-r="'+r+'" data-c="'+c+'" class="'+(CUBE[r][c]?"on":"")+'">'+(CUBE[r][c]||"")+'</b>';
+  g+='</div>';
+  $("#cubeGrid").innerHTML=g;
+  var n=0; CUBE.forEach(function(row){row.forEach(function(v){n+=v})});
+  $("#cubeN").textContent="共 "+n+" 个小正方体";
+  // 三视图
+  var front=[0,0,0], side=[0,0,0], topv=[];
+  for(var c=0;c<3;c++){ for(var r=0;r<3;r++) front[c]=Math.max(front[c],CUBE[r][c]); }
+  for(var r2=0;r2<3;r2++){ for(var c2=0;c2<3;c2++) side[r2]=Math.max(side[r2],CUBE[r2][c2]); }
+  for(var r3=0;r3<3;r3++) topv.push(CUBE[r3].map(function(v){return v>0?1:0}));
+  function grid(title,cells,x0){
+    var s='<text x="'+(x0+32)+'" y="12" font-size="11" text-anchor="middle" fill="var(--soft)">'+title+'</text>';
+    for(var i=0;i<3;i++) for(var j=0;j<3;j++){
+      var on=cells[i][j];
+      s+='<rect x="'+(x0+j*22)+'" y="'+(20+i*22)+'" width="20" height="20" fill="'+(on?"var(--mint)":"none")+'" stroke="var(--line)" stroke-width="1.5"/>';
+    }
+    return s;
+  }
+  function colsToGrid(arr){   // 高度数组 → 3x3 从下往上填
+    var g=[[0,0,0],[0,0,0],[0,0,0]];
+    for(var j=0;j<3;j++) for(var h=0;h<arr[j];h++) g[2-h][j]=1;
+    return g;
+  }
+  $("#cubeViews").innerHTML='<svg viewBox="0 0 250 100" width="250" height="100">'
+    +grid("正面",colsToGrid(front),4)
+    +grid("上面",topv,90)
+    +grid("左面",colsToGrid(side),176)+'</svg>';
+  $("#cubeNote").textContent = n===0 ? "点上面的格子摆几个方块试试。"
+    : "正面看每列取最高，左面看每行取最高，上面看只看占不占地。同一个正面图可能对应好几种摆法 —— 所以通常要三个方向才能定下来。";
+}
+
+/* ========== 三 运算律 ========== */
+var SC=[
+ {e:"88 + 104 + 96",law:"加法结合律",out:288,
+  step:["88 + 104 + 96","= 88 + (104 + 96)　← 104 和 96 能凑成整百","= 88 + 200","= 288"]},
+ {e:"25 × 17 × 4",law:"乘法交换律 + 结合律",out:1700,
+  step:["25 × 17 × 4","= 25 × 4 × 17　← 25 找 4 是黄金搭档","= 100 × 17","= 1700"]},
+ {e:"(25 + 7) × 4",law:"乘法分配律",out:128,
+  step:["(25 + 7) × 4","= 25 × 4 + 7 × 4　← 括号里是加法，外面的 4 要分给每一个","= 100 + 28","= 128"]},
+ {e:"36 × 99 + 36",law:"乘法分配律（反用）",out:3600,
+  step:["36 × 99 + 36","= 36 × 99 + 36 × 1　← 「+36」要看成「+36×1」","= 36 × (99 + 1)","= 36 × 100 = 3600"]},
+ {e:"528 − 53 − 47",law:"连减的性质",out:428,
+  step:["528 − 53 − 47","= 528 − (53 + 47)　← 减号后添括号，里面的减变加","= 528 − 100","= 428"]},
+ {e:"102 × 45",law:"拆数 + 乘法分配律",out:4590,
+  step:["102 × 45","= (100 + 2) × 45　← 102 拆成 100 加 2","= 4500 + 90","= 4590"]}
+];
+function scGo(i){
+  var o=SC[i];
+  $("#scOut").textContent=o.e+" = "+o.out;
+  $("#scLaw").textContent="用的是："+o.law;
+  $("#scStep").innerHTML=o.step.join("<br>");
+}
+function dsGo(){
+  var op=$("#dsOp").value;
+  if(op==="+") $("#dsOut").innerHTML=
+    "<b>(25 ＋ 7) × 4　→ 乘法分配律</b><br>外面的 4 要<b>分给括号里每一个数</b>：<br>= 25×4 ＋ 7×4 = 100 ＋ 28 = <b>128</b><br>"
+   +"<b style='color:var(--rose)'>错法：25×4 ＋ 7 = 107　← 漏乘了 7</b>";
+  else $("#dsOut").innerHTML=
+    "<b>(25 × 7) × 4　→ 乘法结合律</b><br>只是<b>换个顺序乘</b>，不用分：<br>= 25×4 × 7 = 100 × 7 = <b>700</b><br>"
+   +"<b style='color:var(--rose)'>错法：25×4 × 7×4 = 2800　← 把 4 用了两次</b>";
+}
+
+/* ========== 四 小数 ========== */
+var DP0=2.5, DPn=2.5, DPshift=0;
+function dpGo(){
+  var s=DPshift;
+  $("#dpOut").textContent=DP0+"  →  "+num(DPn);
+  var dir = s===0?"没动": (s>0? "向右移 "+s+" 位":"向左移 "+(-s)+" 位");
+  var times = s===0?"": (s>0? "扩大到原来的 "+Math.pow(10,s)+" 倍" : "缩小到原来的 1/"+Math.pow(10,-s));
+  $("#dpSub").textContent=dir+(times?"　"+times:"");
+  var note="小数点向右移 → 数变大；向左移 → 数变小。";
+  var str=String(num(DPn));
+  if(s>0 && String(DP0).replace(".","").length <= s+String(Math.floor(Math.abs(DP0))).length) note+="　位数不够时末尾用 0 补齐。";
+  if(s<0) note+="　整数部分不够时前面补 0，比如 0.09 左移两位 = 0.0009。";
+  $("#dpNote").textContent=note;
+}
+var UC=[["km",1000],["m",1],["dm",0.1],["cm",0.01],["mm",0.001]];
+var UC2=[["t",1000],["kg",1],["g",0.001]];
+function ucFill(){
+  var list=UC.concat(UC2);
+  var opt=function(sel){ return list.map(function(u,i){return '<option value="'+i+'"'+(i===sel?" selected":"")+'>'+u[0]+'</option>'}).join("") };
+  $("#ucFrom").innerHTML=opt(1); $("#ucTo").innerHTML=opt(4);
+}
+function ucGo(){
+  var list=UC.concat(UC2);
+  var v=Number($("#ucV").value||0);
+  var a=list[+$("#ucFrom").value], b=list[+$("#ucTo").value];
+  var aMass=UC.length<=+$("#ucFrom").value, bMass=UC.length<=+$("#ucTo").value;
+  if(aMass!==bMass){ $("#ucOut").textContent="—"; $("#ucNote").textContent="长度和质量不能互换 —— 换单位只能在同一类里换。"; return; }
+  var r=num(v*a[1]/b[1]);
+  $("#ucOut").textContent=r;
+  var rate=a[1]/b[1];
+  var dir = rate>1 ? "大单位换小单位，数变大 → 小数点向右移 "+String(Math.round(Math.log10(rate))).replace("-","")+" 位"
+       : rate<1 ? "小单位换大单位，数变小 → 小数点向左移 "+String(Math.round(-Math.log10(rate)))+" 位"
+       : "同一个单位";
+  $("#ucNote").textContent="进率 "+(rate>=1?rate:"1/"+(1/rate))+"　"+dir+"。位数不够记得补 0。";
+}
+function zGo(s){
+  var noTrail=s.indexOf(".")>=0 ? s.replace(/0+$/,"").replace(/\.$/,"") : s;
+  var hasMid = /\.\d*0\d/.test(s) || /^\d*0\d/.test(s.split(".")[0]);
+  $("#zOut").textContent = s+" = "+noTrail;
+  if(s===noTrail) $("#zSub").textContent="末尾没有多余的 0，不用化简。"+(hasMid?"（里面的 0 在中间，本来就不能去。）":"");
+  else $("#zSub").textContent="去掉末尾的 "+(s.length-noTrail.length)+" 个 0，大小不变。"+(hasMid?"　但中间的 0 不能动！":"");
+}
+function apGo(){
+  var n=Number($("#apN").value||0), k=+$("#apK").value;
+  var r=n.toFixed(k);
+  $("#apOut").textContent=n+" ≈ "+r;
+  var look = k===0?"十分位": k===1?"百分位":"千分位";
+  var keep = k===0?"整数": k===1?"一位小数":"两位小数";
+  var s=$("#apSub");
+  s.textContent="保留"+keep+" → 看"+look+"，四舍五入。";
+  if(k>0 && /0$/.test(r)) s.textContent+="　⚠️ 末尾这个 0 不能去掉！它表示精确到"+(k===1?"十分位":"百分位")+"。";
+}
+
+/* ========== 五 三角形 ========== */
+var TR={a:3,b:5,c:8};
+function trGo(){
+  $("#trA").textContent=TR.a; $("#trB").textContent=TR.b; $("#trC").textContent=TR.c;
+  var s=[TR.a,TR.b,TR.c].sort(function(x,y){return x-y});
+  var ok = s[0]+s[1] > s[2];
+  $("#trOk").textContent = ok ? "能围成 ✔" : "围不成 ✘";
+  $("#trOk").style.color = ok ? "var(--ok)" : "var(--bad)";
+  $("#trWhy").textContent = "最短两边之和 "+s[0]+"＋"+s[1]+" = "+(s[0]+s[1])+(ok?" > ":" ≤ ")+"最长边 "+s[2];
+  $("#trNote").textContent = ok
+    ? "三角形任意两边之和大于第三边。实战只要验「最短两边之和 > 最长边」这一次就够了。"
+    : "两边之和"+(s[0]+s[1]===s[2]?"正好等于":"小于")+"第三边 —— 三根小棒会"+(s[0]+s[1]===s[2]?"压成一条直线":"够不着")+"。注意：等于也不行，必须严格大于。";
+  // 画图
+  var g,W=230,H=130;
+  if(ok){
+    var k=Math.min(1,90/s[2]), A=s[2]*k*1.0, B=s[1]*k, C=s[0]*k;
+    var cosA=(A*A+B*B-C*C)/(2*A*B);
+    cosA=Math.max(-1,Math.min(1,cosA));
+    var x0=40,y0=100;
+    var px=x0+A, py=y0;
+    var qx=x0+B*cosA, qy=y0-B*Math.sqrt(1-cosA*cosA);
+    g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'
+      +'<polygon points="'+x0+','+y0+' '+px.toFixed(1)+','+py+' '+qx.toFixed(1)+','+qy.toFixed(1)+'" fill="color-mix(in srgb,var(--grape) 18%,transparent)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>'
+      +'<text x="'+((x0+px)/2)+'" y="'+(y0+15)+'" font-size="11" text-anchor="middle" fill="var(--soft)">'+s[2]+'</text>'
+      +'</svg>';
+  }else{
+    var t=0,x=20;
+    g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+    var k2=Math.min(1,170/s[2]);
+    g+='<line x1="20" y1="50" x2="'+(20+s[2]*k2).toFixed(1)+'" y2="50" stroke="var(--ink)" stroke-width="5"/>';
+    g+='<text x="'+(20+s[2]*k2/2)+'" y="42" font-size="11" text-anchor="middle" fill="var(--soft)">最长 '+s[2]+'</text>';
+    g+='<line x1="20" y1="80" x2="'+(20+s[0]*k2).toFixed(1)+'" y2="80" stroke="var(--rose)" stroke-width="5"/>';
+    g+='<line x1="'+(20+s[0]*k2).toFixed(1)+'" y1="80" x2="'+(20+(s[0]+s[1])*k2).toFixed(1)+'" y2="80" stroke="var(--orange)" stroke-width="5"/>';
+    g+='<text x="'+(20+(s[0]+s[1])*k2/2)+'" y="98" font-size="11" text-anchor="middle" fill="var(--rose)">'+s[0]+'＋'+s[1]+' = '+(s[0]+s[1])+'　接不上</text>';
+    g+='</svg>';
+  }
+  $("#trBox").innerHTML=g;
+}
+function iaGo(){
+  var a=Number($("#iaA").value||0), b=Number($("#iaB").value||0);
+  var c=180-a-b;
+  if(a<=0||b<=0||c<=0){ $("#iaOut").textContent="—"; $("#iaKind").textContent="两个角加起来必须小于 180°"; $("#iaNote").textContent="三角形内角和 = 180°，所以任意两个角之和一定小于 180°。"; return; }
+  $("#iaOut").textContent="∠3 = 180° − "+a+"° − "+b+"° = "+c+"°";
+  var mx=Math.max(a,b,c);
+  var kind = mx>90?"钝角三角形": mx===90?"直角三角形":"锐角三角形";
+  var eq = (a===b&&b===c)?"（等边三角形，每个角 60°）": (a===b||b===c||a===c)?"（等腰三角形）":"";
+  $("#iaKind").textContent=kind+eq;
+  $("#iaNote").textContent="按角分看最大的那个角："+mx+"° → "+kind+"。注意：任何三角形都至少有两个锐角，光看到一个锐角说明不了什么。";
+}
+
+/* ========== 六 小数加减 ========== */
+function daGo(){
+  var a=$("#daA").value, b=$("#daB").value, op=$("#daOp").value;
+  var A=Number(a||0), B=Number(b||0);
+  var r = op==="+" ? A+B : A-B;
+  r=num(r);
+  function dec(x){ var s=String(x); return s.indexOf(".")<0?0:s.split(".")[1].length; }
+  var dmax=Math.max(dec(A),dec(B),dec(r));
+  function pad(x){ var s=String(x); if(dmax===0) return s; if(s.indexOf(".")<0) s+="."; var d=s.split(".")[1].length; return s+"0".repeat(dmax-d); }
+  var pa=pad(A), pb=pad(B), pr=pad(r);
+  var CH=24, RX=210;
+  function draw(s,y,col){
+    var out="",ip=s.indexOf(".")<0?s.length:s.indexOf(".");
+    for(var i=s.length-1,k=0;i>=0;i--){
+      var ch=s[i];
+      var x = RX - k*CH;
+      if(ch==="."){ out+='<text x="'+(x+CH*0.42)+'" y="'+y+'" font-size="20" text-anchor="middle" fill="var(--rose)">.</text>'; k+=0.55; continue; }
+      out+='<text x="'+x+'" y="'+y+'" font-size="20" text-anchor="middle" font-family="Fredoka,sans-serif" fill="'+col+'">'+ch+'</text>';
+      k++;
+    }
+    return out;
+  }
+  // 小数点对齐竖线位置
+  var dotIdx=function(s){ var i=s.indexOf("."); return i<0?0:(s.length-1-i); };
+  var kdot=dotIdx(pa);
+  var dotX = RX - (kdot-0.58)*CH + CH*0.42;
+  var g='<svg viewBox="0 0 250 150" width="250" height="150">';
+  g+='<line x1="'+dotX.toFixed(1)+'" y1="8" x2="'+dotX.toFixed(1)+'" y2="128" stroke="var(--rose)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  g+=draw(pa,34,"var(--ink)");
+  g+='<text x="'+(RX-pa.length*CH-2)+'" y="66" font-size="20" fill="var(--rose)">'+(op==="+"?"+":"−")+'</text>';
+  g+=draw(pb,66,"var(--ink)");
+  g+='<line x1="'+(RX-Math.max(pa.length,pb.length,pr.length)*CH-10)+'" y1="78" x2="'+(RX+13)+'" y2="78" stroke="var(--ink)" stroke-width="2.5"/>';
+  g+=draw(pr,108,"var(--rose)");
+  g+='<text x="10" y="124" font-size="10" fill="var(--rose)">虚线 = 小数点对齐线</text>';
+  g+='</svg>';
+  $("#daBox").innerHTML=g;
+  var tips=["小数点对齐（也就是相同数位对齐），不是末位对齐。"];
+  if(pa!==String(A)||pb!==String(B)) tips.push("位数不够的用 0 补齐："+A+" → "+pa+(pb!==String(B)?("，"+B+" → "+pb):"")+"。小数的性质保证大小不变。");
+  var simp=String(num(r));
+  if(pr!==simp) tips.push("得数 "+pr+" 末尾的 0 一般要化简成 "+simp+"（近似数除外）。");
+  tips.push("得数的小数点要和上面对齐着点下来。");
+  $("#daNote").textContent=tips.join("　");
+}
+
+/* ========== 七 图形的运动 ========== */
+var SY={};
+function syDraw(){
+  var G=18,W=250,H=126,cols=12,rows=6, axis=6;
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var on=SY[r+","+c], mirror=SY[r+","+(2*axis-1-c)];
+    var fill = on?"var(--mint)": (mirror&&c>=axis?"color-mix(in srgb,var(--mint) 45%,transparent)":"none");
+    g+='<rect class="syc" data-r="'+r+'" data-c="'+c+'" x="'+(c*G+5)+'" y="'+(r*G+5)+'" width="'+G+'" height="'+G+'" fill="'+fill+'" stroke="var(--line)" stroke-width="1"/>';
+  }
+  g+='<line x1="'+(axis*G+5)+'" y1="3" x2="'+(axis*G+5)+'" y2="'+(rows*G+7)+'" stroke="var(--rose)" stroke-width="2.5" stroke-dasharray="7 3 2 3"/>';
+  g+='</svg>';
+  $("#syBox").innerHTML=g;
+}
+var MV={x:4,y:0};
+function mvDraw(){
+  $("#mvX").textContent=MV.x; $("#mvY").textContent=MV.y;
+  var G=18,W=250,H=126,cols=12,rows=6;
+  var shape=[[0,0],[1,0],[1,1],[2,0]];
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
+    g+='<rect x="'+(c*G+5)+'" y="'+(r*G+5)+'" width="'+G+'" height="'+G+'" fill="none" stroke="var(--line)" stroke-width="1"/>';
+  shape.forEach(function(p){
+    g+='<rect x="'+(p[1]*G+5)+'" y="'+((p[0]+1)*G+5)+'" width="'+G+'" height="'+G+'" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="3 3"/>';
+    var nc=p[1]+MV.x, nr=p[0]+1+MV.y;
+    if(nc>=0&&nc<cols&&nr>=0&&nr<rows)
+      g+='<rect x="'+(nc*G+5)+'" y="'+(nr*G+5)+'" width="'+G+'" height="'+G+'" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>';
+  });
+  // 对应点箭头
+  var ax=5+G/2, ay=5+G*1.5, bx=5+(MV.x)*G+G/2, by=5+(1+MV.y)*G+G/2;
+  g+='<line x1="'+ax+'" y1="'+ay+'" x2="'+bx+'" y2="'+by+'" stroke="var(--orange)" stroke-width="2" marker-end="url(#ar)"/>';
+  g+='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--orange)"/></marker></defs>';
+  g+='</svg>';
+  $("#mvBox").innerHTML=g;
+  $("#mvNote").textContent="向右平移 "+MV.x+" 格"+(MV.y?"、向下 "+MV.y+" 格":"")
+    +"。橙色箭头连的是一对<对应点> —— 数格数要看对应点走了几格，不是看两个图形之间空了几格。平移只改变位置，形状大小都不变。";
+}
+
+/* ========== 八 平均数 ========== */
+var AV=[14,12,11,15];
+function avDraw(flat){
+  var avg=AV.reduce(function(a,b){return a+b},0)/AV.length;
+  var W=250,H=130,bw=36,gap=16,x0=24,base=104,unit=5;
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  AV.forEach(function(v,i){
+    var h=(flat?avg:v)*unit, x=x0+i*(bw+gap);
+    g+='<rect x="'+x+'" y="'+(base-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>';
+    g+='<text x="'+(x+bw/2)+'" y="'+(base-h-4).toFixed(1)+'" font-size="11" text-anchor="middle" font-family="Fredoka,sans-serif" fill="var(--ink)">'+(flat?num(avg):v)+'</text>';
+    g+='<text x="'+(x+bw/2)+'" y="'+(base+14)+'" font-size="10" text-anchor="middle" fill="var(--soft)">'+(i+1)+'号</text>';
+  });
+  g+='<line x1="14" y1="'+(base-avg*unit).toFixed(1)+'" x2="'+(W-8)+'" y2="'+(base-avg*unit).toFixed(1)+'" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4"/>';
+  g+='<text x="'+(W-10)+'" y="'+(base-avg*unit-5).toFixed(1)+'" font-size="10" text-anchor="end" fill="var(--rose)">平均数 '+num(avg)+'</text>';
+  g+='<line x1="14" y1="'+base+'" x2="'+(W-8)+'" y2="'+base+'" stroke="var(--ink)" stroke-width="2"/>';
+  g+='</svg>';
+  $("#avBox").innerHTML=g;
+  var sum=AV.reduce(function(a,b){return a+b},0);
+  $("#avOut").textContent="平均数 = "+num(avg);
+  $("#avSub").textContent=AV.join(" ＋ ")+" = "+sum+"，"+sum+" ÷ "+AV.length+" = "+num(avg);
+  $("#avNote").textContent="平均数 = 总数量 ÷ 总份数。它不一定等于其中任何一个数，但一定在最大值 "
+    +Math.max.apply(null,AV)+" 和最小值 "+Math.min.apply(null,AV)+" 之间。"
+    +(flat?"　—— 移多补少后大家一样高，这就是平均数的另一种理解。":"");
+}
+var DBD=[["乒乓球",17,13],["足球",18,4],["跑步",8,6],["游泳",14,13],["跳绳",7,16]];
+function dbGo(){
+  var sc=+$("#dbScale").value;
+  var W=280,H=170,x0=30,y0=14,bh=110,bw=13,gap=16;
+  var mx=0; DBD.forEach(function(d){mx=Math.max(mx,d[1],d[2])});
+  var rows=Math.ceil(mx/sc)+1, unit=bh/rows;
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+  for(var r=0;r<=rows;r++){
+    var y=y0+bh-r*unit;
+    g+='<line x1="'+x0+'" y1="'+y.toFixed(1)+'" x2="'+(W-6)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>';
+    g+='<text x="'+(x0-5)+'" y="'+(y+4).toFixed(1)+'" font-size="9" text-anchor="end" fill="var(--soft)">'+(r*sc)+'</text>';
+  }
+  DBD.forEach(function(d,i){
+    var x=x0+8+i*(bw*2+gap);
+    [[d[1],"var(--sky)",0],[d[2],"var(--rose)",bw]].forEach(function(p){
+      var h=p[0]/sc*unit;
+      g+='<rect x="'+(x+p[2])+'" y="'+(y0+bh-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" fill="'+p[1]+'" stroke="var(--ink)" stroke-width="1.5"/>';
+      g+='<text x="'+(x+p[2]+bw/2)+'" y="'+(y0+bh-h-3).toFixed(1)+'" font-size="8" text-anchor="middle" fill="var(--ink)" font-family="Fredoka,sans-serif">'+p[0]+'</text>';
+    });
+    g+='<text x="'+(x+bw)+'" y="'+(y0+bh+12)+'" font-size="9" text-anchor="middle" fill="var(--soft)">'+d[0]+'</text>';
+  });
+  g+='<line x1="'+x0+'" y1="'+(y0+bh)+'" x2="'+(W-6)+'" y2="'+(y0+bh)+'" stroke="var(--ink)" stroke-width="2"/>';
+  g+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+(y0+bh)+'" stroke="var(--ink)" stroke-width="2"/>';
+  g+='<rect x="'+(W-86)+'" y="'+(H-22)+'" width="11" height="11" fill="var(--sky)" stroke="var(--ink)" stroke-width="1.5"/><text x="'+(W-71)+'" y="'+(H-13)+'" font-size="9" fill="var(--soft)">男生</text>';
+  g+='<rect x="'+(W-44)+'" y="'+(H-22)+'" width="11" height="11" fill="var(--rose)" stroke="var(--ink)" stroke-width="1.5"/><text x="'+(W-29)+'" y="'+(H-13)+'" font-size="9" fill="var(--soft)">女生</text>';
+  g+='</svg>';
+  $("#dbBox").innerHTML=g;
+  $("#dbNote").textContent="复式条形统计图必须有图例（右下角），否则看不懂谁是谁。读图三件事：先看图例 → 再看 1 格代表几（现在是 "+sc+"）→ 最后才读数。";
+}
+
+/* ========== 营养午餐 ========== */
+var LUNCH=[["土豆炖牛肉",2462,10],["麻婆豆腐",1160,12],["黄瓜炒鸡蛋",1114,14],["蘑菇炖鸡块",1002,8],["清炒豆角",834,3],["西红柿炒鸡蛋",1230,17]];
+var LSEL=[];
+function lunchBuild(){
+  $("#lunchList").innerHTML=LUNCH.map(function(d,i){
+    return '<label style="display:block;margin:3px 0"><input type="checkbox" class="lch" data-i="'+i+'"> '+d[0]+'　<span class="lbl">'+d[1]+' 千焦 / 脂肪 '+d[2]+' 克</span></label>';
+  }).join("");
+  lunchGo();
+}
+function lunchGo(){
+  var e=0,f=0,n=0;
+  document.querySelectorAll(".lch").forEach(function(el){
+    if(el.checked){ var d=LUNCH[+el.dataset.i]; e+=d[1]; f+=d[2]; n++; }
+  });
+  $("#lunchOut").textContent= n?("热量 "+e+" 千焦　脂肪 "+f+" 克"):"—";
+  if(!n){ $("#lunchSub").textContent="选 3 样菜试试"; return; }
+  var okE=e>=2926, okF=f<=50;
+  $("#lunchSub").innerHTML=
+    "热量 "+(okE?"≥":"<")+" 2926 "+(okE?"✔":"✘")+"　｜　脂肪 "+(okF?"≤":">")+" 50 "+(okF?"✔":"✘")
+    +"　→ <b style='color:"+((okE&&okF)?"var(--ok)":"var(--bad)")+"'>"+((okE&&okF)?"合格":"不合格")+"</b>";
+}
+
+/* ========== 鸡兔同笼 ========== */
+function chGo(){
+  var h=Number($("#chH").value||0), f=Number($("#chF").value||0);
+  var as=$("#chAs").value;
+  var rab=(f-2*h)/2, chk=h-rab;
+  if(h<=0||f<=0||f%2!==0||rab<0||chk<0||rab!==Math.floor(rab)){
+    $("#chOut").textContent="这组数配不出整只的鸡和兔";
+    $("#chSub").textContent="脚数必须是偶数，而且要在 2×头数 和 4×头数 之间。";
+    $("#chStep").textContent="—"; $("#chBox").innerHTML=""; return;
+  }
+  $("#chOut").textContent="鸡 "+chk+" 只，兔 "+rab+" 只";
+  var st;
+  if(as==="chicken"){
+    st=["① 假设全是鸡："+h+" × 2 = "+(2*h)+" 只脚",
+        "② 比实际少："+f+" − "+(2*h)+" = "+(f-2*h)+" 只脚",
+        "③ 一只兔换成一只鸡会少 4 − 2 = 2 只脚",
+        "④ 兔："+(f-2*h)+" ÷ 2 = "+rab+" 只　← 求出来的是<b>兔</b>",
+        "⑤ 鸡："+h+" − "+rab+" = "+chk+" 只",
+        "验算："+chk+"×2 + "+rab+"×4 = "+(chk*2+rab*4)+" ✔"];
+    $("#chSub").textContent="假设全是鸡（脚少的）→ 算出来的是兔（脚多的）";
+  }else{
+    st=["① 假设全是兔："+h+" × 4 = "+(4*h)+" 只脚",
+        "② 比实际多："+(4*h)+" − "+f+" = "+(4*h-f)+" 只脚",
+        "③ 一只鸡换成一只兔会多 4 − 2 = 2 只脚",
+        "④ 鸡："+(4*h-f)+" ÷ 2 = "+chk+" 只　← 求出来的是<b>鸡</b>",
+        "⑤ 兔："+h+" − "+chk+" = "+rab+" 只",
+        "验算："+chk+"×2 + "+rab+"×4 = "+(chk*2+rab*4)+" ✔"];
+    $("#chSub").textContent="假设全是兔（脚多的）→ 算出来的是鸡（脚少的）";
+  }
+  $("#chStep").innerHTML=st.join("<br>");
+  var W=250,per=Math.min(h,20);
+  var g='<svg viewBox="0 0 '+W+' 70" width="'+W+'" height="70">';
+  for(var i=0;i<per;i++){
+    var x=8+i*12, isR=i>=chk;
+    g+='<circle cx="'+x+'" cy="24" r="5" fill="'+(isR?"var(--grape)":"var(--yellow)")+'" stroke="var(--ink)" stroke-width="1.5"/>';
+    var legs=isR?4:2;
+    for(var L=0;L<legs;L++)
+      g+='<line x1="'+(x-3+L*2)+'" y1="29" x2="'+(x-3+L*2)+'" y2="'+(29+(isR?11:8))+'" stroke="var(--ink)" stroke-width="1.2"/>';
+  }
+  if(h>20) g+='<text x="'+(8+20*12+4)+'" y="28" font-size="10" fill="var(--soft)">…</text>';
+  g+='<text x="8" y="62" font-size="10" fill="var(--soft)">黄 = 鸡（2 脚）　紫 = 兔（4 脚）</text>';
+  g+='</svg>';
+  $("#chBox").innerHTML=g;
+}
+
+/* ========== 坑 ========== */
+var PITS=[
+ ["同级运算不从左往右","24÷6×2 要先算 24÷6=4，再 ×2 得 <b>8</b>。看到「÷」后面跟「×」立刻警惕。"],
+ ["以为 0 可以作除数","<b>0 不能作除数</b>。0÷5=0 可以，5÷0 和 0÷0 都<b>没有意义</b>。"],
+ ["分配律漏乘","(25＋7)×4 = 25×4 <b>＋ 7×4</b>，外面的数要分给<b>每一个</b>。写成 25×4＋7 就错了。"],
+ ["添括号不变号","a−b−c = a−(b<b>＋</b>c)；a÷b÷c = a÷(b<b>×</b>c)。减号、除号后面添括号必须变号。"],
+ ["「＋36」没看成「＋36×1」","36×99＋36 = 36×(99<b>＋1</b>) = 3600。这一步想通，这类题就不会错了。"],
+ ["小数中间的 0 也去掉","性质说的是<b>末尾</b>。0.30→0.3 对；<b>3.05 的 0 在中间，不能去</b>。"],
+ ["以为小数位数多就大","<b>0.9 &gt; 0.85</b>。比大小是<b>从高位一位一位比</b>，不是比谁长。"],
+ ["小数点移动不补位","0.09 左移两位 = <b>0.0009</b>（补 0）；2.5 右移三位 = <b>2500</b>（补 0）。"],
+ ["近似数末尾的 0 去掉了","0.98 保留一位小数是 <b>1.0</b>，<b>不能写 1</b>。那个 0 标明了精确程度。"],
+ ["小数加减按末位对齐","必须<b>小数点对齐</b>。6.8＋12.35 要先补成 6.80，不能把 8 和 5 对齐。"],
+ ["三边关系用了「等于」","3、5、8 → 3＋5<b>=</b>8，<b>围不成</b>。必须<b>严格大于</b>。"],
+ ["看到一个锐角就说是锐角三角形","<b>三个角都是锐角</b>才算。任何三角形都至少有两个锐角。"],
+ ["以为大三角形内角和更大","<b>都是 180°</b>，跟大小无关。剪成两个小三角形，每个还是 180°。"],
+ ["平行四边形当成轴对称图形","一般的平行四边形<b>不是</b>轴对称图形，怎么对折都合不上。"],
+ ["平移数格数看空隙","要看<b>对应点</b>走了几格，不是看两个图形之间空了几格。"],
+ ["平均数当成安全线","水深平均 1.2 m，身高 1.4 m 下水<b>不安全</b> —— 平均 1.2 说明有的地方深得多。"]
+];
+function pitsGo(){
+  $("#pitList").innerHTML=PITS.map(function(p){
+    return '<div class="pit"><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>';
+  }).join("");
+}
+
+/* ========== 题库 ========== */
+var U={u1:["一 四则运算","var(--sky)"],u2:["二 观察物体","var(--mint)"],u3:["三 运算律","var(--orange)"],
+       u4:["四 小数","var(--rose)"],u5:["五 三角形","var(--grape)"],u6:["六 小数加减","var(--rose)"],
+       u7:["七 图形运动","var(--mint)"],u8:["八 平均数","var(--sky)"],u9:["九 鸡兔同笼","var(--grape)"]};
+var BANK={
+ u1: [
+ ["24 ÷ 6 × 2 =（　）。",["8","2","24"],0,"同级运算从左往右：先 24÷6=4，再 4×2=8。先算 6×2 是最常见的错法。"],
+ ["50 − 20 + 10 =（　）。",["40","20","80"],0,"加减也是同级，从左往右：50−20=30，30+10=40。"],
+ ["100 − (30 + 5 × 4) =（　）。",["50","60","300"],0,"先算括号里的乘 5×4=20，再算括号里的加 30+20=50，最后 100−50=50。"],
+ ["[120 − (20 + 30)] ÷ 7 =（　）。",["10","70","14"],0,"先小括号 20+30=50，再中括号 120−50=70，最后 70÷7=10。"],
+ ["下面算式有意义的是（　）。",["0 ÷ 5","5 ÷ 0","0 ÷ 0"],0,"0 不能作除数。0÷5=0 有意义；5÷0 找不到商；0÷0 商不唯一。"],
+ ["一个数乘 0，得（　）。",["0","这个数","1"],0,"a×0=0。另外 a+0=a，a−a=0，0÷a=0（a≠0）。"],
+ ["已知被减数 100，差 37，减数是（　）。",["63","137","37"],0,"减数 = 被减数 − 差 = 100−37 = 63。"],
+ ["已知差 25，减数 18，被减数是（　）。",["43","7","450"],0,"被减数 = 差 + 减数 = 25+18 = 43。"],
+ ["已知积是 96，一个因数是 8，另一个因数是（　）。",["12","768","88"],0,"因数 = 积 ÷ 另一个因数 = 96÷8 = 12。"],
+ ["37 ÷ 5 = 7……2，验算应该是（　）。",["7×5+2","7×5−2","7+5×2"],0,"被除数 = 商 × 除数 + 余数。"],
+ ["买 3 支笔用了 12 元，买 5 支要（　）元。",["20","60","36"],0,"先求每支多少钱：12÷3=4；再求 5 支：4×5=20。两步题先想「先求什么」。"],
+ ["下面说法正确的是（　）。",["减法是加法的逆运算","减法是乘法的逆运算","除法是加法的逆运算"],0,"减法是加法的逆运算，除法是乘法的逆运算。"]
+],
+ u2: [
+ ["观察一个立体图形，通常要看（　）个方向。",["3","1","6"],0,"前面（正面）、上面、左面，画出来就是三视图。"],
+ ["画视图时（　）。",["只画轮廓，不画立体感","要画出阴影","要画看不见的部分"],0,"看到几个正方形就画几个，不画立体感，不画看不见的部分。"],
+ ["从一个方向看到的形状一样，摆法（　）。",["不一定一样","一定一样","一定不一样"],0,"同一个正面图可能对应好几种摆法，所以通常要三个视图才能确定。"],
+ ["要确定一个立体图形怎么摆的，通常需要（　）。",["三个方向的视图","一个方向的视图","不需要视图"],0,"正面 + 上面 + 左面，三张一起看才能唯一确定。"],
+ ["数一共有几个小正方体时，被挡住的（　）。",["也要数","不用数","数一半"],0,"后排的、底层的看不见但它在那儿。只看正面数一定会少。"],
+ ["看「上面」的视图，能确定（　）。",["占地几行几列","每列多高","一共几个"],0,"上面图看占地形状；正面 / 左面图才看层数。"],
+ ["摆立体图形时，应该先（　）。",["按上面图确定占地","随便摆","先数总数"],0,"先定占地（上面图），再定层数（正面 / 左面图），最后核对三张视图。"],
+ ["正面看是一行 3 个正方形，这个立体图形至少有（　）个小正方体。",["3","6","9"],0,"「至少」就是后面一个都不藏，所以 3 个。"]
+],
+ u3: [
+ ["88 + 104 + 96 =（　）。",["288","188","298"],0,"加法结合律：104+96 凑成 200，再加 88 得 288。"],
+ ["25 × 17 × 4 用简便方法算是（　）。",["25×4×17","25×17×4 没法简算","(25+4)×17"],0,"乘法交换律把 25 和 4 凑到一起：25×4=100，100×17=1700。"],
+ ["(25 + 7) × 4 =（　）。",["128","107","100"],0,"乘法分配律：25×4 + 7×4 = 100+28 = 128。写成 25×4+7 就是漏乘了。"],
+ ["(25 × 7) × 4 用简便方法算，应该用（　）。",["乘法结合律","乘法分配律","加法交换律"],0,"括号里是乘 → 结合律，只换顺序：25×4×7 = 700。"],
+ ["36 × 99 + 36 =（　）。",["3600","3564","3636"],0,"把「+36」看成「+36×1」→ 36×(99+1) = 36×100 = 3600。"],
+ ["528 − 53 − 47 =（　）。",["428","522","628"],0,"a−b−c = a−(b+c) = 528−100 = 428。减号后添括号，里面的符号要变。"],
+ ["1000 ÷ 25 ÷ 4 =（　）。",["10","160","100"],0,"a÷b÷c = a÷(b×c) = 1000÷100 = 10。"],
+ ["a − b − c 等于（　）。",["a − (b + c)","a − (b − c)","a + (b − c)"],0,"减号后面添括号，括号里的加变减、减变加。"],
+ ["102 × 45 =（　）。",["4590","4500","4545"],0,"(100+2)×45 = 4500+90 = 4590。看到 102 就拆成 100 加 2。"],
+ ["99 × 45 =（　）。",["4455","4500","4545"],0,"(100−1)×45 = 4500−45 = 4455。"],
+ ["下面哪一对是「黄金搭档」？（　）",["125 和 8","125 和 4","25 和 8"],0,"25×4=100，125×8=1000。看到 25 找 4，看到 125 找 8。"],
+ ["(a + b) × c =（　）。",["a×c + b×c","a×c + b","a + b×c"],0,"乘法分配律：外面的数要分给括号里的每一个。"]
+],
+ u4: [
+ ["把 1 米平均分成 100 份，1 份是（　）米。",["0.01","0.1","1"],0,"1/100 米 = 0.01 米，也就是 1 厘米。"],
+ ["0.1 里面有（　）个 0.01。",["10","100","1"],0,"相邻两个计数单位之间的进率是 10。"],
+ ["小数点左边第一位是（　）。",["个位","十分位","个分位"],0,"左边第一位是个位，右边第一位是十分位。数学里没有「个分位」。"],
+ ["3.05 读作（　）。",["三点零五","三点五","三点五零"],0,"小数部分每一位按顺序一个一个读，不读「十百千」。"],
+ ["3.05 去掉 0 后（　）。",["不能去，去了大小就变了","等于 3.5","等于 35"],0,"小数的性质说的是「末尾」添 0 去 0。3.05 的 0 在中间，去掉就变成 3.5。"],
+ ["下面与 0.3 相等的是（　）。",["0.300","0.03","3.0"],0,"末尾添 0 或去 0，大小不变。"],
+ ["比较大小：0.9（　）0.85。",["&gt;","&lt;","="],0,"从高位比：十分位 9 &gt; 8，所以 0.9 大。位数多不代表数大。"],
+ ["0.09 的小数点向左移动两位是（　）。",["0.0009","0.9","9"],0,"向左移两位缩小到 1/100，位数不够要补 0。"],
+ ["2.5 的小数点向右移动三位是（　）。",["2500","250","25000"],0,"向右移三位扩大到 1000 倍，末尾补 0。"],
+ ["1.09 m =（　）mm。",["1090","109","10.9"],0,"米换毫米乘 1000，小数点向右移三位，位数不够补 0。"],
+ ["384400 km 改写成用「万」作单位是（　）。",["38.44 万千米","3.844 万千米","384.4 万千米"],0,"在万位右边点小数点，去掉末尾的 0。大小不变用「=」。"],
+ ["0.98 保留一位小数是（　）。",["1.0","1","0.9"],0,"百分位 8 满 5 进 1 → 1.0。近似数末尾的 0 不能去，它表示精确到十分位。"]
+],
+ u5: [
+ ["三角形有（　）条高。",["3","1","2"],0,"每条边都能当底，所以有 3 条高。"],
+ ["下面三根小棒能围成三角形的是（　）。",["4、5、6","3、5、8","2、3、6"],0,"任意两边之和要大于第三边。3+5=8 正好等于，不行；2+3=5<6，不行。"],
+ ["两边长 3 和 5，第三边可能是（　）。",["4","2","8"],0,"第三边要比差大比和小：2 < x < 8，所以 4 可以。"],
+ ["三角形任意两边之和（　）第三边。",["大于","等于","小于"],0,"必须严格大于，等于就压成一条直线了。"],
+ ["自行车架做成三角形，利用的是（　）。",["三角形的稳定性","平行四边形的不稳定性","内角和 180°"],0,"三边定了形状就唯一确定。伸缩门用的才是平行四边形的不稳定性。"],
+ ["三角形按角分，不包括（　）。",["等腰三角形","锐角三角形","钝角三角形"],0,"等腰是按边分的。按角分只有锐角、直角、钝角三类。"],
+ ["三个角都是锐角的三角形叫（　）。",["锐角三角形","直角三角形","钝角三角形"],0,"必须三个角都是锐角。任何三角形都至少有两个锐角。"],
+ ["一个三角形最多有（　）个直角。",["1","2","3"],0,"内角和只有 180°，两个直角就占满了。"],
+ ["等边三角形的每个角都是（　）。",["60°","90°","45°"],0,"180÷3 = 60。所以等边三角形一定是锐角三角形。"],
+ ["一个三角形有两个角分别是 60° 和 70°，第三个角是（　）。",["50°","60°","70°"],0,"内角和 180°：180−60−70 = 50。"],
+ ["把一个三角形剪成两个小三角形，每个小三角形的内角和是（　）。",["180°","90°","360°"],0,"内角和跟大小无关，永远是 180°。"],
+ ["四边形的内角和是（　）。",["360°","180°","540°"],0,"沿对角线分成两个三角形：180°×2 = 360°。"]
+],
+ u6: [
+ ["6.8 + 12.35，列竖式时要（　）。",["小数点对齐","末位对齐","首位对齐"],0,"小数加减法必须小数点对齐（相同数位对齐），位数不够末尾补 0。"],
+ ["6.8 + 12.35 =（　）。",["19.15","18.15","19.05"],0,"6.8 补成 6.80，6.80+12.35 = 19.15。"],
+ ["10 − 3.45 =（　）。",["6.55","7.55","6.65"],0,"10 先看成 10.00，再退位相减。"],
+ ["7.25 + 0.75 =（　）。",["8","8.00","7.100"],0,"结果 8.00，末尾的 0 要化简成 8。"],
+ ["3.6 + 7.85 + 6.4 用简便方法算是（　）。",["(3.6+6.4)+7.85","3.6+(7.85+6.4)","没法简算"],0,"3.6 和 6.4 小数部分凑成 1，合起来是 10。"],
+ ["小数加减法中，位数不够时（　）。",["末尾补 0","前面补 0","不用管"],0,"小数的性质保证末尾添 0 大小不变。"],
+ ["得数 7.50 一般要写成（　）。",["7.5","7.50","75"],0,"末尾的 0 要化简。但近似数的 0 不能去。"],
+ ["下面哪组小数部分能凑成 1？（　）",["0.25 和 0.75","0.25 和 0.5","0.3 和 0.6"],0,"0.25+0.75 = 1。小数凑整就看小数部分能不能凑成 1。"],
+ ["整数 10 的小数点在（　）。",["个位的右下角","十位后面","没有小数点"],0,"10 = 10.0 = 10.00，想补几位就补几位。"],
+ ["算完小数加减法，得数的小数点要（　）。",["和上面对齐着点下来","点在最后","不用点"],0,"这是小数竖式的基本要求。"]
+],
+ u7: [
+ ["沿一条直线对折后两边完全重合的图形叫（　）。",["轴对称图形","平移图形","旋转图形"],0,"那条直线叫对称轴，要画成点画线。"],
+ ["正方形有（　）条对称轴。",["4","2","1"],0,"长方形 2 条，正方形 4 条，等边三角形 3 条，圆有无数条。"],
+ ["下面不是轴对称图形的是（　）。",["平行四边形","长方形","等腰三角形"],0,"一般的平行四边形怎么对折都合不上。"],
+ ["圆有（　）条对称轴。",["无数","1","4"],0,"过圆心的每一条直径所在的直线都是对称轴。"],
+ ["对称点到对称轴的距离（　）。",["相等","不等","不确定"],0,"这是画轴对称图形的唯一依据。"],
+ ["画轴对称图形的另一半，第一步是（　）。",["找出关键点","直接画","先连线"],0,"找关键点 → 数格数点对应点 → 按原顺序连线。"],
+ ["图形向右平移了几格，要看（　）。",["一对对应点走了几格","两个图形之间空了几格","图形有多宽"],0,"找一个顶点看它走了几格 —— 看空隙是最常见的错法。"],
+ ["平移会改变图形的（　）。",["位置","形状","大小"],0,"平移只改变位置，形状和大小都不变。"],
+ ["描述平移必须说清（　）。",["方向和格数","只说方向","只说格数"],0,"「向右平移 4 格」，两样都要说。"],
+ ["等腰梯形有（　）条对称轴。",["1","2","0"],0,"过两底中点的那条直线。等腰三角形也是 1 条。"]
+],
+ u8: [
+ ["4 个人一共收集了 60 个瓶子，平均每人（　）个。",["15","60","240"],0,"平均数 = 总数量 ÷ 总份数 = 60÷4 = 15。"],
+ ["平均数一定（　）。",["在最大值和最小值之间","等于其中一个数","比所有数都大"],0,"平均数是「匀」出来的，不一定等于任何一个数，但一定在最大最小之间。"],
+ ["小明身高 1.4 m，河水平均深 1.2 m，他下河（　）。",["不安全","安全","一定安全"],0,"平均 1.2 m 说明有的地方比 1.2 m 深得多。"],
+ ["男生 5 人共 60 分，女生 3 人共 45 分，全班平均分是（　）。",["(60+45)÷(5+3)","(12+15)÷2","(60+45)÷2"],0,"总数 ÷ 总份数，两个「总」都要算全。"],
+ ["要比较两组数据，应该用（　）。",["复式条形统计图","单式条形统计图","统计表"],0,"复式条形统计图把两个直条并排画，方便对比。"],
+ ["复式条形统计图必须有（　）。",["图例","颜色","边框"],0,"图例说明哪个颜色代表谁，没有图例根本看不懂。"],
+ ["读复式条形统计图，第一步要看（　）。",["图例","最高的直条","标题"],0,"先看图例，再看 1 格代表几，最后才读数。"],
+ ["画复式条形统计图，同一项目的两个直条应该（　）。",["并排紧挨","隔开","叠在一起"],0,"同项目紧挨，项目之间才留空。"],
+ ["两个队人数不一样，比较成绩时应该比（　）。",["平均分","总分","最高分"],0,"人数不同比总分不公平，比平均分才公平。"],
+ ["平均数反映的是一组数据的（　）。",["整体水平","最大值","最小值"],0,"它是把多的匀给少的之后的结果，代表整体水平。"]
+],
+ s1: [
+ ["「热量不低于 2926 千焦」的意思是（　）。",["热量 ≥ 2926","热量 ≤ 2926","热量 = 2926"],0,"不低于 = 大于等于，是下限。"],
+ ["「脂肪不超过 50 克」的意思是（　）。",["脂肪 ≤ 50","脂肪 ≥ 50","脂肪 = 50"],0,"不超过 = 小于等于，是上限。"],
+ ["一份午餐热量 3200 千焦、脂肪 25 克，它（　）。",["合格","不合格","无法判断"],0,"3200 ≥ 2926 ✓，25 ≤ 50 ✓，两条都满足。"],
+ ["一份午餐热量 2500 千焦、脂肪 30 克，它（　）。",["不合格","合格","无法判断"],0,"2500 < 2926，热量不够，即使脂肪合格也不行。两条都要满足。"],
+ ["判断一份午餐是否合格，要看（　）。",["热量和脂肪两条","只看热量","只看脂肪"],0,"热量是下限，脂肪是上限，两条都要满足。"],
+ ["回答「你建议选哪份」时，必须（　）。",["用数据说明理由","只说喜欢哪个","随便选"],0,"要写成「热量 ____ ≥ 2926，脂肪 ____ ≤ 50，所以合格」。"]
+],
+ u9: [
+ ["鸡兔同笼出自我国古代名著（　）。",["《孙子算经》","《九章算术》","《周髀算经》"],0,"「今有雉兔同笼，上有三十五头，下有九十四足」。"],
+ ["鸡兔同笼，头 10 个脚 28 只，假设全是鸡，求出来的是（　）。",["兔的只数","鸡的只数","脚的总数"],0,"假设全是鸡（脚少的），少出来的脚要靠兔补，所以求出来的是兔。"],
+ ["头 10 个脚 28 只，兔有（　）只。",["4","6","5"],0,"假设全是鸡：10×2=20，少 8 只脚，8÷2=4 只兔。"],
+ ["上题中鸡有（　）只。",["6","4","5"],0,"10 − 4 = 6 只鸡。验算：6×2+4×4 = 28 ✓。"],
+ ["假设全是兔，求出来的是（　）。",["鸡的只数","兔的只数","头的总数"],0,"假设脚多的，求出来的就是脚少的。搞反了答案正好对调。"],
+ ["一只兔换成一只鸡，脚数会（　）。",["少 2 只","多 2 只","不变"],0,"兔 4 只脚，鸡 2 只脚，相差 2。"],
+ ["10 元和 5 元的钞票共 12 张，一共 95 元，10 元的有（　）张。",["7","5","6"],0,"假设全是 5 元：12×5=60，少 35，每换一张多 5 元 → 35÷5=7 张。"],
+ ["答对得 10 分，答错扣 5 分，共 20 题得 140 分，答错（　）题。",["4","6","2"],0,"假设全对 200 分，少 60 分；每错一题少 10+5=15 分；60÷15=4 题。"],
+ ["上题中「每错一题少 15 分」是因为（　）。",["丢了 10 分又倒扣 5 分","10−5=5","随便定的"],0,"扣分题的每题之差 = 得分 + 扣分，不是两者之差。这是这类题唯一的难点。"],
+ ["下面哪道题可以用假设法？（　）",["大船坐 6 人小船坐 4 人，8 条船坐 38 人","一共 20 个苹果分给 4 人","买 3 支笔 12 元"],0,"两类东西 + 总个数 + 总的某个量 → 假设法。"]
+]
+};
+var QUIZ=[
+ ["u1","125 × 8 ÷ 125 × 8 =（　）。",["64","1","0"],0,"同级从左往右：125×8=1000，1000÷125=8，8×8=64。"],
+ ["u1","下面算式没有意义的是（　）。",["5 ÷ 0","0 ÷ 5","0 × 5"],0,"0 不能作除数。"],
+ ["u1","100 − (30 + 5 × 4) =（　）。",["50","60","300"],0,"括号里也要先乘除后加减。"],
+ ["u3","25 × 17 × 4 用简便方法算是（　）。",["25×4×17","(25+4)×17","没法简算"],0,"25 找 4 是黄金搭档。"],
+ ["u3","(25 + 7) × 4 =（　）。",["128","107","100"],0,"乘法分配律，外面的数要分给每一个。"],
+ ["u3","528 − 53 − 47 =（　）。",["428","522","628"],0,"a−b−c = a−(b+c)，添括号要变号。"],
+ ["u4","0.1 里面有（　）个 0.01。",["10","100","1"],0,"相邻两个计数单位的进率是 10。"],
+ ["u4","3.05 的 0（　）。",["不能去掉","可以去掉","去掉得 3.5 也对"],0,"性质只管末尾的 0，中间的不能动。"],
+ ["u4","比较大小：0.9（　）0.85。",["&gt;","&lt;","="],0,"从高位一位一位比，不是比谁长。"],
+ ["u4","0.09 的小数点向左移动两位是（　）。",["0.0009","0.9","9"],0,"位数不够要补 0。"],
+ ["u4","5350 m =（　）km。",["5.35","53.5","535"],0,"米换千米除以 1000，小数点左移三位。"],
+ ["u4","0.98 保留一位小数是（　）。",["1.0","1","0.9"],0,"近似数末尾的 0 不能去。"],
+ ["u5","下面能围成三角形的是（　）。",["4、5、6","3、5、8","2、3、6"],0,"任意两边之和要大于第三边，等于不行。"],
+ ["u5","三角形最多有（　）个直角。",["1","2","3"],0,"内角和只有 180°。"],
+ ["u5","等边三角形每个角都是（　）。",["60°","90°","45°"],0,"180÷3=60，所以它一定是锐角三角形。"],
+ ["u6","6.8 + 12.35 列竖式要（　）。",["小数点对齐","末位对齐","首位对齐"],0,"小数加减法的唯一铁律。"],
+ ["u7","下面不是轴对称图形的是（　）。",["平行四边形","长方形","圆"],0,"一般的平行四边形怎么对折都合不上。"],
+ ["u7","平移数格数要看（　）。",["对应点","两图之间的空隙","图形宽度"],0,"找一个顶点看它走了几格。"],
+ ["u8","河水平均深 1.2 m，身高 1.4 m 的人下河（　）。",["不安全","安全","一定安全"],0,"平均数掩盖了最大值，有的地方深得多。"],
+ ["u9","鸡兔同笼，假设全是鸡，求出来的是（　）。",["兔的只数","鸡的只数","脚数"],0,"假设脚少的，求出来的是脚多的。"]
+];
+function buildQuiz(list,box){
+  var el=$(box); if(!el) return;
+  list=list.map(function(q){return q.length>=5?q:[null].concat(q)});
+  var right=0,done=0,total=list.length;
+  el.innerHTML=list.map(function(q,i){
+    var u=q[0]?(U[q[0]]||["",""]):null;
+    return '<div class="q" data-i="'+i+'">'
+      +'<div class="qt">'+(u?'<span class="utag" style="--ut:'+u[1]+'">'+u[0]+'</span>':'')+'<em>'+(i+1)+'.</em> '+q[1]+'</div>'
+      +'<div class="opts">'+q[2].map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o+'</button>'}).join("")+'</div>'
+      +'<div class="fb"></div><div class="trap"><span class="tl">为什么</span><span></span></div></div>';
+  }).join("")+'<div class="score" id="'+box.slice(1)+'Sc">答对 <span>0</span> / '+total+'</div>';
+  el.addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b||b.disabled) return;
+    var qd=b.closest(".q"), i=+qd.dataset.i, j=+b.dataset.j, q=list[i];
+    qd.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    var ok=(j===q[3]);
+    b.classList.add(ok?"right":"wrong");
+    if(!ok) qd.querySelectorAll(".opt")[q[3]].classList.add("right");
+    qd.querySelector(".fb").innerHTML = ok?"<b>对了！</b>":"<b>正确答案："+q[2][q[3]]+"</b>";
+    var t=qd.querySelector(".trap");
+    t.classList.add("show"); t.querySelectorAll("span")[1].innerHTML=q[4];
+    done++; if(ok) right++;
+    var sc=$(box+"Sc");
+    if(sc) sc.innerHTML="答对 <span>"+right+"</span> / "+total+(done===total?(right===total?"　全对！这一册你拿下了 🎉":(right>=total*0.8?"　很稳，把错的那几道再看一遍":"　别急，把「为什么」逐条读一遍再来一轮")):"");
+  });
+}
+
+/* ========== 绑定 ========== */
+function bind(){
+  document.querySelectorAll("[data-ex]").forEach(function(b){ b.addEventListener("click",function(){exGo(b.dataset.ex)}) });
+  $("#rlKind").addEventListener("change",rlBuild);
+  $("#rlRows").addEventListener("input",rlGo);
+  $("#cubeGrid").addEventListener("click",function(e){
+    var b=e.target.closest("b"); if(!b) return;
+    var r=+b.dataset.r,c=+b.dataset.c;
+    CUBE[r][c]=(CUBE[r][c]+1)%4; cubeDraw();
+  });
+  $("#cubeReset").addEventListener("click",function(){ CUBE=[[0,0,0],[0,0,0],[0,0,0]]; cubeDraw(); });
+  document.querySelectorAll("[data-sc]").forEach(function(b){ b.addEventListener("click",function(){scGo(+b.dataset.sc)}) });
+  $("#dsOp").addEventListener("change",dsGo);
+  document.querySelectorAll("[data-dp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=+b.dataset.dp; DPshift+=d; DPn=DP0*Math.pow(10,DPshift); dpGo();
+    });
+  });
+  $("#dpReset").addEventListener("click",function(){ DPshift=0; DPn=DP0; dpGo(); });
+  $("#dpN").addEventListener("input",function(){ DP0=Number($("#dpN").value||0); DPshift=0; DPn=DP0; dpGo(); });
+  $("#ucV").addEventListener("input",ucGo); $("#ucFrom").addEventListener("change",ucGo); $("#ucTo").addEventListener("change",ucGo);
+  document.querySelectorAll("[data-z]").forEach(function(b){ b.addEventListener("click",function(){zGo(b.dataset.z)}) });
+  $("#apN").addEventListener("input",apGo); $("#apK").addEventListener("change",apGo);
+  document.querySelectorAll("[data-tr]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.tr[0], d=+b.dataset.tr.slice(1);
+      TR[k]=Math.max(1,Math.min(20,TR[k]+d)); trGo();
+    });
+  });
+  $("#iaA").addEventListener("input",iaGo); $("#iaB").addEventListener("input",iaGo);
+  $("#daA").addEventListener("input",daGo); $("#daB").addEventListener("input",daGo); $("#daOp").addEventListener("change",daGo);
+  document.querySelectorAll("[data-da]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=b.dataset.da.split(","); $("#daA").value=p[0]; $("#daOp").value=p[1]; $("#daB").value=p[2]; daGo();
+    });
+  });
+  $("#syBox").addEventListener("click",function(e){
+    var r=e.target.closest(".syc"); if(!r) return;
+    var rr=r.dataset.r, cc=+r.dataset.c;
+    if(cc>=6) return;                       // 只能在左半边画
+    var k=rr+","+cc; if(SY[k]) delete SY[k]; else SY[k]=1; syDraw();
+  });
+  $("#syReset").addEventListener("click",function(){ SY={}; syDraw(); });
+  document.querySelectorAll("[data-mv]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.mv[0], d=+b.dataset.mv.slice(1);
+      MV[k]=Math.max(0,Math.min(k==="x"?8:4,MV[k]+d)); mvDraw();
+    });
+  });
+  $("#avNew").addEventListener("click",function(){
+    AV=[0,0,0,0].map(function(){return 6+Math.floor(Math.random()*14)}); avDraw(false);
+  });
+  $("#avGo").addEventListener("click",function(){ avDraw(true); });
+  $("#dbScale").addEventListener("change",dbGo);
+  $("#lunchList").addEventListener("change",lunchGo);
+  $("#chH").addEventListener("input",chGo); $("#chF").addEventListener("input",chGo); $("#chAs").addEventListener("change",chGo);
+}
+function init(){
+  bind();
+  exGo("24÷6×2"); rlBuild(); cubeDraw(); scGo(0); dsGo();
+  dpGo(); ucFill(); ucGo(); zGo("0.30"); apGo();
+  trGo(); iaGo(); daGo(); syDraw(); mvDraw();
+  avDraw(false); dbGo(); lunchBuild(); chGo(); pitsGo();
+  document.querySelectorAll("[data-bank]").forEach(function(el){
+    el.id = el.id || ("qb_"+el.dataset.bank);
+    buildQuiz(BANK[el.dataset.bank], "#"+el.id);
+  });
+  buildQuiz(QUIZ,"#quizBody");
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+
+</body>
+</html>
