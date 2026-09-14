@@ -200,24 +200,30 @@ input[type=number]{width:104px}
 .score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
 footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* 每章后面的练习 */
+.quiz.chap{margin-top:18px}
+.quiz.chap h2{background:var(--lc);font-size:clamp(17px,3vw,21px);padding:12px 20px}
+.quiz.chap .qbody{padding:14px 20px}
+.quiz.chap .q{padding:11px 0}
+.quiz.chap .qt{font-size:15.5px}
 </style>
 
 <div class="wrap">
 
 <header class="hero">
-  <div class="eyebrow">人教版 · 2026 年秋在用 · 三年级下册 · 精华版</div>
+  <div class="eyebrow">人教版 2024 审定 · 三年级下册 · 精华版</div>
   <h1>一本书的重点，<span class="hl">全在这一页</span></h1>
-  <p class="lede">目录按人教社电子课本逐条核对过。这一版把每个单元<b>拆成了小节</b>：除法单元在课本里占 29 页，这里就拆成口算、笔算、商中间有 0、商末尾有 0、验算、估算<b>六个小节</b>，一个都不少。右边全是能点能拖的工具。</p>
+  <p class="lede">目录按人教社电子课本逐条核对过。这一版把每个单元<b>拆成了小节</b>，全书 <b>71 个小节</b>：除法单元在课本里占 29 页，这里拆成口算、估算、笔算、首位不够除、商中间有 0、商末尾有 0、余数、平均分与包含除、检查清单<b>十二个小节</b>，一个都不少。<b>每章讲完紧跟本章练习</b>，全书 <b>101 道题</b>，答完自动讲解错在哪。右边全是能点能拖的工具。</p>
   <div class="chips">
     <a class="chip" href="#u1" style="--c:var(--sky)"><i class="dot"></i>一 运动现象</a>
-    <a class="chip" href="#u2" style="--c:var(--orange)"><i class="dot"></i>二 除法（6 小节）</a>
+    <a class="chip" href="#u2" style="--c:var(--orange)"><i class="dot"></i>二 除法（12 小节）</a>
     <a class="chip" href="#u3" style="--c:var(--mint)"><i class="dot"></i>三 长方形和正方形</a>
     <a class="chip" href="#u4" style="--c:var(--rose)"><i class="dot"></i>四 图形的面积</a>
     <a class="chip" href="#u5" style="--c:var(--grape)"><i class="dot"></i>五 数据收集整理</a>
     <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 年月日</a>
     <a class="chip" href="#u6" style="--c:var(--orange)"><i class="dot"></i>六 小数</a>
     <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>12 个坑</a>
-    <a class="chip" href="#drill" style="--c:var(--rose)"><i class="dot"></i>易错题 21 道</a>
     <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>七 复习与关联</a>
   </div>
 </header>
@@ -245,6 +251,33 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <tr><td>位置</td><td><b>变</b></td><td><b>变</b></td></tr>
       <tr><td>朝向</td><td>不变</td><td><b>变</b></td></tr>
       <tr><td>形状、大小</td><td>不变</td><td>不变</td></tr></table>
+      <h4 class="sub"><span class="n">5</span>在方格纸上画平移</h4>
+      <p class="say">① <b>先挑几个关键点</b>（图形的角），② <b>每个点都按同样的方向数同样的格数</b>，③ 把新点连起来。</p>
+      <p class="say">「向右平移 5 格」就是<b>每一个点</b>都往右数 5 格 —— 不是整个图形挪到第 5 格那里。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>数格子最容易错的地方：</strong><b>数的是「走过几格」，不是「经过几条线」。</b>从一个格子走到相邻格子算 1 格。画完挑另一个角再数一遍，两次结果一样才对。</div></div>
+
+      <h4 class="sub"><span class="n">6</span>在方格纸上画旋转</h4>
+      <p class="say">旋转要说清三件事：<b>绕哪个点、往哪个方向、转多少度</b>。少说一个就定不下来。</p>
+      <p class="say">方向用钟表来记：<b>顺时针</b>＝和钟表指针同向，<b>逆时针</b>＝反过来。</p>
+      <p class="say">常见角度：<b>旋转 90°</b>（转一个直角）、<b>180°</b>（转半圈，正好倒过来）、<b>360°</b>（转一整圈，回到原处）。</p>
+      <div class="note"><span class="ic">🕐</span><div><strong>判断转了多少度的土办法：</strong>看图形上的一条边。原来横着，转完竖着 → <b>90°</b>；原来朝右，转完朝左 → <b>180°</b>；一模一样没变 → <b>360°</b>。</div></div>
+
+      <h4 class="sub"><span class="n">7</span>轴对称：对折能重合</h4>
+      <p class="say">把一个图形<b>沿一条直线对折，两边完全重合</b>，它就是<b>轴对称图形</b>，那条折痕叫<b>对称轴</b>。</p>
+      <table class="tb"><tr><th>图形</th><th>对称轴有几条</th></tr><tr><td>长方形</td><td><b>2 条</b>（不是 4 条！）</td></tr><tr><td>正方形</td><td><b>4 条</b></td></tr><tr><td>等边三角形</td><td>3 条</td></tr><tr><td>圆</td><td><b>无数条</b></td></tr><tr><td>平行四边形（一般的）</td><td><b>0 条</b></td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>长方形的对称轴是 2 条，不是 4 条。</strong>两条对角线<b>折过去不重合</b>（对折后是两个不一样的三角形），所以不算对称轴。这一条年年考。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>剪纸和折纸</h4>
+      <p class="say">把纸<b>对折一次</b>剪个图案，展开就是 <b>1 条对称轴</b>的图形；<b>对折两次</b>（十字折）再剪，展开是 <b>2 条对称轴</b>。</p>
+      <p class="say">剪五角星、剪窗花、剪双喜字，用的都是这个道理 —— <b>折几次，就有几路对称</b>。</p>
+      <div class="note"><span class="ic">✂️</span><div><strong>反过来考：</strong>「给你展开后的图案，问原来怎么折的」—— <b>数对称轴</b>。1 条就是折 1 次，2 条互相垂直就是折 2 次。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>生活里的平移和旋转</h4>
+      <table class="tb"><tr><th>现象</th><th>是什么</th></tr><tr><td>电梯上下、抽屉推拉</td><td><b>平移</b></td></tr><tr><td>风扇叶片、钟表指针、方向盘</td><td><b>旋转</b></td></tr><tr><td>摩天轮的整体</td><td><b>旋转</b></td></tr><tr><td>摩天轮上的<b>座舱</b></td><td><b>平移</b>（座舱一直朝上，没有转）</td></tr><tr><td>滑滑梯、坐扶梯</td><td><b>平移</b></td></tr></table>
+      <div class="note"><span class="ic">🎡</span><div><strong>摩天轮这一题特别爱考：</strong><b>轮子在转，但座舱只是被带着挪位置，自己没转</b> —— 所以座舱做的是平移。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>平移和旋转都<b>不改变</b>图形的形状和大小</td><td>√</td></tr><tr><td>平移改变图形的位置和方向</td><td>×　<b>方向不变</b>，只有位置变</td></tr><tr><td>旋转改变图形的位置和方向</td><td>√</td></tr><tr><td>长方形有 4 条对称轴</td><td>×　只有 <b>2 条</b></td></tr><tr><td>平行四边形是轴对称图形</td><td>×　一般的平行四边形 <b>0 条</b>对称轴</td></tr><tr><td>圆有无数条对称轴</td><td>√</td></tr></table>
       <div class="kj">平移：方向 + <span>距离</span><br>旋转：中心 + 方向 + <span>角度</span><br>形状大小<span>永远不变</span></div>
       <div class="note"><span class="ic">🎡</span><div><strong>年年考的陷阱题：</strong>摩天轮的<b>轮子</b>在旋转，但<b>座舱</b>始终朝上，是<b>平移</b>。同理：缆车、传送带上的箱子、扶梯台阶，都是平移。</div></div>
     </div>
@@ -265,6 +298,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       </div>
     </div>
   </div>
+</section>
+
+<section class="quiz chap" id="q_u1" style="--lc:var(--sky)">
+  <h2>📝 一 生活中的运动现象 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u1"></div>
 </section>
 
 <!-- ========== 二 ========== -->
@@ -297,6 +335,36 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">6</span>有余数 + 验算</h4>
       <p class="say"><b>余数一定比除数小。</b>余数要是比除数还大，说明商写小了，还能再分一次。</p>
       <p class="say">验算：<br>没余数 → <b>商 × 除数 = 被除数</b><br>有余数 → <b>商 × 除数 ＋ 余数 = 被除数</b></p>
+      <h4 class="sub"><span class="n">7</span>除法竖式的每一步在算什么</h4>
+      <p class="say"><em>84 ÷ 4</em> 的竖式，其实是<b>分两次分</b>：</p>
+      <p class="say">第一次分<b>整十</b>：80 里有 2 个 40 → 十位商 <b>2</b>（表示 20），4×2=8 写在十位下面，8−8=0；</p>
+      <p class="say">第二次分<b>个位</b>：落下 4，4÷4=1 → 个位商 <b>1</b>。合起来商 <b>21</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>为什么要「从最高位除起」？</strong>因为<b>先分大的，剩下的零头再分小的</b>。就像分钱先分整百、再分整十、最后分零钱。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>首位不够除，怎么办</h4>
+      <p class="say"><em>54 ÷ 6</em>：十位的 5 比 6 小，<b>5 个十不够分</b>，怎么办？</p>
+      <p class="say"><b>就看前两位</b>：54÷6=9，<b>商 9 写在个位上</b>。所以商是<b>一位数</b>。</p>
+      <p class="say"><em>128 ÷ 4</em>：百位 1 不够除 4 → 看前两位 12，12÷4=3，<b>3 写在十位上</b>；再落 8，8÷4=2 → 商 <b>32</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>商写在哪一位，是这一单元的命门：</strong><b>用前两位除出来的商，就写在第二位（十位）上面。</b>写错位置，答案差 10 倍。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>商是几位数，先判断再算</h4>
+      <table class="tb"><tr><th>情况</th><th>商是几位数</th><th>例子</th></tr><tr><td>最高位<b>够除</b></td><td>和被除数<b>位数一样</b></td><td>848÷4 → 3 位（212）</td></tr><tr><td>最高位<b>不够除</b></td><td>比被除数<b>少一位</b></td><td>128÷4 → 2 位（32）</td></tr></table>
+      <p class="say">算之前先判断一下，算完看位数对不对 —— <b>这一招能筛掉一大半低级错误</b>。</p>
+      <div class="note"><span class="ic">✅</span><div><strong>口诀：</strong><b>首位够除，位数不变；首位不够，位数减一。</b></div></div>
+
+      <h4 class="sub"><span class="n">10</span>商中间、末尾有 0，再练一遍</h4>
+      <p class="say"><em>612 ÷ 6</em>：6÷6=1；落下 1，<b>1 不够除 6，十位商 0</b>；落下 2 变 12，12÷6=2 → <b>102</b>。</p>
+      <p class="say"><em>840 ÷ 4</em>：8÷4=2；4÷4=1；落下 0，<b>0÷4=0，末尾写 0</b> → <b>210</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>那个 0 绝不能空着：</strong>写成 12 或 21 就把答案缩小了 10 倍。<b>被除数有几位，就要一位一位除到底</b>，哪一位不够除就在那一位商 0。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>解决问题：两种「分」要分清</h4>
+      <p class="say"><b>平均分</b>：知道<b>分成几份</b>，求每份多少。「24 个苹果平均分给 4 人，每人几个？」→ 24÷4=<b>6 个</b>。</p>
+      <p class="say"><b>包含除</b>：知道<b>每份多少</b>，求能分几份。「24 个苹果，每人 6 个，能分给几人？」→ 24÷6=<b>4 人</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>两种都用除法，但答案的单位不一样：</strong>平均分的答案单位跟着<b>东西</b>（个），包含除的答案单位跟着<b>份数</b>（人）。<b>写答案前看一眼问的是什么。</b></div></div>
+
+      <h4 class="sub"><span class="n">12</span>除法完整检查清单</h4>
+      <table class="tb"><tr><th>查什么</th><th>怎么查</th></tr><tr><td>商写对位置了吗</td><td><b>除到哪一位，商就写在那一位上面</b></td></tr><tr><td>每一位都除了吗</td><td>不够除也要<b>商 0</b>，不能跳过</td></tr><tr><td>余数比除数小吗</td><td><b>余数 &lt; 除数</b>，余数比除数大说明商小了</td></tr><tr><td>位数对不对</td><td>首位够除位数不变，不够除少一位</td></tr><tr><td>验算了吗</td><td><b>商 × 除数 ＋ 余数 = 被除数</b></td></tr></table>
+      <div class="note"><span class="ic">🧮</span><div><strong>余数那条最容易被忽略：</strong><em>38 ÷ 5 = 7 余 3</em> ✓；写成 <em>6 余 8</em> 就错了 —— <b>余数 8 比除数 5 还大，说明还能再分一份</b>。</div></div>
       <div class="kj">从<span>高位</span>除起　商对齐<span>那一位</span><br>不够除 → 商写 <span>0</span> 占位<br>余数一定 <span>&lt;</span> 除数</div>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>解决问题里的「进一法 / 去尾法」：</strong>「52 人坐车，每车坐 8 人，要几辆？」52÷8=6……4，剩 4 人也得有车坐 → <b>7 辆</b>（进一）。「52 元买 8 元一本的书，最多买几本？」→ <b>6 本</b>（去尾）。<b>看余下的还要不要，决定加不加 1。</b></div></div>
     </div>
@@ -341,6 +409,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u2" style="--lc:var(--orange)">
+  <h2>📝 二 除数是一位数的除法 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u2"></div>
+</section>
+
 <!-- ========== 三 ========== -->
 <section class="lv" id="u3" style="--lc:var(--mint)">
   <div class="lv-head"><div class="lv-badge">三</div><h2>长方形和正方形</h2><span class="tag">分图形 + 蚂蚁绕圈</span></div>
@@ -364,6 +437,35 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">4</span>倒过来求边长</h4>
       <p class="say">已知周长求边，把公式反着用：<br>长方形：<b>长 ＋ 宽 ＝ 周长 ÷ 2</b>，再减去已知的那条。<br>正方形：<b>边长 ＝ 周长 ÷ 4</b>。</p>
+      <h4 class="sub"><span class="n">5</span>周长公式的三种写法</h4>
+      <p class="say">长方形周长：<b>长 ＋ 宽 ＋ 长 ＋ 宽</b> = <b>长×2 ＋ 宽×2</b> = <b>(长 ＋ 宽) × 2</b></p>
+      <p class="say">三种写法结果一样，<b>第三种最省事</b>，考试都用它。</p>
+      <p class="say">正方形周长：<b>边长 × 4</b>。</p>
+      <div class="note"><span class="ic">📐</span><div><strong>为什么是 (长＋宽)×2？</strong>沿着长方形走一圈：<b>一个长加一个宽正好是半圈</b>，走两个半圈就是一整圈。</div></div>
+
+      <h4 class="sub"><span class="n">6</span>倒过来求边长</h4>
+      <p class="say">长方形周长 <b>24</b> 厘米、长 <b>7</b> 厘米，宽是多少？</p>
+      <p class="say"><b>先求半圈</b>：24÷2=12（这是长＋宽）；<b>再减</b>：12−7=<b>5 厘米</b>。</p>
+      <p class="say">正方形周长 <b>36</b> 厘米，边长多少？<b>36÷4=9 厘米</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>别直接用 24−7：</strong>24 是<b>一整圈</b>，7 只是<b>一条长</b>，减出来的 17 什么都不是。<b>先除以 2 变成半圈，再减。</b></div></div>
+
+      <h4 class="sub"><span class="n">7</span>拼一拼，周长会变</h4>
+      <p class="say">两个边长 3 厘米的正方形拼成一个长方形：新图形长 6、宽 3，周长 <b>(6＋3)×2 = 18</b> 厘米。</p>
+      <p class="say">而两个正方形原来的周长合起来是 12＋12 = <b>24</b> 厘米。<b>少了 6 厘米</b> —— 因为拼在一起的那两条边<b>躲到里面去了</b>。</p>
+      <div class="note"><span class="ic">🧩</span><div><strong>规律：</strong><b>拼接一次，周长就少两条重合的边。</b>问「拼起来周长是多少」，先算合起来再减掉躲进去的边，或者干脆直接量新图形的外框。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>不规则图形的周长：把边挪一挪</h4>
+      <p class="say">有缺口的「凹」字形，看着难算，其实<b>把凹进去的边平移到外框上</b>，正好补成一个长方形。</p>
+      <p class="say">所以它的周长<b>等于外面那个长方形的周长</b>（前提是缺口是直角台阶形）。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>做法：</strong><b>用铅笔把凹进去的横边往上推、竖边往边上推</b>，推成一个完整长方形，再用 (长＋宽)×2。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>单位千万别丢</h4>
+      <p class="say">周长是<b>长度</b>，单位是<b>厘米、分米、米</b> —— 不带「平方」两个字。</p>
+      <p class="say">题目里单位不统一要<b>先换算</b>：长 1 米、宽 30 厘米 → 先把 1 米换成 100 厘米，周长 (100＋30)×2 = <b>260 厘米</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>答案后面一定写单位。</strong>写「周长 24」不给分，要写「<b>24 厘米</b>」。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>正方形是特殊的长方形</td><td>√　四条边都相等的长方形</td></tr><tr><td>长方形的四个角都是直角</td><td>√</td></tr><tr><td>周长相等的两个长方形，形状一定相同</td><td>×　1×11 和 5×7 周长都是 24</td></tr><tr><td>三条线段一定能围成三角形</td><td>×　要<b>两短边之和大于长边</b></td></tr><tr><td>周长的单位是平方厘米</td><td>×　周长是长度，用<b>厘米</b></td></tr><tr><td>两个正方形拼成长方形，周长等于原来两个之和</td><td>×　<b>少了两条重合的边</b></td></tr></table>
       <div class="kj">长方形周长 =（长＋宽）× <span>2</span><br>正方形周长 = 边长 × <span>4</span><br>反求：长＋宽 = 周长 <span>÷ 2</span></div>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>拼接题必考：</strong>两个长方形拼成大长方形，周长<b>不是</b>两个周长相加 —— 中间贴合的<b>两条边藏起来了</b>，要减掉。<b>先画图，再数外圈有几条边。</b></div></div>
       <div class="note"><span class="ic">🚪</span><div><strong>靠墙题：</strong>靠墙围羊圈、给相框钉三条边、绕树一圈 —— <b>少了哪条边就减掉哪条</b>。</div></div>
@@ -395,6 +497,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u3" style="--lc:var(--mint)">
+  <h2>📝 三 长方形和正方形 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u3"></div>
+</section>
+
 <!-- ========== 四 ========== -->
 <section class="lv" id="u4" style="--lc:var(--rose)">
   <div class="lv-head"><div class="lv-badge">四</div><h2>图形的面积</h2><span class="tag">数格子 + 单位换算</span></div>
@@ -421,6 +528,36 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">5</span>面积单位换算（进率是 100）</h4>
       <p class="say"><b>1 平方分米 ＝ 100 平方厘米</b>　　<b>1 平方米 ＝ 100 平方分米</b></p>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>别和长度单位搞混：</strong>长度是 1 分米 = <b>10</b> 厘米，面积是 1 平方分米 = <b>100</b> 平方厘米。<b>面积的进率是 100，不是 10</b> —— 因为边长×10，面积就×100。</div></div>
+      <h4 class="sub"><span class="n">6</span>周长和面积，别再搞混</h4>
+      <table class="tb"><tr><th></th><th>周长</th><th>面积</th></tr><tr><td>量的是什么</td><td>绕一圈的<b>长度</b></td><td>占的<b>大小</b></td></tr><tr><td>生活里的例子</td><td>给照片<b>镶边框</b>、围篱笆</td><td>给房间<b>铺地砖</b>、刷墙</td></tr><tr><td>单位</td><td>厘米、分米、米</td><td><b>平方</b>厘米、<b>平方</b>分米、<b>平方</b>米</td></tr><tr><td>长方形怎么算</td><td>(长＋宽)×2</td><td>长×宽</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是全册第一大坑：</strong>看到「围一圈、镶边、绕跑道」→ <b>周长</b>；看到「铺、盖、刷、占地」→ <b>面积</b>。<b>先判断问的是哪个，再套公式。</b></div></div>
+
+      <h4 class="sub"><span class="n">7</span>两个反直觉，必须记住</h4>
+      <p class="say">① <b>周长相同，面积可以差很多</b>：周长都是 24 厘米 —— 1×11 面积 <b>11</b>，5×7 面积 <b>35</b>，6×6 面积 <b>36</b>。<b>越接近正方形，面积越大。</b></p>
+      <p class="say">② <b>面积相同，周长也可以差很多</b>：面积都是 36 —— 1×36 周长 <b>74</b>，6×6 周长只有 <b>24</b>。<b>越接近正方形，周长越小。</b></p>
+      <div class="note"><span class="ic">🎯</span><div><strong>一句话记住：</strong><b>正方形最「省」</b> —— 同样的周长它面积最大，同样的面积它周长最小。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>面积单位怎么选</h4>
+      <table class="tb"><tr><th>面积大约是</th><th>用这个单位</th><th>多大</th></tr><tr><td>橡皮的一个面、指甲盖</td><td><b>平方厘米</b></td><td>1 厘米 × 1 厘米</td></tr><tr><td>手掌、开关面板</td><td><b>平方分米</b></td><td>1 分米 × 1 分米 = 100 平方厘米</td></tr><tr><td>课桌面、一块地砖</td><td><b>平方分米</b> 或 <b>平方米</b></td><td></td></tr><tr><td>教室地面、房间</td><td><b>平方米</b></td><td>1 米 × 1 米 = 100 平方分米</td></tr></table>
+      <div class="note"><span class="ic">✋</span><div><strong>用身体记：</strong><b>指甲盖 ≈ 1 平方厘米，手掌 ≈ 1 平方分米，张开双臂围出的地 ≈ 1 平方米。</b></div></div>
+
+      <h4 class="sub"><span class="n">9</span>面积单位换算：进率是 100</h4>
+      <p class="say"><b>1 平方分米 = 100 平方厘米</b>，<b>1 平方米 = 100 平方分米</b>，<b>1 平方米 = 10000 平方厘米</b>。</p>
+      <p class="say">为什么是 100 不是 10？<b>因为长和宽都变了 10 倍</b>：1 分米 = 10 厘米，1 平方分米 = 10×10 = <b>100</b> 平方厘米。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>长度单位进率 10，面积单位进率 100 —— 别串了：</strong><b>3 米 = 30 分米</b>（长度，×10）；<b>3 平方米 = 300 平方分米</b>（面积，×100）。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>组合图形：拆开算或补全算</h4>
+      <p class="say">「L 形」图形求面积，两条路：</p>
+      <p class="say"><b>① 分割</b>：切成两个长方形，分别算面积再<b>相加</b>。</p>
+      <p class="say"><b>② 填补</b>：补成一个大长方形，算出大的面积，再<b>减掉</b>补上去那一块。</p>
+      <div class="note"><span class="ic">🧩</span><div><strong>选哪条路？</strong><b>看哪条路需要的数据题目给全了</b>。缺边长的地方先用「对边相等」补出来。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>铺地砖 · 常考应用题</h4>
+      <p class="say">「房间长 5 米、宽 4 米，用边长 2 分米的方砖铺，要多少块？」</p>
+      <p class="say">① 统一单位：房间 50 分米 × 40 分米，面积 <b>2000 平方分米</b>；</p>
+      <p class="say">② 一块砖面积 2×2 = <b>4 平方分米</b>；</p>
+      <p class="say">③ 2000 ÷ 4 = <b>500 块</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两个必错点：</strong>① <b>单位不统一就相除</b>（米和分米混着算）；② 用<b>周长</b>去除。<b>铺地砖是面积问题，先把单位统一成同一个。</b></div></div>
       <div class="kj">长方形面积 = 长 × <span>宽</span><br>正方形面积 = 边长 × <span>边长</span><br>面积进率 = <span>100</span>（长度是 10）</div>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>两个反直觉，必考：</strong><br>① <b>周长相同，面积可以差很多</b>：周长 24 时，1×11 面积 11，6×6 面积 36。<b>越接近正方形面积越大。</b><br>② <b>面积相同，周长也可以差很多</b>：面积 36 时，1×36 周长 74，6×6 周长只有 24。</div></div>
     </div>
@@ -456,6 +593,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u4" style="--lc:var(--rose)">
+  <h2>📝 四 图形的面积 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u4"></div>
+</section>
+
 <!-- ========== 五 ========== -->
 <section class="lv" id="u5" style="--lc:var(--grape)">
   <div class="lv-head"><div class="lv-badge">五</div><h2>数据的收集与整理</h2><span class="tag">投票 + 画正字</span></div>
@@ -470,6 +612,33 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">3</span>最后整理成统计表</h4>
       <p class="say">把结果填进表格，一眼看出：谁最多、谁最少、相差几个、一共多少。</p>
+      <h4 class="sub"><span class="n">4</span>统计表怎么看</h4>
+      <p class="say">看统计表先看三样：<b>标题</b>（在统计什么）、<b>表头</b>（每一列是什么）、<b>合计</b>（总数对不对）。</p>
+      <p class="say">常考问法：<b>最多的是哪个、最少的是哪个、一共多少、相差多少、谁是谁的几倍</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>「合计」是天然的检查器：</strong>把每一项加起来，<b>必须等于合计</b>。不等就是抄错了或者漏了一项。</div></div>
+
+      <h4 class="sub"><span class="n">5</span>会看条形统计图</h4>
+      <p class="say">条形图的好处：<b>谁多谁少一眼就看出来</b>，不用读数字。</p>
+      <p class="say">读图三步：① 看清<b>一格代表几</b>；② 看直条<b>顶到哪一格</b>；③ 格数 × 每格代表的数。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「一格代表几」是最大的陷阱：</strong>一格代表 2 时，5 格是 <b>10</b>，不是 5。<b>每次读图先低头看纵轴的刻度。</b></div></div>
+
+      <h4 class="sub"><span class="n">6</span>从数据里得出结论</h4>
+      <p class="say">统计不是为了画表，是为了<b>做决定</b>。</p>
+      <p class="say">「班里最喜欢的运动：篮球 15 人、足球 12 人、跳绳 8 人」→ 结论：<b>买器材应该多买篮球</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>回答这类题要说两句话：</strong><b>① 数据说明了什么（篮球最多）② 所以应该怎么做（多买篮球）。</b>只写一句容易丢分。</div></div>
+
+      <h4 class="sub"><span class="n">7</span>调查的时候要注意什么</h4>
+      <p class="say">① <b>不重不漏</b> —— 每个人只统计一次，一个都不能落下；</p>
+      <p class="say">② <b>用「正」字记</b> —— 一笔一画，五画一个「正」，最后数几个正字再乘 5；</p>
+      <p class="say">③ <b>数据要真实</b> —— 不能因为自己喜欢就多记两票。</p>
+      <div class="note"><span class="ic">✍️</span><div><strong>为什么用「正」字而不是打勾？</strong>「正」字<b>五画一组，好数不容易乱</b>。打勾数到二十几就会看花眼。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>调查里的一条规矩：别问私人信息</h4>
+      <p class="say">班里做调查，问「喜欢什么运动、每天几点睡、坐几路公交来上学」都没问题。</p>
+      <div class="note warn"><span class="ic">🔒</span><div><strong>但这些不能问、不能收集、不能公布：</strong><b>家庭住址、家长电话、身份证号、家里收入</b>。这些叫个人信息，做数学调查<b>用不到，也不该问</b>。统计表要贴在墙上时，只写<b>数量</b>，不写具体是谁。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>常考问法，一次过完</h4>
+      <table class="tb"><tr><th>问法</th><th>怎么算</th></tr><tr><td>一共多少</td><td>各项<b>相加</b></td></tr><tr><td>最多 / 最少</td><td>比大小，看<b>直条最高 / 最低</b></td></tr><tr><td>甲比乙多多少</td><td><b>相减</b></td></tr><tr><td>甲是乙的几倍</td><td><b>相除</b></td></tr><tr><td>平均每项多少</td><td>总数 <b>÷</b> 项数</td></tr></table>
       <div class="kj">一个「正」= <span>5</span> 人<br>各项加起来 = <span>总人数</span></div>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>检查的第一件事：</strong>各项人数<b>加起来</b>，看等不等于全班人数。对不上就是<b>漏记</b>了，或者有人选了两项。这是最容易被忽略、又最容易出错的一步。</div></div>
       <div class="note"><span class="ic">📊</span><div><strong>看清题目问什么：</strong>「一共多少人」用<b>加法</b>；「最多的比最少的多几人」用<b>减法</b>；「还差几人到 40」也是减法。别答错方向。</div></div>
@@ -492,6 +661,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u5" style="--lc:var(--grape)">
+  <h2>📝 五 数据的收集与整理 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u5"></div>
+</section>
+
 <!-- ========== 实践 ========== -->
 <section class="lv sx" id="s1" style="--lc:var(--yellow)">
   <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">年、月、日的秘密</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">翻真日历</span></div>
@@ -512,6 +686,27 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">4</span>季度：一年分四季</h4>
       <p class="say">一年 <b>4 个季度</b>，每季度 <b>3 个月</b>：<br>第一季度 1~3 月（平年 90 天，闰年 91 天）<br>第二季度 4~6 月（91 天）　第三季度 7~9 月（92 天）　第四季度 10~12 月（92 天）</p>
+      <h4 class="sub"><span class="n">5</span>24 时计时法</h4>
+      <p class="say">一天有 24 小时，钟表只有 12 格，所以针要<b>转两圈</b>。为了不用写「上午、下午」，就有了 24 时计时法。</p>
+      <p class="say"><b>上午的时刻不变</b>（上午 9 时 = 9 时）；<b>下午和晚上的时刻 ＋12</b>（下午 3 时 = <b>15 时</b>，晚上 8 时 = <b>20 时</b>）。</p>
+      <p class="say">反过来：<b>大于 12 的减 12</b>，就是下午/晚上几点（18 时 = 下午 6 时）。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两个特殊时刻：</strong><b>中午 12 时就写 12 时</b>；<b>夜里 12 时（一天的开始）写 0 时</b>，也可以说是前一天的 24 时。</div></div>
+
+      <h4 class="sub"><span class="n">6</span>求经过时间</h4>
+      <p class="say">公式只有一条：<b>结束时刻 − 开始时刻 = 经过时间</b>。前提是<b>两个时刻都先换成 24 时计时法</b>。</p>
+      <p class="say">「上午 8 时到下午 2 时」→ 8 时 到 14 时 → <b>14 − 8 = 6 小时</b>。</p>
+      <p class="say">「9 时 20 分 到 11 时 05 分」→ 分不够减，<b>借 1 小时当 60 分</b>：11 时 05 分 = 10 时 65 分，10 时 65 分 − 9 时 20 分 = <b>1 小时 45 分</b>。</p>
+      <div class="note"><span class="ic">🕐</span><div><strong>算时间和列竖式一样：</strong><b>分减分、时减时，分不够就从时那里借 60。</b></div></div>
+
+      <h4 class="sub"><span class="n">7</span>闰年判断，练一遍</h4>
+      <p class="say">规矩：<b>年份能被 4 整除的是闰年</b>；但<b>整百年要能被 400 整除</b>才算闰年。</p>
+      <table class="tb"><tr><th>年份</th><th>是闰年吗</th><th>为什么</th></tr><tr><td>2024</td><td><b>闰年</b></td><td>2024÷4=506，整除</td></tr><tr><td>2025</td><td>平年</td><td>2025÷4 有余数</td></tr><tr><td>1900</td><td><b>平年</b></td><td>整百年，1900÷400 不整除</td></tr><tr><td>2000</td><td><b>闰年</b></td><td>整百年，2000÷400=5，整除</td></tr></table>
+      <div class="note"><span class="ic">📅</span><div><strong>闰年二月 29 天，全年 366 天；平年二月 28 天，全年 365 天。</strong>还有个好记的：<b>奥运会年份基本都是闰年</b>（2016、2020、2024）。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>做一个年历</h4>
+      <p class="say">想知道某年某月 1 号是星期几？<b>翻日历最快</b>。要自己算，就用「上个月多少天」一格一格往后推。</p>
+      <p class="say">一年 12 个月分四个<b>季度</b>，每季 3 个月：第一季度 1~3 月（平年 90 天 / 闰年 91 天）、第二季度 4~6 月（91 天）、第三季度 7~9 月（92 天）、第四季度 10~12 月（92 天）。</p>
+      <div class="note"><span class="ic">🗓️</span><div><strong>大小月的拳头记法：</strong>握拳，从<b>食指骨节</b>开始数 1 月，<b>凸起的是大月 31 天，凹下的是小月 30 天</b>，二月单独记（28 或 29 天）。数到 7 月（小指骨节）再<b>回头从食指重新数 8 月</b>。</div></div>
       <div class="kj">大月 <span>31</span> 天：一三五七八十腊<br>平年 <span>365</span> 天　闰年 <span>366</span> 天<br>整百年要 ÷ <span>400</span></div>
       <div class="note"><span class="ic">🕐</span><div><strong>加餐 · 24 时计时法：</strong>不少教材会和年月日放一起。<b>下午和晚上的时刻 ＋12</b> 就是 24 时计时（下午 3 时 = 15 时）；反过来<b>减 12</b>（20 时 = 晚上 8 时）。求经过时间：<b>结束时刻 − 开始时刻</b>。</div></div>
     </div>
@@ -536,6 +731,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       </div>
     </div>
   </div>
+</section>
+
+<section class="quiz chap" id="q_s1" style="--lc:var(--yellow)">
+  <h2>📝 实践 年、月、日 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="s1"></div>
 </section>
 
 <!-- ========== 六 ========== -->
@@ -563,6 +763,37 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">5</span>简单的小数加减法</h4>
       <p class="say">竖式对齐的规矩变成一句：<b>小数点对齐</b>（其实就是相同数位对齐）。算完<b>先在结果上点好小数点</b>，再检查。</p>
       <p class="say">位数不够时可以<b>末尾补 0</b>：3.5 − 1.24，把 3.5 看成 3.50 再减。</p>
+      <h4 class="sub"><span class="n">6</span>小数怎么读、怎么写</h4>
+      <p class="say">小数点<b>左边</b>照整数读；小数点<b>读作「点」</b>；小数点<b>右边</b>的数字<b>一个一个念</b>。</p>
+      <p class="say"><b>3.25</b> 读作「三点二五」，<b>不</b>读「三点二十五」。<b>0.08</b> 读作「零点零八」。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>小数点右边绝不能合起来读：</strong>读成「三点二十五」是最常见的错。<b>右边是一位一位念的。</b></div></div>
+
+      <h4 class="sub"><span class="n">7</span>一位小数、两位小数是什么意思</h4>
+      <p class="say"><b>一位小数</b>表示<b>十分之几</b>：0.3 = 3/10，0.7 = 7/10。</p>
+      <p class="say"><b>两位小数</b>表示<b>百分之几</b>：0.25 = 25/100，0.08 = 8/100。</p>
+      <p class="say">小数点右边第一位叫<b>十分位</b>，第二位叫<b>百分位</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>反过来也要会：</strong><b>1/10 = 0.1，7/10 = 0.7，1/100 = 0.01，9/100 = 0.09。</b>分母是 10 写一位小数，分母是 100 写两位小数。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>小数比大小，三步走</h4>
+      <p class="say">① <b>先比整数部分</b>，大的就大（<em>2.9 &gt; 1.99</em>，别被后面位数多骗了）；</p>
+      <p class="say">② 整数部分一样，<b>比十分位</b>；</p>
+      <p class="say">③ 十分位也一样，<b>比百分位</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>位数多不等于数大：</strong><b>0.8 &gt; 0.75</b>，因为十分位 8 &gt; 7。<b>一位一位往右比，比出大小就停。</b></div></div>
+
+      <h4 class="sub"><span class="n">9</span>小数加减法：小数点对齐</h4>
+      <p class="say">列竖式只有一条铁律：<b>小数点对着小数点</b>（这样各个数位自然就对齐了）。</p>
+      <p class="say"><em>3.5 ＋ 2.75</em>：把 3.5 看成 <b>3.50</b>，末尾补 0 再算 → <b>6.25</b>。</p>
+      <p class="say"><em>5 − 1.6</em>：把 5 看成 <b>5.0</b> → <b>3.4</b>。</p>
+      <div class="note"><span class="ic">✅</span><div><strong>算完两件事：</strong>① <b>小数点点上去</b>（别忘了）；② <b>末尾的 0 可以去掉</b>（2.30 = 2.3）。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>小数在生活里</h4>
+      <p class="say"><b>钱</b>：1.5 元 = 1 元 5 角；0.08 元 = 8 分。<b>元是整数部分，角是十分位，分是百分位。</b></p>
+      <p class="say"><b>长度</b>：1.5 米 = 1 米 5 分米 = 15 分米；0.03 米 = 3 厘米。</p>
+      <p class="say"><b>体重</b>：32.5 千克 = 32 千克 500 克。</p>
+      <div class="note"><span class="ic">💰</span><div><strong>换算的通用办法：</strong><b>整数部分是大单位，小数部分按位数配小单位。</b>一位小数配「十分之一的单位」（角、分米），两位小数配「百分之一的单位」（分、厘米）。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>0.8 比 0.75 大</td><td>√　十分位 8 &gt; 7</td></tr><tr><td>小数的位数越多，这个数越大</td><td>×　看数位，不看位数</td></tr><tr><td>2.30 和 2.3 一样大</td><td>√　末尾的 0 不影响大小</td></tr><tr><td>3.25 读作「三点二十五」</td><td>×　读作「三点二五」</td></tr><tr><td>小数加减法要把末位对齐</td><td>×　要把<b>小数点</b>对齐</td></tr><tr><td>0.1 = 1/10</td><td>√　一位小数就是十分之几</td></tr></table>
       <div class="kj">3.45 读作 三点<span>四五</span><br>1 角 = <span>0.1</span> 元　1 分 = <span>0.01</span> 元<br>加减法：<span>小数点</span>对齐</div>
     </div>
     <div class="play">
@@ -598,6 +829,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u6" style="--lc:var(--orange)">
+  <h2>📝 六 小数的初步认识 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u6"></div>
+</section>
+
 <!-- ========== 坑 ========== -->
 <section class="pits" id="pits">
   <h2>⚠️ 下册最爱扣分的 12 个坑</h2>
@@ -617,18 +853,13 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
-<section class="quiz drill" id="drill">
-  <h2>🕳️ 易错题特训（21 道 · 每章 3 题）</h2>
-  <div class="qbody" id="dbody"></div>
-</section>
-
 <section class="quiz" id="quiz">
   <h2>🏆 七 复习与关联 —— 期末大挑战（15 题）</h2>
   <div class="qbody" id="qbody"></div>
 </section>
 
 <footer>
-  单元与页码按人教社电子课本《数学·三年级下册》目录核对 · 2026 年秋季在用版本<br>
+  单元与页码按人教社电子课本《数学·三年级下册》（人教版 2024 年审定）目录核对<br>
   一 生活中的运动现象(1) / 二 除数是一位数的除法(10) / 三 长方形和正方形(39) / 四 图形的面积(52) /<br>
   五 数据的收集与整理(65) / 年、月、日的秘密(77) / 六 小数的初步认识(86) / 七 复习与关联(95)
 </footer>
@@ -1101,10 +1332,10 @@ const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAt
     });
     const line=el("div");line.style.gridColumn="1 / span "+(wdt+1);line.style.gridRow="3";
     line.style.height="3px";line.style.background="var(--ink)";line.style.alignSelf="center";g.appendChild(line);
-    const dA=(String(A).split(".")[1]||"").length, dB=(String(B).split(".")[1]||"").length;
-    const pad = dA!==dB ? "　位数不够时<b>末尾补 0</b>，比如把 "+A+" 看成 "+fmt(A)+"。" : "";
-    $("#sNote").innerHTML="<b>小数点对齐</b>（红色那一列），其它照常加减。"+pad+
-      "<br>结果：<b>"+fmt(A)+" "+(op==="+"?"＋":"－")+" "+fmt(B)+" = "+(R<0?"−":"")+fmt(Math.abs(R))+"</b>　算完<b>先点小数点</b>再检查。";
+    $("#sNote").innerHTML="<b>小数点对齐</b>（红色那一列），其它照常加减。"+
+      (String(A).split(".")[1]||"").length!==(String(B).split(".")[1]||"").length ?
+      "　位数不够时<b>末尾补 0</b>，比如把 "+A+" 看成 "+fmt(A)+"。" : "" ;
+    $("#sNote").innerHTML+="<br>结果：<b>"+fmt(A)+" "+(op==="+"?"＋":"－")+" "+fmt(B)+" = "+(R<0?"−":"")+fmt(Math.abs(R))+"</b>　算完<b>先点小数点</b>再检查。";
   }
   $("#sA").addEventListener("input",sv);$("#sB").addEventListener("input",sv);$("#sOp").addEventListener("change",sv);
   render(); sv();
@@ -1144,69 +1375,132 @@ function buildQuiz(mount,QS,opts){
 const U={u1:["一 运动现象","var(--sky)"],u2:["二 除法","var(--orange)"],u3:["三 长方形正方形","var(--mint)"],
  u4:["四 面积","var(--rose)"],u5:["五 数据整理","var(--grape)"],u6:["六 小数","var(--orange)"],s1:["实践 年月日","var(--yellow)"]};
 
-buildQuiz("#dbody",[
- {u:U.u1,q:"一个图形向右平移 3 格再向下平移 2 格，它的<b>形状和大小</b>变了吗？",o:["会变小","不会变"],a:1,
-  trap:"以为「动过了就变了」。平移只改<b>位置</b>，旋转只改<b>朝向</b>，<b>形状大小永远不变</b>。"},
- {u:U.u1,q:"摩天轮转动时，始终保持朝上的<b>座舱</b>是什么运动？",o:["旋转","平移"],a:1,
-  trap:"看到摩天轮在转就选旋转。转的是<b>轮子</b>；座舱为了不把人倒过来一直朝上，<b>只换位置不换朝向</b> → 平移。"},
- {u:U.u1,q:"描述一次平移，必须说清哪两件事？",o:["方向和距离","中心和角度","大小和形状"],a:0,
-  trap:"只说「平移了」不给分。<b>平移＝方向＋距离</b>；旋转才是<b>中心＋方向＋角度</b>，两个别串。"},
- {u:U.u2,q:"计算 <em>618 ÷ 6</em>",o:["13","103","130"],a:1,
-  trap:"十位不够除就跳过去了。6÷6=1（百位）；十位 1 不够除 6，<b>商上写 0 占位</b>；落下 8，18÷6=3 → <b>103</b>。"},
- {u:U.u2,q:"计算 <em>840 ÷ 4</em>",o:["21","210","201"],a:1,
-  trap:"商<b>末尾</b>的 0 漏了。8÷4=2，4÷4=1，个位 0÷4=<b>0</b>，这个 0 也要写 → <b>210</b>。"},
- {u:U.u2,q:"52 名同学坐车，每辆车坐 8 人，<b>至少</b>要几辆车？",o:["6 辆","7 辆"],a:1,
-  trap:"52÷8=6……4，直接答 6 辆。剩下的 <b>4 个人也得坐车</b>，所以要 <b>7 辆</b>（进一法）。反过来「52 元买 8 元一本，最多买几本」是 6 本（去尾法）。<b>看余下的还要不要。</b>"},
- {u:U.u3,q:"下面哪句话<b>对</b>？",o:["正方形是特殊的长方形","长方形是特殊的正方形"],a:0,
-  trap:"把关系说反。正方形<b>满足</b>长方形全部条件还多一条，所以正方形属于长方形，反过来不成立。"},
- {u:U.u3,q:"两个长 5 厘米、宽 3 厘米的长方形拼成一个大长方形，周长是多少？",o:["32 厘米","26 或 22 厘米"],a:1,
-  trap:"把两个周长直接相加（16+16=32）。拼合后<b>中间两条边藏起来了</b>。按长边拼：(10+3)×2=<b>26</b>；按短边拼：(5+6)×2=<b>22</b>。"},
- {u:U.u3,q:"一个长方形周长 30 厘米，长 9 厘米，宽是多少？",o:["6 厘米","21 厘米","12 厘米"],a:0,
-  trap:"直接用 30−9=21。要先<b>÷2</b>：长＋宽 = 30÷2 = <b>15</b>，再 15−9 = <b>6</b> 厘米。"},
- {u:U.u4,q:"长 8 厘米、宽 3 厘米的长方形，<b>面积</b>是多少？",o:["22 厘米","24 平方厘米","24 厘米"],a:1,
-  trap:"两个错法都常见：22 是把周长当面积；24<b>厘米</b>是单位错。面积 = 8×3 = <b>24 平方厘米</b>，<b>单位必须带「平方」</b>。"},
- {u:U.u4,q:"<em>1 平方分米 =（　）平方厘米</em>",o:["10","100","1000"],a:1,
-  trap:"套用了长度的进率 10。<b>面积进率是 100</b> —— 边长×10，面积就×100。长度：1 分米=10 厘米；面积：1 平方分米=<b>100</b> 平方厘米。"},
- {u:U.u4,q:"两个长方形<b>面积相等</b>，周长一定相等吗？",o:["一定相等","不一定"],a:1,
-  trap:"以为面积一样周长就一样。面积都是 36 时：1×36 周长 74，6×6 周长只有 24。<b>越接近正方形，周长越小。</b>"},
- {u:U.u5,q:"全班 42 人，四个地点统计得 12、9、11、8 人，这份数据有问题吗？",o:["没问题","有，加起来只有 40 人"],a:1,
-  trap:"只看谁多谁少，不做总数检查。12+9+11+8=<b>40</b>，少 2 人 → <b>漏记了</b>。统计完第一件事永远是：<b>各项相加 = 总人数？</b>"},
- {u:U.u5,q:"用「正」字记录，画了 <b>3 个完整的「正」再加 2 笔</b>，是多少人？",o:["17 人","32 人","5 人"],a:0,
-  trap:"把「3 个正加 2 笔」读成数字 32。一个「正」<b>五笔＝5 人</b>，3×5＋2 = <b>17 人</b>。"},
- {u:U.u5,q:"统计表里问「最多的比最少的多几人」，用什么方法？",o:["加法","减法"],a:1,
-  trap:"看到统计题就把所有数加起来。「多几人」「少几人」「相差几人」全是<b>减法</b>；只有「一共」才用加法。"},
- {u:U.s1,q:"关于 <b>2 月</b>，哪句话对？",o:["2 月是小月","2 月既不是大月也不是小月"],a:1,
-  trap:"看到 2 月天数少就归进小月。<b>大月＝31 天，小月＝30 天</b>，2 月是 28 或 29 天，两个都不沾。"},
- {u:U.s1,q:"<em>1900 年</em>是闰年吗？",o:["是，1900÷4 没余数","不是，整百年要能被 400 整除"],a:1,
-  trap:"只记住了「除以 4」这半句。<b>整百年是例外，要 ÷400</b>。1900÷400 有余数 → 平年；2000÷400=5 → 闰年。"},
- {u:U.s1,q:"下午 <em>3 时</em>，用 24 时计时法怎么表示？",o:["3 时","15 时","27 时"],a:1,
-  trap:"忘了加 12。<b>下午和晚上的时刻＋12</b>：3＋12 = <b>15 时</b>。反过来 20 时 −12 = 晚上 8 时。"},
- {u:U.u6,q:"<em>0.9</em> 和 <em>0.85</em> 哪个大？",o:["0.85 大，数字多","0.9 大"],a:1,
-  trap:"用「位数多就大」比小数 —— 那是整数的规矩。整数部分都是 0，比小数点后第一位：<b>9 &gt; 8</b>，所以 0.9 大。"},
- {u:U.u6,q:"<em>2 元 6 分</em> 写成小数是多少元？",o:["2.6 元","2.06 元"],a:1,
-  trap:"直接把 6 写在小数点后第一位。<b>第一位是角，第二位才是分</b>。没有角，角位<b>要写 0 占位</b> → <b>2.06 元</b>。"},
- {u:U.u6,q:"<em>3.45 元</em> 读作什么？",o:["三点四十五元","三点四五元"],a:1,
-  trap:"把小数部分当整数念。<b>小数点右边一个一个念</b>：三点四五。左边的整数部分才正常念（12.06 读作十二点零六）。"}
-],{okText:"✅ <b>躲过去了！</b>",noText:"❌ 掉坑里了。",
-  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　躲过 <span class="num">'+r+'</span> 个坑',
-  tail:(r,n)=>r===n?"🛡️ 21 个坑一个没踩，太稳了":(r>=17?"👍 大部分躲过了，把踩到的再读一遍":(r>=12?"💪 过半了，错的都是必考点":"📚 踩坑不丢人 —— 「坑在哪」才是重点"))});
+var BANK={
+ u1: [
+ {q:"一个图形向右平移 3 格再向下平移 2 格，它的<b>形状和大小</b>变了吗？",o:["会变小","不会变"],a:1,e:"平移只改<b>位置</b>，旋转只改<b>朝向</b>，<b>形状和大小永远不变</b>。"},
+ {q:"摩天轮转动时，始终保持朝上的<b>座舱</b>是什么运动？",o:["旋转","平移"],a:1,e:"转的是<b>轮子</b>；座舱为了不把人倒过来一直朝上，<b>只换位置不换朝向</b> → 平移。"},
+ {q:"描述一次平移，必须说清哪两件事？",o:["方向和距离","中心和角度","大小和形状"],a:0,e:"<b>平移 = 方向 ＋ 距离</b>；旋转是<b>中心 ＋ 方向 ＋ 角度</b>（三件事）。两个别串。"},
+ {q:"描述一次旋转，必须说清几件事？",o:["3 件：绕哪个点、哪个方向、多少度","2 件：方向和距离"],a:0,e:"少说一件就定不下来。方向用<b>顺时针 / 逆时针</b>说。"},
+ {q:"在方格纸上「向右平移 5 格」，正确做法是（　）。",o:["每个点都往右数 5 格","把图形挪到第 5 格的位置"],a:0,e:"平移是<b>每一个点</b>都按同样方向走同样格数。挑两个角各数一遍，结果一样才对。"},
+ {q:"一个图形旋转 <b>180°</b> 后，和原来比（　）。",o:["正好倒过来","完全一样","变大了"],a:0,e:"90° 转一个直角，<b>180° 转半圈正好倒过来</b>，360° 转一整圈回到原处。"},
+ {q:"<b>长方形</b>有几条对称轴？",o:["2 条","4 条","0 条"],a:0,e:"只有<b>2 条</b>（上下对折、左右对折）。两条对角线折过去<b>不重合</b>，不算对称轴 —— 这一条年年考。"},
+ {q:"<b>正方形</b>有几条对称轴？",o:["4 条","2 条","无数条"],a:0,e:"上下、左右、两条对角线，共 <b>4 条</b>。"},
+ {q:"下面哪个图形<b>不是</b>轴对称图形？",o:["一般的平行四边形","等边三角形","圆"],a:0,e:"一般的平行四边形<b>0 条</b>对称轴（对折不重合）。圆有<b>无数条</b>。"},
+ {q:"把纸<b>对折两次</b>（十字折）剪出的图案，展开后有几条对称轴？",o:["2 条","1 条","4 条"],a:0,e:"<b>折几次就有几路对称。</b>反过来给图案问怎么折，就数对称轴。"},
+ {q:"钟表的指针在做（　）运动。",o:["旋转","平移"],a:0,e:"绕着中心点转 → 旋转。电梯上下、抽屉推拉才是平移。"},
+ {q:"下面说法<b>错</b>的是（　）。",o:["平移会改变图形的方向","旋转会改变图形的方向","平移和旋转都不改变图形大小"],a:0,e:"<b>平移方向不变</b>，只有位置变；旋转才会改变朝向。"}
+],
+ u2: [
+ {q:"计算 <em>618 ÷ 6</em>",o:["13","103","130"],a:1,e:"6÷6=1（百位）；十位 1 不够除 6，<b>商上写 0 占位</b>；落下 8 得 18，18÷6=3 → <b>103</b>。"},
+ {q:"计算 <em>840 ÷ 4</em>",o:["21","210","201"],a:1,e:"8÷4=2，4÷4=1，个位 <b>0÷4=0，这个 0 也要写</b> → <b>210</b>。"},
+ {q:"52 名同学坐车，每辆车坐 8 人，<b>至少</b>要几辆车？",o:["6 辆","7 辆"],a:1,e:"52÷8=6 余 4，剩下的 <b>4 个人也得坐车</b> → <b>7 辆</b>（进一法）。反过来「52 元买 8 元一本，最多买几本」是 6 本（去尾法）。"},
+ {q:"计算 <em>600 ÷ 3</em>",o:["20","200","2000"],a:1,e:"想「<b>6 个百 ÷ 3 = 2 个百</b>」= 200。口算除法就是先看「几个十、几个百」。"},
+ {q:"计算 <em>128 ÷ 4</em>",o:["32","302","23"],a:0,e:"百位 1 不够除 4，<b>看前两位 12，商 3 写在十位上</b>；再落 8，8÷4=2 → <b>32</b>。"},
+ {q:"<em>848 ÷ 4</em> 的商是几位数？",o:["3 位","2 位","4 位"],a:0,e:"<b>最高位 8 够除 4 → 商的位数和被除数一样</b>，3 位（212）。首位不够除才少一位。"},
+ {q:"<em>178 ÷ 6</em> 大约等于多少？",o:["30","20","40"],a:0,e:"把 178 看成 <b>180</b>，180÷6=<b>30</b>。估算要写「≈」。"},
+ {q:"<em>38 ÷ 4</em> 的正确结果是（　）。",o:["商 8 余 6","商 9 余 2"],a:1,e:"<b>余数必须比除数小。</b>余 6 &gt; 4 说明商写小了，还能再分一份。"},
+ {q:"「24 个苹果平均分给 4 人，每人几个？」用（　）。",o:["24 ÷ 4 = 6 个","24 ÷ 6 = 4 人"],a:0,e:"这是<b>平均分</b>：知道分成几份，求每份多少。答案单位跟着<b>东西</b>。"},
+ {q:"「24 个苹果，每人 6 个，能分给几人？」用（　）。",o:["24 ÷ 6 = 4 人","24 ÷ 4 = 6 个"],a:0,e:"这是<b>包含除</b>：知道每份多少，求能分几份。答案单位跟着<b>份数</b>。"},
+ {q:"验算 <em>38 ÷ 5 = 7 余 3</em> 的算式是（　）。",o:["7 × 5 ＋ 3 = 38","38 ÷ 7 = 5 余 3"],a:0,e:"<b>商 × 除数 ＋ 余数 = 被除数。</b>"},
+ {q:"计算 <em>612 ÷ 6</em>",o:["102","12","120"],a:0,e:"6÷6=1；落下 1 不够除 6，<b>十位商 0</b>；落下 2 得 12，12÷6=2 → <b>102</b>。"},
+ {q:"笔算除法应该从（　）除起。",o:["最高位","个位","随便"],a:0,e:"<b>先分大的，剩下的零头再分小的</b> —— 和分钱先分整百一个道理。"},
+ {q:"除数是一位数，余数最大可能是（　）。",o:["比除数小 1","9","和除数一样"],a:0,e:"<b>余数永远小于除数。</b>除数是 6，余数最大 5。"}
+],
+ u3: [
+ {q:"下面哪句话<b>对</b>？",o:["正方形是特殊的长方形","长方形是特殊的正方形"],a:0,e:"正方形<b>满足长方形全部条件还多一条</b>（四边相等），所以正方形属于长方形，反过来不成立。"},
+ {q:"两个长 5 厘米、宽 3 厘米的长方形拼成一个大长方形，周长是多少？",o:["32 厘米","26 或 22 厘米"],a:1,e:"拼合后<b>中间两条边藏起来了</b>。按长边拼：(10+3)×2=<b>26</b>；按短边拼：(5+6)×2=<b>22</b>。"},
+ {q:"一个长方形周长 30 厘米，长 9 厘米，宽是多少？",o:["6 厘米","21 厘米","12 厘米"],a:0,e:"<b>先 ÷2 变成半圈</b>：30÷2=15（长＋宽），再 15−9=<b>6 厘米</b>。别直接用 30−9。"},
+ {q:"长方形周长最省事的公式是（　）。",o:["(长 ＋ 宽) × 2","长 × 2 ＋ 宽 × 2","长 × 宽"],a:0,e:"三种写法结果一样，<b>(长＋宽)×2</b> 最快。长×宽是<b>面积</b>，别混。"},
+ {q:"正方形边长 9 厘米，周长是（　）。",o:["36 厘米","81 平方厘米","18 厘米"],a:0,e:"<b>边长 × 4</b> = 36 厘米。81 是面积。"},
+ {q:"正方形周长 36 厘米，边长是（　）。",o:["9 厘米","6 厘米","12 厘米"],a:0,e:"<b>周长 ÷ 4</b> = 9 厘米。"},
+ {q:"两个边长 3 厘米的正方形拼成长方形，周长是（　）。",o:["18 厘米","24 厘米","12 厘米"],a:0,e:"新图形长 6、宽 3 → (6+3)×2=<b>18</b>。原来两个合起来 24，<b>拼一次少两条重合的边</b>。"},
+ {q:"周长的单位应该是（　）。",o:["厘米、分米、米","平方厘米、平方米"],a:0,e:"<b>周长是长度</b>，不带「平方」。带平方的是面积。"},
+ {q:"长 1 米、宽 30 厘米的长方形，周长是（　）。",o:["260 厘米","62 厘米","130 厘米"],a:0,e:"<b>先统一单位</b>：1 米 = 100 厘米，(100+30)×2 = <b>260 厘米</b>。"},
+ {q:"三条长 3 厘米、4 厘米、8 厘米的小棒能围成三角形吗？",o:["不能","能"],a:0,e:"<b>两条短边之和要大于最长边</b>：3+4=7 &lt; 8，接不上。"},
+ {q:"「凹」字形（直角台阶）的周长，等于（　）。",o:["把凹边平移后那个大长方形的周长","比大长方形少","算不出来"],a:0,e:"<b>用铅笔把凹进去的边推到外框上</b>，正好补成长方形，周长不变。"},
+ {q:"周长相等的两个长方形，形状一定相同吗？",o:["不一定","一定相同"],a:0,e:"周长都是 24：1×11、5×7、6×6 都行。<b>周长定不了形状。</b>"}
+],
+ u4: [
+ {q:"长 8 厘米、宽 3 厘米的长方形，<b>面积</b>是多少？",o:["22 厘米","24 平方厘米","24 厘米"],a:1,e:"面积 = 8×3 = <b>24 平方厘米</b>。22 是把周长当面积；24 厘米是<b>单位错</b>，面积必须带「平方」。"},
+ {q:"<em>1 平方分米 = （　）平方厘米</em>",o:["10","100","1000"],a:1,e:"<b>面积进率是 100</b>（边长 ×10，面积就 ×100）。长度：1 分米 = 10 厘米。"},
+ {q:"两个长方形<b>面积相等</b>，周长一定相等吗？",o:["一定相等","不一定"],a:1,e:"面积都是 36 时：1×36 周长 <b>74</b>，6×6 周长只有 <b>24</b>。<b>越接近正方形周长越小。</b>"},
+ {q:"给房间<b>铺地砖</b>，求的是（　）。",o:["面积","周长"],a:0,e:"<b>铺、盖、刷、占地 → 面积；围一圈、镶边框、绕跑道 → 周长。</b>"},
+ {q:"给照片<b>镶边框</b>，求的是（　）。",o:["周长","面积"],a:0,e:"边框绕照片一圈，是<b>长度</b>问题。"},
+ {q:"<em>1 平方米 = （　）平方分米</em>",o:["100","10","1000"],a:0,e:"1 米 = 10 分米，1 平方米 = 10×10 = <b>100</b> 平方分米。"},
+ {q:"<em>3 平方米 = （　）平方分米</em>",o:["300","30","3000"],a:0,e:"面积换算 <b>×100</b>。注意：3 米 = 30 分米（长度 ×10），两个进率别串。"},
+ {q:"周长都是 24 厘米，下面哪个长方形面积<b>最大</b>？",o:["6×6","1×11","5×7"],a:0,e:"6×6=<b>36</b>，5×7=35，1×11=11。<b>越接近正方形，面积越大。</b>"},
+ {q:"一个指甲盖的面积大约是 1（　）。",o:["平方厘米","平方分米","平方米"],a:0,e:"<b>指甲盖 ≈ 1 平方厘米，手掌 ≈ 1 平方分米，双臂围出的地 ≈ 1 平方米。</b>"},
+ {q:"教室地面的面积大约是 60（　）。",o:["平方米","平方分米","平方厘米"],a:0,e:"房间、地面这么大的都用<b>平方米</b>。"},
+ {q:"正方形面积 49 平方厘米，边长是（　）。",o:["7 厘米","49 厘米","14 厘米"],a:0,e:"找一个数乘自己得 49 → <b>7×7</b>，边长 7 厘米。"},
+ {q:"房间 50 分米 × 40 分米，用边长 2 分米的方砖铺，要几块？",o:["500 块","1000 块","125 块"],a:0,e:"房间面积 2000 平方分米，一块砖 2×2=4 平方分米，2000÷4=<b>500 块</b>。"},
+ {q:"求 L 形图形的面积，可以（　）。",o:["分割成两个长方形相加，或补成大长方形再减","只能数格子"],a:0,e:"<b>分割法</b>和<b>填补法</b>都行，看题目给全了哪些边长。"},
+ {q:"下面说法<b>错</b>的是（　）。",o:["周长大的图形面积一定大","面积的单位要带「平方」","长方形面积 = 长 × 宽"],a:0,e:"周长和面积<b>没有必然关系</b> —— 周长 24 的 1×11 面积只有 11，周长 24 的 6×6 面积却有 36。"}
+],
+ u5: [
+ {q:"全班 42 人，四个地点统计得 12、9、11、8 人，这份数据有问题吗？",o:["没问题","有，加起来只有 40 人"],a:1,e:"12+9+11+8=<b>40</b>，少 2 人 → 漏记了。<b>统计完第一件事永远是：各项相加 = 总人数？</b>"},
+ {q:"用「正」字记录，画了 <b>3 个完整的「正」再加 2 笔</b>，是多少人？",o:["17 人","32 人","5 人"],a:0,e:"一个「正」<b>五笔 = 5 人</b>，3×5＋2 = <b>17 人</b>。"},
+ {q:"统计表里问「最多的比最少的多几人」，用什么方法？",o:["加法","减法"],a:1,e:"「多几」「少几」「相差几」全是<b>减法</b>；只有「一共」才用加法。"},
+ {q:"为什么用「正」字记录，不用打勾？",o:["五画一组，好数不容易乱","写起来好看"],a:0,e:"<b>「正」字五笔一组</b>，最后数几个正字再乘 5。打勾数到二十几就看花眼了。"},
+ {q:"看条形统计图，第一步应该先看（　）。",o:["一格代表几","哪根最高","标题"],a:0,e:"<b>一格代表几是最大的陷阱。</b>一格代表 2 时，5 格是 10 不是 5。"},
+ {q:"一格代表 2 人，某根直条到了第 6 格，表示（　）人。",o:["12","6","3"],a:0,e:"6 格 × 每格 2 人 = <b>12 人</b>。"},
+ {q:"统计表的「合计」有什么用？",o:["检查有没有抄错漏记","让表格好看"],a:0,e:"<b>各项相加必须等于合计</b>，不等就是错了。"},
+ {q:"「篮球 15 人、足球 12 人、跳绳 8 人」，买器材应该（　）。",o:["多买篮球","多买跳绳","各买一样多"],a:0,e:"回答这类题要说两句：<b>① 数据说明什么 ② 所以怎么做。</b>"},
+ {q:"班里做调查，下面哪一项<b>不该</b>收集？",o:["同学家长的电话号码","最喜欢的运动","每天睡几小时"],a:0,e:"家庭住址、家长电话、身份证号都是<b>个人信息</b>，数学调查用不到也不该问，更不能贴到墙上。"},
+ {q:"「平均每天卖多少个」用什么方法？",o:["总数 ÷ 天数","总数 × 天数"],a:0,e:"求平均就是<b>总数 ÷ 份数</b>。"}
+],
+ s1: [
+ {q:"关于 <b>2 月</b>，哪句话对？",o:["2 月是小月","2 月既不是大月也不是小月"],a:1,e:"<b>大月 = 31 天，小月 = 30 天</b>，2 月是 28 或 29 天，两个都不沾。"},
+ {q:"<em>1900 年</em>是闰年吗？",o:["是，1900÷4 没余数","不是，整百年要能被 400 整除"],a:1,e:"<b>整百年是例外，要 ÷400</b>。1900÷400 有余数 → 平年；2000÷400=5 → 闰年。"},
+ {q:"下午 <em>3 时</em>，用 24 时计时法怎么表示？",o:["3 时","15 时","27 时"],a:1,e:"<b>下午和晚上的时刻 ＋12</b>：3＋12 = <b>15 时</b>。"},
+ {q:"<em>20 时</em>是晚上几点？",o:["8 点","10 点","20 点"],a:0,e:"<b>大于 12 的减 12</b>：20−12 = 晚上 8 时。"},
+ {q:"一年中<b>大月</b>（31 天）有几个？",o:["7 个","6 个"],a:0,e:"1、3、5、7、8、10、12 月，共 <b>7 个</b>。拳头记法：<b>凸起是大月</b>。"},
+ {q:"<em>2024 年</em> 2 月有多少天？",o:["29 天","28 天"],a:0,e:"2024÷4=506 整除 → <b>闰年</b>，2 月 29 天，全年 366 天。"},
+ {q:"<em>2025 年</em>全年有多少天？",o:["365 天","366 天"],a:0,e:"2025÷4 有余数 → 平年，<b>365 天</b>。"},
+ {q:"「上午 8 时到下午 2 时」经过了多少时间？",o:["6 小时","4 小时","10 小时"],a:0,e:"先换成 24 时：8 时 到 <b>14 时</b>，14−8 = <b>6 小时</b>。"},
+ {q:"从 <em>9 时 20 分</em> 到 <em>11 时 05 分</em>，经过多少时间？",o:["1 小时 45 分","2 小时 15 分","1 小时 15 分"],a:0,e:"分不够减，<b>借 1 小时当 60 分</b>：11 时 05 分 = 10 时 65 分，减 9 时 20 分 = <b>1 小时 45 分</b>。"},
+ {q:"夜里 12 时（一天的开始）在 24 时计时法里是（　）。",o:["0 时","12 时","24 时"],a:0,e:"<b>一天从 0 时开始</b>，也可以说是前一天的 24 时。中午 12 时就写 12 时。"},
+ {q:"第三季度（7、8、9 月）一共有多少天？",o:["92 天","91 天","90 天"],a:0,e:"31＋31＋30 = <b>92 天</b>。第四季度也是 92 天。"},
+ {q:"求经过时间的公式是（　）。",o:["结束时刻 − 开始时刻","开始时刻 ＋ 结束时刻"],a:0,e:"前提是<b>两个时刻都先换成 24 时计时法</b>。"}
+],
+ u6: [
+ {q:"<em>0.9</em> 和 <em>0.85</em> 哪个大？",o:["0.85 大，数字多","0.9 大"],a:1,e:"「位数多就大」是整数的规矩。整数部分都是 0，比十分位：<b>9 &gt; 8</b>，所以 0.9 大。"},
+ {q:"<em>2 元 6 分</em> 写成小数是多少元？",o:["2.6 元","2.06 元"],a:1,e:"<b>第一位是角，第二位才是分</b>。没有角，角位<b>要写 0 占位</b> → <b>2.06 元</b>。"},
+ {q:"<em>3.45 元</em> 读作什么？",o:["三点四十五元","三点四五元"],a:1,e:"<b>小数点右边一个一个念</b>：三点四五。左边的整数部分正常念（12.06 读作十二点零六）。"},
+ {q:"<em>2 元 6 角</em> 写成小数是（　）。",o:["2.6 元","2.06 元","26 元"],a:0,e:"角在小数点后<b>第一位</b> → 2.6 元。"},
+ {q:"<em>3.5 − 1.24 = （　）</em>",o:["2.26","1.26","2.36"],a:0,e:"把 3.5 补成 <b>3.50</b>，<b>小数点对齐</b>再减 → 2.26。"},
+ {q:"<em>3.5 ＋ 2.75 = （　）</em>",o:["6.25","5.25","6.15"],a:0,e:"3.50＋2.75 → <b>6.25</b>。小数点对着小数点列竖式。"},
+ {q:"小数加减法列竖式，要把（　）对齐。",o:["小数点","末位","首位"],a:0,e:"<b>小数点对齐，各个数位自然就对齐了。</b>"},
+ {q:"<em>0.3</em> 用分数表示是（　）。",o:["3/10","3/100","1/3"],a:0,e:"<b>一位小数表示十分之几</b>，两位小数表示百分之几。"},
+ {q:"<em>9/100</em> 写成小数是（　）。",o:["0.09","0.9","9.00"],a:0,e:"分母是 100 写<b>两位</b>小数，十分位没有就写 0 → 0.09。"},
+ {q:"<em>2.30</em> 和 <em>2.3</em> 谁大？",o:["一样大","2.30 大"],a:0,e:"<b>末尾的 0 不影响大小。</b>"},
+ {q:"<em>2.9</em> 和 <em>1.99</em> 哪个大？",o:["2.9","1.99"],a:0,e:"<b>先比整数部分</b>：2 &gt; 1，直接定胜负。别被后面位数多骗了。"},
+ {q:"<em>1.5 米</em> 等于（　）。",o:["15 分米","150 分米","1 米 5 厘米"],a:0,e:"1.5 米 = 1 米 5 分米 = <b>15 分米</b>。一位小数配「十分之一的单位」。"}
+]
+};
+var COPT={okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
+  tail:(r,n)=>r===n?"🎯 本章全对，下一章走起":(r>=Math.ceil(n*0.8)?"👍 不错，把错的那几道读一遍讲解":"📚 回到上面的讲解再看一遍，错的都是必考点")};
+document.querySelectorAll("[data-bank]").forEach(function(el){
+  el.id = el.id || ("qb_"+el.dataset.bank);
+  buildQuiz("#"+el.id, BANK[el.dataset.bank], COPT);
+});
 
 buildQuiz("#qbody",[
- {q:"拉开抽屉，抽屉的运动是？",o:["平移","旋转"],a:0,e:"整体挪位置、朝向不变 → 平移。"},
+ {q:"拉开抽屉，抽屉的运动是（　）。",o:["平移","旋转"],a:0,e:"整体挪位置、朝向不变 → 平移。"},
+ {q:"长方形有几条对称轴？",o:["2 条","4 条"],a:0,e:"对角线折过去不重合，只有 2 条。"},
  {q:"计算 <em>600 ÷ 3</em>",o:["20","200","2000"],a:1,e:"6 个百 ÷ 3 = 2 个百 = 200。"},
  {q:"计算 <em>128 ÷ 4</em>",o:["32","302","23"],a:0,e:"1 不够除 4，看前两位 12，商写在十位上 → 两位数 32。"},
  {q:"<em>178 ÷ 6</em> 大约等于多少？",o:["30","20","40"],a:0,e:"把 178 看成 180，180÷6 = 30。估算写「≈」。"},
- {q:"<em>38 ÷ 4</em> 的正确结果是？",o:["商 8 余 6","商 9 余 2"],a:1,e:"余数必须比除数小。余 6 > 4 说明商写小了。"},
- {q:"正方形边长 6 厘米，<b>周长</b>是？",o:["24 厘米","36 平方厘米","12 厘米"],a:0,e:"边长×4 = 24 厘米。"},
- {q:"正方形边长 6 厘米，<b>面积</b>是？",o:["24 平方厘米","36 平方厘米","36 厘米"],a:1,e:"边长×边长 = 36 平方厘米，单位带「平方」。"},
- {q:"长方形周长 30 厘米，长 9 厘米，宽是？",o:["6 厘米","21 厘米"],a:0,e:"30÷2=15，15−9=6 厘米。"},
- {q:"<em>1 平方米 =（　）平方分米</em>",o:["10","100","1000"],a:1,e:"面积进率是 100。"},
+ {q:"<em>38 ÷ 4</em> 的正确结果是（　）。",o:["商 8 余 6","商 9 余 2"],a:1,e:"余数必须比除数小。余 6 &gt; 4 说明商写小了。"},
+ {q:"正方形边长 6 厘米，<b>周长</b>是（　）。",o:["24 厘米","36 平方厘米","12 厘米"],a:0,e:"边长 × 4 = 24 厘米。"},
+ {q:"正方形边长 6 厘米，<b>面积</b>是（　）。",o:["24 平方厘米","36 平方厘米","36 厘米"],a:1,e:"边长 × 边长 = 36 平方厘米，单位带「平方」。"},
+ {q:"长方形周长 30 厘米，长 9 厘米，宽是（　）。",o:["6 厘米","21 厘米"],a:0,e:"30÷2=15，15−9=6 厘米。"},
+ {q:"<em>1 平方米 = （　）平方分米</em>",o:["10","100","1000"],a:1,e:"面积进率是 100。"},
  {q:"一个「正」字代表几人？",o:["4 人","5 人","10 人"],a:1,e:"「正」五笔，一笔一人。"},
  {q:"一年中<b>大月</b>（31 天）有几个？",o:["6 个","7 个"],a:1,e:"1、3、5、7、8、10、12 月，共 7 个。"},
  {q:"<em>2027 年</em> 2 月有多少天？",o:["28 天","29 天"],a:0,e:"2027÷4 有余数 → 平年，2 月 28 天。"},
- {q:"晚上 <em>8 时</em>，24 时计时法是？",o:["8 时","20 时"],a:1,e:"晚上的时刻＋12 → 20 时。"},
- {q:"<em>2 元 6 角</em> 写成小数是？",o:["2.6 元","2.06 元","26 元"],a:0,e:"角在小数点后第一位 → 2.6 元。"},
- {q:"<em>3.5 − 1.24 =</em>",o:["2.26","1.26","2.36"],a:0,e:"把 3.5 补成 3.50，小数点对齐再减 → 2.26。"}
+ {q:"晚上 <em>8 时</em>，24 时计时法是（　）。",o:["8 时","20 时"],a:1,e:"晚上的时刻 ＋12 → 20 时。"},
+ {q:"<em>3.5 − 1.24 = （　）</em>",o:["2.26","1.26","2.36"],a:0,e:"把 3.5 补成 3.50，小数点对齐再减 → 2.26。"}
 ],{okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
   label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
   tail:(r,n)=>r===n?"🏆 满分！这本书你已经通关了":(r>=12?"🎉 很稳！把错题回到对应关卡再玩一遍":(r>=9?"💪 及格啦，再试一轮":"📚 从第一关开始点着玩一遍，比读十遍管用"))});

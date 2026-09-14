@@ -208,25 +208,31 @@ input[type=range]{accent-color:var(--lc,var(--sky));width:100%;max-width:300px}
 .score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
 footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* 每章后面的练习 */
+.quiz.chap{margin-top:18px}
+.quiz.chap h2{background:var(--lc);font-size:clamp(17px,3vw,21px);padding:12px 20px}
+.quiz.chap .qbody{padding:14px 20px}
+.quiz.chap .q{padding:11px 0}
+.quiz.chap .qt{font-size:15.5px}
 </style>
 
 <div class="wrap">
 
 <header class="hero">
-  <div class="eyebrow">人教版 · 2026 年秋在用 · 三年级上册 · 精华版</div>
+  <div class="eyebrow">人教版 2024 审定 · 三年级上册 · 精华版</div>
   <h1>一本书的重点，<span class="hl">全在这一页</span></h1>
-  <p class="lede">目录按你课本的实拍逐条核对过。这一版把每个单元<b>拆成了小节</b>：乘法单元拆成口算、估算、不进位、一次进位、连续进位、中间有 0、末尾有 0、验算<b>八小节</b>；线和角补上了<b>数线段、数角</b>这类必考题。右边全是能点能拖的工具。</p>
+  <p class="lede">目录按你课本的实拍逐条核对过。这一版把每个单元<b>拆成了小节</b>，全书 <b>78 个小节</b>：乘法单元拆成口算、估算、三种难度的笔算、中间有 0、末尾有 0、连续进位、估算应用、检查清单<b>十二小节</b>；线和角补上了<b>数线段、数角、画角、三角尺判断</b>这类必考题。<b>每章讲完紧跟本章练习</b>，全书 <b>99 道题</b>，答完自动讲解错在哪。右边全是能点能拖的工具。</p>
   <div class="chips">
     <a class="chip" href="#u1" style="--c:var(--sky)"><i class="dot"></i>一 观察物体</a>
     <a class="chip" href="#u2" style="--c:var(--orange)"><i class="dot"></i>二 混合运算</a>
     <a class="chip" href="#u3" style="--c:var(--mint)"><i class="dot"></i>三 毫米分米千米</a>
     <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 曹冲称象</a>
-    <a class="chip" href="#u4" style="--c:var(--rose)"><i class="dot"></i>四 乘法（8 小节）</a>
+    <a class="chip" href="#u4" style="--c:var(--rose)"><i class="dot"></i>四 乘法（12 小节）</a>
     <a class="chip sx" href="#s2" style="--c:var(--yellow)"><i class="dot"></i>实践 数字编码</a>
     <a class="chip" href="#u5" style="--c:var(--grape)"><i class="dot"></i>五 线和角</a>
     <a class="chip" href="#u6" style="--c:var(--orange)"><i class="dot"></i>六 分数</a>
     <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>12 个坑</a>
-    <a class="chip" href="#drill" style="--c:var(--rose)"><i class="dot"></i>易错题 21 道</a>
     <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>七 复习与关联</a>
   </div>
 </header>
@@ -258,6 +264,29 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <tr><td><b>球</b></td><td>圆</td><td>圆</td><td>圆</td></tr>
       <tr><td><b>圆柱（立着）</b></td><td>长方形</td><td>长方形</td><td><b>圆</b></td></tr>
       <tr><td><b>正方体</b></td><td>正方形</td><td>正方形</td><td>正方形</td></tr></table>
+      <h4 class="sub"><span class="n">6</span>为什么最多只能看到三个面</h4>
+      <p class="say">站在一个地方看长方体，<b>最多只能同时看到 3 个面</b> —— 前面、上面，再加左面或右面中的一个。剩下的三个面被挡在后头，怎么歪头都看不见。</p>
+      <p class="say">所以课本让你「从前面、从左面、从上面」三个方向分别看，就是把一个立体<b>拆成三张平面图</b>，三张图凑起来才说得清它长什么样。</p>
+      <div class="note"><span class="ic">👀</span><div><strong>想验证很简单：</strong>拿一个纸盒放在桌上，眼睛不动，数一数最多能看清几个面。无论怎么摆，答案都是 <b>3</b>。</div></div>
+
+      <h4 class="sub"><span class="n">7</span>从左面看 和 从右面看</h4>
+      <p class="say">这两个方向看到的<b>格子个数一样，但左右是反的</b> —— 像照镜子。</p>
+      <p class="say">举例：一摞积木左边高右边低。<b>从左面看</b>是「高的在左」；<b>从右面看</b>是「高的在右」。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>考试常这么坑你：</strong>给你「从左面看」的图，问「从右面看」是哪个。<b>把图左右翻过来</b>就行，别去重新数格子。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>在方格纸上画视图的三步</h4>
+      <p class="say">① <b>先数「几列几行」</b> —— 从前面看：几列就是几宽，几行就是几高。</p>
+      <p class="say">② <b>一格一格涂满</b>，不画立体感、不画阴影、不管远近。</p>
+      <p class="say">③ <b>画完对一遍格子数</b>，列数行数都对上才算完。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>一句话记住：</strong>三视图是<b>影子</b>，不是照片。影子只有轮廓，没有深浅。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>反过来考：给视图，摆积木</h4>
+      <p class="say">「从上面看是 3 格一排，从前面看也是 3 格一排，怎么摆？」—— 上面看 3 格说明有 <b>3 摞</b>，前面看只有 1 行说明每摞都是 <b>1 层</b>。答案：一排 3 个，共 <b>3 个</b>。</p>
+      <p class="say">「上面看 3 格，从前面看是下面一行 3 格、上面再多 1 格」—— 3 摞里有一摞是 2 层，其余 1 层，共 <b>4 个</b>。</p>
+      <div class="note"><span class="ic">🧱</span><div><strong>做这类题的顺序：</strong><b>先看「从上面看」定出有几摞</b>，再看「从前面看」定出每摞几层。上面管平面，前面管高矮。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>从一个方向看到的形状，能确定物体的摆法</td><td>×　至少要看两个方向</td></tr><tr><td>从上面看是 3 格，一定用了 3 个小正方体</td><td>×　<b>至少</b> 3 个，可能更多</td></tr><tr><td>球从任何方向看都是圆</td><td>√</td></tr><tr><td>从前面看是正方形，这个物体一定是正方体</td><td>×　也可能是扁长方体</td></tr><tr><td>从左面看和从右面看，格子数一样</td><td>√　但左右相反</td></tr><tr><td>立着的圆柱从上面看是圆</td><td>√　侧面看是长方形</td></tr></table>
       <div class="kj">前面看 <span>宽×高</span>　左面看 <span>厚×高</span>　上面看 <span>宽×厚</span><br>重合的<span>不重复</span>数　一个视图<span>定不了</span>形状</div>
       <div class="note"><span class="ic">🔍</span><div><strong>反过来考：</strong>「从前面看是正方形，它一定是正方体吗？」<b>不一定</b> —— 也可能是又扁又长的长方体，厚度藏在后面看不见。</div></div>
     </div>
@@ -274,6 +303,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <div class="stepnote" id="isoNote"></div>
     </div>
   </div>
+</section>
+
+<section class="quiz chap" id="q_u1" style="--lc:var(--sky)">
+  <h2>📝 一 观察物体 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u1"></div>
 </section>
 
 <!-- 二 混合运算 -->
@@ -301,6 +335,39 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">5</span>两个必错点</h4>
       <p class="say">❌ <b>25 + 3 × 4 = 28 × 4 = 112</b> —— 从左往右硬算。正确：先 3×4=12，再 25+12=<b>37</b>。</p>
       <p class="say">❌ <b>36 − 12 + 8 = 36 − 20 = 16</b> —— 被「凑整」骗了。加减同级<b>必须从左往右</b>：先 36−12=24，再 +8=<b>32</b>。</p>
+      <h4 class="sub"><span class="n">6</span>动笔之前先做一件事：标顺序</h4>
+      <p class="say">拿到算式别急着算，<b>先用笔在要先算的那一步下面画一道横线</b>，或者在上面标①②。标完再算，顺序就不会乱。</p>
+      <p class="say">例：<em>25 ＋ 3 × 4</em> → 在 <b>3 × 4</b> 下面画线，标①；<b>25 ＋ 12</b> 标②。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>这个动作看着多余，但它把错误率砍一半。</strong>混合运算扣分，九成不是不会算，是<b>顺序看错</b>。标一下，眼睛就不会跑。</div></div>
+
+      <h4 class="sub"><span class="n">7</span>带括号的两步题</h4>
+      <p class="say"><b>有括号，先算括号里的。</b>括号就是一张「优先通行证」。</p>
+      <p class="say"><em>(25 ＋ 3) × 4 = 28 × 4 = 112</em>　　<em>72 ÷ (3 × 3) = 72 ÷ 9 = 8</em></p>
+      <p class="say">注意 <em>72 ÷ (3 × 3)</em> 和 <em>72 ÷ 3 × 3</em> 完全不同：前者得 <b>8</b>，后者从左往右得 <b>72</b>。<b>一个括号能把答案差出 9 倍。</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>括号算完就不用再写了：</strong><em>(25＋3)×4 = 28×4 = 112</em>。别写成 <em>(28)×4</em>，括号里只剩一个数时括号自动去掉。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>三步计算怎么排队</h4>
+      <p class="say">三步题的规矩一模一样：<b>先括号 → 再乘除 → 后加减</b>；同级从左往右。</p>
+      <p class="say"><em>100 − 4 × 6 ÷ 3</em>：4×6=24（乘除从左往右）→ 24÷3=8 → 100−8=<b>92</b>。</p>
+      <p class="say"><em>(48 ＋ 12) ÷ 6 × 2</em>：括号 60 → 60÷6=10 → 10×2=<b>20</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>乘和除碰头怎么办？</strong><b>乘除是同一级，从左往右</b>。别以为乘一定比除先算。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>解决问题：先求什么，再求什么</h4>
+      <p class="say">两步应用题的核心就一句：<b>题目直接问的那个量算不出来，就先算它需要的那个量。</b></p>
+      <p class="say">「3 个书架，每个 5 层，每层 20 本，一共多少本？」→ 先求一共几层：3×5=15 层；再求总本数：15×20=<b>300 本</b>。综合算式 <em>3 × 5 × 20</em>。</p>
+      <p class="say">「买 4 支笔用了 12 元，买 7 支要多少元？」→ 先求 1 支多少钱：12÷4=3 元；再求 7 支：3×7=<b>21 元</b>。综合算式 <em>12 ÷ 4 × 7</em>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>这两题有名字：</strong>第一种叫<b>连乘</b>，第二种叫<b>归一问题</b>（先求「一份是多少」）。归一题几乎每次考试都有。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>分步式 ⇄ 综合算式</h4>
+      <p class="say">分步写成两行，综合算式写成一行 —— <b>把第一步的算式，整个塞到第二步里它原来的位置上</b>。</p>
+      <p class="say">分步：<em>12 ÷ 4 = 3</em>，<em>3 × 7 = 21</em>　→　综合：<em>12 ÷ 4 × 7</em></p>
+      <p class="say">分步：<em>25 ＋ 3 = 28</em>，<em>28 × 4 = 112</em>　→　综合：<em>(25 ＋ 3) × 4</em>　←　<b>这里必须加括号</b></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>什么时候必须加括号？</strong>看第一步是<b>加减</b>、第二步是<b>乘除</b> —— 这时不加括号，乘除就抢先算了，<b>必须加</b>。反过来（先乘除后加减）就不用加。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>检查的三个动作</h4>
+      <p class="say">① <b>顺序对不对</b> —— 该先算的先算了吗？</p>
+      <p class="say">② <b>没轮到的抄全了吗</b> —— 脱式每一行，没参与计算的数要<b>原样往下抄</b>，一个都不能丢。</p>
+      <p class="say">③ <b>结果合不合理</b> —— 「每人分到 300 个苹果」这种答案，八成是算错了。</p>
       <div class="kj">有<span>括号</span>先算括号里<br>没括号先<span>乘除</span>后<span>加减</span><br>同一级 → 从<span>左</span>到<span>右</span></div>
       <div class="note"><span class="ic">🧠</span><div><strong>凑整只在纯加法里随便挪。</strong>一旦出现减号，位置就锁死了 —— 这是最反直觉的一条。</div></div>
     </div>
@@ -326,6 +393,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       </div>
     </div>
   </div>
+</section>
+
+<section class="quiz chap" id="q_u2" style="--lc:var(--orange)">
+  <h2>📝 二 混合运算 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u2"></div>
 </section>
 
 <!-- 三 毫米分米千米 -->
@@ -354,6 +426,37 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">5</span>填单位靠常识</h4>
       <p class="say">「一支铅笔长 18 <b>厘米</b>」对，写「18 米」就成了金箍棒。<b>填完念一遍，听着离谱就是错的。</b></p>
+      <h4 class="sub"><span class="n">6</span>1 千米到底有多远</h4>
+      <p class="say"><b>1 千米 = 1000 米</b>。这个数字太抽象，换成能感觉到的：</p>
+      <table class="tb"><tr><th>1 千米 ≈</th><th>说明</th></tr><tr><td>操场跑道 <b>2 圈半</b></td><td>标准 400 米跑道</td></tr><tr><td>走路 <b>15 分钟</b></td><td>小学生大约 4 千米/小时</td></tr><tr><td><b>2000 步</b></td><td>一步约 50 厘米</td></tr><tr><td><b>10 个</b> 100 米</td><td>百米跑 10 趟</td></tr></table>
+      <div class="note"><span class="ic">🚶</span><div><strong>千米也叫「公里」。</strong>路边的绿牌子「北京 120km」，说的就是 120 千米。<b>km 是千米，m 是米，dm 是分米，cm 是厘米，mm 是毫米。</b></div></div>
+
+      <h4 class="sub"><span class="n">7</span>单位换算，三步就够</h4>
+      <p class="say">① <b>看清是「大变小」还是「小变大」</b></p>
+      <p class="say">② <b>找进率</b> —— 毫米↔厘米 是 10，厘米↔分米 是 10，分米↔米 是 10，米↔千米 是 <b>1000</b></p>
+      <p class="say">③ <b>大变小用乘（数变大），小变大用除（数变小）</b></p>
+      <div class="note"><span class="ic">🪜</span><div><strong>记不住乘还是除？想一想：</strong>1 米换成厘米，是 100 厘米还是 0.01 厘米？<b>米大厘米小，一个大单位要换成好多个小单位</b>，所以数字变大 → 用乘。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>隔了两级怎么换</h4>
+      <p class="say"><b>米 → 毫米</b>：米到分米 ×10，分米到厘米 ×10，厘米到毫米 ×10 → 一共 <b>×1000</b>。所以 3 米 = <b>3000 毫米</b>。</p>
+      <p class="say"><b>千米 → 厘米</b>：千米到米 ×1000，米到厘米 ×100 → <b>×100000</b>。1 千米 = <b>100000 厘米</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>别一步跨太大：</strong>5 千米 = 5000 米，不是 500 米。<b>千米和米之间是 1000，不是 100</b> —— 这是全单元第一大错。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>带两个单位的数怎么办</h4>
+      <p class="say">「1 米 30 厘米」这种叫<b>复名数</b>。做题前<b>先化成一个单位</b>。</p>
+      <p class="say">1 米 30 厘米 = <b>130 厘米</b>（1 米换成 100 厘米再加 30）。</p>
+      <p class="say">比大小：<em>1 米 3 厘米</em> 和 <em>130 厘米</em> 谁大？1 米 3 厘米 = <b>103 厘米</b> &lt; 130 厘米。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「1 米 3 厘米」不是「130 厘米」！</strong>3 厘米就是 3 厘米，不能因为后面有个 0 就随手加上。<b>老老实实换算</b>。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>量什么用什么</h4>
+      <table class="tb"><tr><th>量这个</th><th>用这个单位</th><th>工具</th></tr><tr><td>铅笔芯粗细、硬币厚度</td><td><b>毫米</b></td><td>刻度尺（看小格）</td></tr><tr><td>铅笔长、书本宽</td><td><b>厘米</b></td><td>刻度尺</td></tr><tr><td>课桌高、一根粉笔</td><td><b>分米</b></td><td>米尺 / 刻度尺</td></tr><tr><td>教室长、身高</td><td><b>米</b></td><td>卷尺</td></tr><tr><td>两个城市的距离</td><td><b>千米</b></td><td>地图 / 里程表</td></tr></table>
+      <div class="note"><span class="ic">📏</span><div><strong>填单位的土办法：</strong>把每个单位都代进去读一遍，<b>哪个听起来不荒唐就是它</b>。「小明身高 140 毫米」—— 那是一支笔的长度，显然不对。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>常考填空，练一遍</h4>
+      <p class="say"><em>60 毫米 = 6 厘米</em>　　<em>8 分米 = 80 厘米</em>　　<em>4 米 = 40 分米</em>　　<em>3 千米 = 3000 米</em></p>
+      <p class="say"><em>500 厘米 = 5 米</em>　　<em>2000 米 = 2 千米</em>　　<em>70 毫米 = 7 厘米</em>　　<em>9 米 = 900 厘米</em></p>
+      <p class="say"><em>5 分米 ＋ 30 厘米 = 80 厘米</em>（先把 5 分米换成 50 厘米）</p>
+      <p class="say"><em>1 千米 − 400 米 = 600 米</em>（先把 1 千米换成 1000 米）</p>
       <div class="kj">1 千米 = <span>1000</span> 米　1 米 = <span>10</span> 分米<br>1 分米 = <span>10</span> 厘米　1 厘米 = <span>10</span> 毫米<br>断尺：<span>右端 − 左端</span></div>
     </div>
     <div class="play">
@@ -391,6 +494,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u3" style="--lc:var(--mint)">
+  <h2>📝 三 毫米、分米和千米 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u3"></div>
+</section>
+
 <!-- 实践 曹冲称象 -->
 <section class="lv sx" id="s1" style="--lc:var(--yellow)">
   <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">曹冲称象的故事</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">四步动画</span></div>
@@ -409,6 +517,15 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">4</span>生活中的等量替换</h4>
       <p class="say">天平两边平衡 → 两边一样重；1 张 10 元 = 2 张 5 元；用小杯子量大桶水；把「求 3 个 25」换成「求 25 的 3 倍」。<b>本质都是「换一个等价的说法」。</b></p>
+      <h4 class="sub"><span class="n">5</span>用天平把「等量替换」看明白</h4>
+      <p class="say">等量替换的规矩只有一条：<b>天平两边一样重，就能互相换。</b></p>
+      <p class="say">左边放 1 个西瓜，右边放 4 个苹果，天平平了 → <b>1 个西瓜 = 4 个苹果</b>。以后看到 1 个西瓜，就可以换成 4 个苹果，反过来也行。</p>
+      <div class="note"><span class="ic">⚖️</span><div><strong>换两次要用乘：</strong>1 个西瓜 = 4 个苹果，1 个苹果 = 3 个李子 → 1 个西瓜 = 4 × 3 = <b>12 个李子</b>。<b>换几次乘几次，绝不是加。</b></div></div>
+
+      <h4 class="sub"><span class="n">6</span>自己设计一个称重方案</h4>
+      <p class="say">要称一头牛，只有一台最大 100 千克的秤，怎么办？</p>
+      <p class="say">① 把牛牵上船，<b>在水面位置刻一道线</b>；② 把牛牵下来，往船里搬石头，<b>搬到水面刚好到那道线</b>；③ 石头分批称，<b>每批不超过 100 千克</b>；④ 把每批的重量<b>加起来</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>曹冲的聪明在哪？</strong>他没有「变出一台大秤」，而是<b>把称不了的东西，换成了能称的东西</b>。这种「换一个能做的去做」的思路，数学里到处都是。</div></div>
       <div class="kj">水位一样 → 重量<span>一样</span><br>换两次用 <span>×</span>，不是 ＋<br>称不了的 → 换成<span>能称</span>的</div>
     </div>
     <div class="play">
@@ -427,6 +544,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       </div>
     </div>
   </div>
+</section>
+
+<section class="quiz chap" id="q_s1" style="--lc:var(--yellow)">
+  <h2>📝 实践 曹冲称象 · 本章练习（6 题）</h2>
+  <div class="qbody" data-bank="s1"></div>
 </section>
 
 <!-- 四 多位数乘一位数 -->
@@ -461,6 +583,26 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">8</span>解决问题的两种问法</h4>
       <p class="say">「每盒 12 个，5 盒<b>一共</b>多少个？」→ 12×5<br>「小明有 4 支，小红是他的 <b>3 倍</b>，小红几支？」→ 4×3</p>
+      <h4 class="sub"><span class="n">9</span>连续进位，怎么才不出错</h4>
+      <p class="say"><em>378 × 6</em> 这种每一位都要进位的题，是本单元最容易崩的地方。<b>一位一位来，进位写小字。</b></p>
+      <p class="say">个位：8×6=48 → 写 <b>8</b>，进 <b>4</b>；十位：7×6=42，加进来的 4 得 46 → 写 <b>6</b>，进 <b>4</b>；百位：3×6=18，加 4 得 22 → 写 <b>22</b>。结果 <b>2268</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>三个动作，缺一个就错：</strong>① 进位数<b>写在前一位的上面</b>（写小一点）；② <b>用完立刻划掉</b>，防止加两次；③ 算完每一位，<b>先抬头看有没有进位没加</b>。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>估算在解决问题里怎么用</h4>
+      <p class="say">估算不是「随便算算」，它是用来<b>下判断</b>的，而且有方向。</p>
+      <p class="say"><b>问「够不够」→ 往大估</b>：带 200 元买 4 件 48 元的衣服。48 看成 50，4×50=200，实际比 200 少 → <b>够</b>。</p>
+      <p class="say"><b>问「最多能买几个」→ 往小估</b>：100 元买 19 元一本的书。19 看成 20，100÷20=5 → 最多买 <b>5 本</b>（往大估会买超）。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>一句话：</strong><b>怕钱不够就把价钱估高，怕买多了就把价钱估低。</b>估错方向，结论就反了。</div></div>
+
+      <h4 class="sub"><span class="n">11</span>两步应用题：连乘、乘加、乘减</h4>
+      <p class="say"><b>连乘</b>：「4 箱牛奶，每箱 6 盒，每盒 3 元，一共多少钱？」→ 先算共几盒 4×6=24，再算钱 24×3=<b>72 元</b>。综合式 <em>4 × 6 × 3</em>。</p>
+      <p class="say"><b>乘加</b>：「买 3 个足球，每个 58 元，又买 1 个篮球 90 元，一共多少？」→ <em>58 × 3 ＋ 90 = 174 ＋ 90 = 264 元</em>。</p>
+      <p class="say"><b>乘减</b>：「带 300 元，买 4 个 65 元的书包，还剩多少？」→ <em>300 − 65 × 4 = 300 − 260 = 40 元</em>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>乘减题千万别写成 <em>(300 − 65) × 4</em>。</strong>只买了 4 个书包，不是买了 4 次「300 减 65」。<b>先算花掉多少，再从总钱里减。</b></div></div>
+
+      <h4 class="sub"><span class="n">12</span>笔算完整检查清单</h4>
+      <table class="tb"><tr><th>查什么</th><th>怎么查</th></tr><tr><td>数位对齐了吗</td><td><b>一位数要写在个位下面</b>，不能对着百位</td></tr><tr><td>每一位都乘了吗</td><td>中间有 0 也要乘，<b>0 × 几 = 0，照样写 0</b></td></tr><tr><td>进位加了吗 / 加两次了吗</td><td>抬头看小字，<b>用完就划掉</b></td></tr><tr><td>末尾的 0 补回来了吗</td><td><b>240 × 3</b>：先算 24×3=72，<b>再在后面添 1 个 0</b> → 720</td></tr><tr><td>位数合不合理</td><td>三位数 × 一位数，积是 <b>三位或四位</b>；算出两位数一定错</td></tr></table>
+      <div class="note"><span class="ic">✅</span><div><strong>最快的验算法：</strong><b>把积除以那个一位数，看能不能回到原来的三位数。</b>378×6=2268，验算 2268÷6=378 ✓。</div></div>
       <div class="kj">用<span>一位数</span>去乘每一位<br>满十<span>进一</span>，用完<span>划掉</span><br>中间的 0 也要算，<span>不能空</span></div>
       <div class="note warn"><span class="ic">⚠️</span><div><strong>三大丢分点：</strong>① 进位的 1 忘了加；② 进位加了两次（没划掉）；③ 中间的 0 跳过没写。</div></div>
     </div>
@@ -498,6 +640,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u4" style="--lc:var(--rose)">
+  <h2>📝 四 多位数乘一位数 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u4"></div>
+</section>
+
 <!-- 实践 数字编码 -->
 <section class="lv sx" id="s2" style="--lc:var(--yellow)">
   <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">数字编码</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">造一个学号</span></div>
@@ -516,6 +663,15 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">4</span>两个真实的编码</h4>
       <p class="say"><b>邮政编码 6 位：</b>前 2 位＝省，第 3 位＝邮区，第 4 位＝县市，后 2 位＝投递局。邮递员看号就知道往哪送。</p>
       <p class="say"><b>身份证 18 位：</b>前 6 位＝地址，中间 8 位＝出生年月日，接着 3 位＝顺序号（<b>倒数第 4 位奇数表示男、偶数表示女</b>），最后 1 位＝校验码。</p>
+      <h4 class="sub"><span class="n">5</span>身份证号是怎么读的</h4>
+      <p class="say">身份证号一共 18 位，<b>每一段都有意思</b>：前 6 位是地区，接着 8 位是出生年月日，再 3 位是顺序号（<b>倒数第 2 位单数表示男、双数表示女</b>），最后 1 位是校验码。</p>
+      <p class="say">比如 <b>110101 20160318 001 X</b>：北京市东城区 / 2016 年 3 月 18 日出生 / 顺序号 001（单数，男）/ 校验位 X。</p>
+      <div class="note warn"><span class="ic">🔒</span><div><strong>这里必须提醒一句：</strong>上面的号码是<b>编出来举例用的，不是真的</b>。<b>自己和家人的身份证号、家庭住址、电话号码，绝对不要发到网上、不要告诉陌生人</b>。编码知识是用来理解规则的，不是用来分享私人信息的。</div></div>
+
+      <h4 class="sub"><span class="n">6</span>自己设计一个编码</h4>
+      <p class="say">给学校图书馆的书编号，怎么设计？先想清楚<b>要区分哪几件事</b>，每件事分一段。</p>
+      <p class="say">「<b>类别（2 位）＋ 书架号（2 位）＋ 顺序号（3 位）</b>」→ <b>0305012</b>：03 类（科普）、05 号书架、第 012 本。</p>
+      <div class="note"><span class="ic">🧩</span><div><strong>检验你的设计好不好，问两句：</strong>① <b>会不会两本书编到同一个号？</b>（唯一）② <b>拿到号码能不能立刻找到书？</b>（能解读）两句都能过，就是好编码。</div></div>
       <div class="kj">编码 = 分<span>段</span> + 每段有<span>含义</span><br>好处：不<span>重复</span>，好<span>查找</span></div>
       <div class="note warn"><span class="ic">🔒</span><div><strong>安全提醒：</strong>身份证号、家庭住址、电话<b>不能随便告诉别人</b>，也别发到网上。知道规律就好，不用去背谁的号。</div></div>
     </div>
@@ -545,6 +701,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_s2" style="--lc:var(--yellow)">
+  <h2>📝 实践 数字编码 · 本章练习（6 题）</h2>
+  <div class="qbody" data-bank="s2"></div>
+</section>
+
 <!-- 五 线和角 -->
 <section class="lv" id="u5" style="--lc:var(--grape)">
   <div class="lv-head"><div class="lv-badge">五</div><h2>线和角</h2><span class="tag">拖滑块 + 数角</span></div>
@@ -570,6 +731,36 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
       <h4 class="sub"><span class="n">5</span>数角、数线段（必考）</h4>
       <p class="say">一条直线上有 <b>n 个点</b>，能数出多少条线段？从一点引出 <b>n 条射线</b>，能数出多少个角？<br><b>两个问题同一个算法</b>：从一端开始，一个一个往后配对再相加。</p>
       <p class="say">3 条射线 → 1+2 = <b>3</b> 个角<br>4 条射线 → 1+2+3 = <b>6</b> 个角<br>5 条射线 → 1+2+3+4 = <b>10</b> 个角</p>
+      <h4 class="sub"><span class="n">6</span>三条线的画法和读法</h4>
+      <table class="tb"><tr><th>叫什么</th><th>有几个端点</th><th>能不能量长</th><th>怎么读</th></tr><tr><td><b>线段</b></td><td>2 个</td><td><b>能</b></td><td>线段 AB</td></tr><tr><td><b>射线</b></td><td>1 个</td><td>不能</td><td>射线 OA（<b>端点写前面</b>）</td></tr><tr><td><b>直线</b></td><td>0 个</td><td>不能</td><td>直线 AB 或 直线 l</td></tr></table>
+      <p class="say">画的时候：线段两头点上点；射线一头点上点、另一头画出格；直线两头都画出格。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>过一点能画多少条直线？<b>无数条</b>。</strong>过<b>两</b>点只能画 <b>1</b> 条直线 —— 这就是「两点确定一条直线」，木匠钉木条要钉两个钉子，道理一样。</div></div>
+
+      <h4 class="sub"><span class="n">7</span>角的大小到底跟什么有关</h4>
+      <p class="say">做个实验：把一个角的两条边<b>用剪刀剪短一半</b>，角变小了吗？<b>没有。</b></p>
+      <p class="say"><b>角的大小只看两条边张开的程度</b>，跟边画多长一点关系都没有。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是本单元最爱考的坑：</strong>「甲角的边比乙角的边长，所以甲角大」—— <b>错</b>。要比角，把顶点和一条边<b>对齐叠在一起</b>，看另一条边谁在外面。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>用三角尺上的直角去判断</h4>
+      <p class="say">三角尺上有一个现成的<b>直角</b>，它就是随身量角器。</p>
+      <p class="say">把三角尺的直角<b>顶点对准角的顶点，一条直角边对准角的一条边</b>，然后看角的另一条边：</p>
+      <p class="say"><b>正好重合 → 直角</b>；<b>在直角里面 → 锐角</b>；<b>在直角外面 → 钝角</b>。</p>
+      <div class="note"><span class="ic">📐</span><div><strong>记一组标准角：</strong>直角 = <b>90°</b>，平角 = <b>180°</b>（一条直线），周角 = <b>360°</b>。锐角比直角小，钝角比直角大、比平角小。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>画一个角</h4>
+      <p class="say">① 先画一个<b>点</b>当顶点；② 从这点画一条<b>射线</b>；③ 从同一点再画一条射线，两条射线张开就成了角。</p>
+      <p class="say">要画直角，就用三角尺的直角去描；要标记直角，在角上画一个<b>小方块</b>。</p>
+      <div class="note"><span class="ic">🔺</span><div><strong>一个三角形里最多有几个直角？<b>1 个。</b></strong>两个直角就已经 180° 了，第三条边合不上。<b>钝角也最多 1 个。</b></div></div>
+
+      <h4 class="sub"><span class="n">10</span>数角、数线段的公式</h4>
+      <p class="say">一条线段上，除两个端点外<b>再点 n 个点</b>，线段总数 = <b>1＋2＋3＋…＋(n＋1)</b>。</p>
+      <p class="say">从一个顶点引出 n 条射线，角的个数 = <b>1＋2＋…＋(n−1)</b>。</p>
+      <table class="tb"><tr><th>射线条数</th><th>角的个数</th><th>算式</th></tr><tr><td>2 条</td><td>1</td><td>1</td></tr><tr><td>3 条</td><td>3</td><td>1＋2</td></tr><tr><td>4 条</td><td>6</td><td>1＋2＋3</td></tr><tr><td>5 条</td><td>10</td><td>1＋2＋3＋4</td></tr></table>
+      <div class="note"><span class="ic">🔢</span><div><strong>为什么这么算？</strong><b>按顺序数</b>：先数只含 1 个小角的，再数含 2 个的，再数含 3 个的……加起来就是全部。<b>顺着数不重不漏，乱着数一定漏。</b></div></div>
+
+      <h4 class="sub"><span class="n">11</span>生活里的角</h4>
+      <p class="say">剪刀张开的口、钟表两根针之间、扇子打开的样子、折叠椅的支架 —— 都是角，而且都是<b>能变大变小</b>的角。</p>
+      <p class="say">钟面上 <b>12 点</b>两针重合，夹角 <b>0°</b>；<b>3 点</b>整是 <b>直角</b>；<b>6 点</b>整是 <b>平角</b>。钟面上每个大格是 <b>30°</b>。</p>
       <div class="kj">线段 <span>2</span> 端点　射线 <span>1</span> 个　直线 <span>0</span> 个<br>角只看<span>张口</span>，与边长<span>无关</span><br>数角：1+2+3+… 加上去</div>
       <div class="note"><span class="ic">✏️</span><div><strong>数的时候别乱跳：</strong>先数<b>单个</b>的，再数<b>两个合起来</b>的，再数<b>三个合起来</b>的 —— 按顺序来才不会漏。</div></div>
     </div>
@@ -607,6 +798,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u5" style="--lc:var(--grape)">
+  <h2>📝 五 线和角 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u5"></div>
+</section>
+
 <!-- 六 分数 -->
 <section class="lv" id="u6" style="--lc:var(--orange)">
   <div class="lv-head"><div class="lv-badge">六</div><h2>分数的初步认识</h2><span class="tag">披萨 + 加减器</span></div>
@@ -632,6 +828,31 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
 
       <h4 class="sub"><span class="n">6</span>求一个数的几分之一</h4>
       <p class="say">「12 个苹果的 1/3 是几个？」→ 把 12 <b>平均分成 3 份</b>，取 1 份 → 12 ÷ 3 = <b>4 个</b>。<br><b>求几分之一，就是除以分母。</b></p>
+      <h4 class="sub"><span class="n">7</span>分数单位是什么</h4>
+      <p class="say">把一个东西平均分成几份，<b>其中的 1 份</b>就叫它的<b>分数单位</b>。</p>
+      <p class="say"><b>3/4</b> 的分数单位是 <b>1/4</b>，它里面有 <b>3 个</b> 1/4。<b>5/8</b> 的分数单位是 <b>1/8</b>，里面有 <b>5 个</b> 1/8。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>一句话看穿分数：</strong><b>分母告诉你「一份有多大」，分子告诉你「取了几份」。</b>所有关于分数的题，都能回到这两句话。</div></div>
+
+      <h4 class="sub"><span class="n">8</span>同分子怎么比大小</h4>
+      <p class="say">分母相同看分子 —— <b>分子大的大</b>，这个好理解：<b>3/7 &gt; 2/7</b>，3 份比 2 份多。</p>
+      <p class="say">分子相同看分母 —— <b>分母小的反而大</b>：<b>1/3 &gt; 1/5</b>。同一块饼，分给 3 个人和分给 5 个人，哪种每人拿得多？当然是 3 个人。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是分数的第一大坑：</strong><b>分母越大，每一份越小。</b>1/100 比 1/2 小得多。别被「100 比 2 大」骗了。</div></div>
+
+      <h4 class="sub"><span class="n">9</span>和 1 比，谁大谁小</h4>
+      <p class="say"><b>分子和分母一样大，这个分数就等于 1</b>：<em>5/5 = 1</em>，<em>8/8 = 1</em>。</p>
+      <p class="say"><b>分子比分母小，分数就小于 1</b>：<em>3/4 &lt; 1</em>。三年级见到的分数基本都是这种。</p>
+      <p class="say">所以 <em>1 − 3/8</em> 怎么算？把 1 看成 <b>8/8</b>，<em>8/8 − 3/8 = 5/8</em>。</p>
+      <div class="note"><span class="ic">🍕</span><div><strong>口诀：</strong><b>1 就是「满分母」</b> —— 要跟谁减，就把 1 变成那个分母的形式。</div></div>
+
+      <h4 class="sub"><span class="n">10</span>求一个数的几分之几</h4>
+      <p class="say">「12 个苹果的 <b>1/3</b> 是多少？」→ <b>平均分成 3 份，取 1 份</b> → 12 ÷ 3 = <b>4 个</b>。</p>
+      <p class="say">「12 个苹果的 <b>2/3</b> 是多少？」→ 先求 1 份 12÷3=4，再取 2 份 4×2 = <b>8 个</b>。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>两步走，永远不会错：</strong><b>① 除以分母（先求一份是多少）② 乘分子（再看要几份）</b></div></div>
+
+      <h4 class="sub"><span class="n">11</span>分数在生活里</h4>
+      <p class="say">半小时 = <b>1/2</b> 小时　15 分钟 = <b>1/4</b> 小时　一刻钟也是 <b>1/4</b> 小时</p>
+      <p class="say">一张饼吃了一半 = <b>1/2</b>；巧克力掰成 8 小块，吃 3 块 = <b>3/8</b>；班里 40 人有 20 个女生，女生占 <b>1/2</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>最后再强调一遍那两个字：</strong><b>必须平均分</b>。切得大小不一，取走一块<b>不能</b>叫 1/4，只能说「其中一块」。这一条每次考试都有一道题。</div></div>
       <div class="kj">分母＝<span>切</span>几份　分子＝<span>拿</span>几份<br>同分母加减：<span>分母不动</span><br>1 = <span>几分之几</span>（分子分母相同）</div>
     </div>
     <div class="play">
@@ -661,6 +882,11 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
+<section class="quiz chap" id="q_u6" style="--lc:var(--orange)">
+  <h2>📝 六 分数的初步认识 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u6"></div>
+</section>
+
 <section class="pits" id="pits">
   <h2>⚠️ 上册最爱扣分的 12 个坑</h2>
   <div class="pitlist">
@@ -679,18 +905,13 @@ footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-h
   </div>
 </section>
 
-<section class="quiz drill" id="drill">
-  <h2>🕳️ 易错题特训（21 道 · 每章 3 题）</h2>
-  <div class="qbody" id="dbody"></div>
-</section>
-
 <section class="quiz" id="quiz">
   <h2>🏆 七 复习与关联 —— 期末大挑战（15 题）</h2>
   <div class="qbody" id="qbody"></div>
 </section>
 
 <footer>
-  单元与页码按人教版《数学·三年级上册》课本目录核对 · 2026 年秋季在用版本<br>
+  单元与页码按人教版《数学·三年级上册》（2024 年审定）课本目录核对<br>
   一 观察物体(1) / 二 混合运算(6) / 三 毫米、分米和千米(20) / 曹冲称象的故事(31) /<br>
   四 多位数乘一位数(39) / 数字编码(57) / 五 线和角(61) / 六 分数的初步认识(73) / 七 复习与关联(92)
 </footer>
@@ -1017,22 +1238,22 @@ const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAt
   }
   function mvRender(){
     const st=steps(),n=String(ma).length,cols=Math.max(n,String(ma*mb).length);
-    const gcols=cols+1, U=gcols;           // 第 1 列留给 × 号，最右列 U 是个位
     const g=$("#mvVert");g.innerHTML="";
-    g.style.gridTemplateColumns="repeat("+gcols+", 1.1em)";
+    g.style.gridTemplateColumns="repeat("+(cols+1)+", 1.1em)";
     const put=(t,c,col,row)=>{const s=el("span",c||"");s.textContent=t;s.style.gridColumn=col;s.style.gridRow=row;g.appendChild(s);};
     st.forEach(s2=>{
       if(s2.last||!s2.carryOut)return;
-      if(ms!==s2.i+1)return;
-      put(s2.carryOut,"car",U-s2.i-1,1);
+      if(ms>s2.i+1)return;
+      if(ms>s2.i)put(s2.carryOut,"car",cols+1-s2.i-1,1);
     });
-    String(ma).split("").forEach((d,i)=>put(d,"",U-(n-1-i),2));
-    put("×","",1,3);
-    put(mb,"",U,3);
-    const line=el("div");line.style.gridColumn="1 / -1";line.style.gridRow="4";
+    String(ma).split("").forEach((d,i)=>put(d,"",cols+1-(n-i),2));
+    put("×","",cols+1-n-0,3);
+    put(mb,"",cols+1,3);
+    const line=el("div");line.style.gridColumn="2 / span "+cols;line.style.gridRow="4";
     line.style.height="3px";line.style.background="var(--ink)";line.style.alignSelf="start";g.appendChild(line);
+    const res=String(ma*mb);
     st.forEach(s2=>{
-      const col=U-s2.i;
+      const col=cols+1-s2.i;
       if(ms>s2.i)put(s2.write,ms===s2.i+1?"hot":"",col,5);
       else put("?","hidden",col,5);
     });
@@ -1257,75 +1478,132 @@ const U={u1:["一 观察物体","var(--sky)"],u2:["二 混合运算","var(--oran
  s1:["实践 曹冲称象","var(--yellow)"],u4:["四 乘法","var(--rose)"],s2:["实践 数字编码","var(--yellow)"],
  u5:["五 线和角","var(--grape)"],u6:["六 分数","var(--orange)"]};
 
-buildQuiz("#dbody",[
- {u:U.u1,q:"用小正方体搭一个图形，<b>从上面看</b>是一排 3 个正方形，<b>至少</b>用几个？",o:["3 个","6 个","无法确定"],a:0,
-  trap:"把「至少」当成「一定」。上面看到 3 格说明有 3 摞，每摞<b>至少</b> 1 个 → 至少 3 个；但实际可能是 4 个、5 个，<b>上面看不出高矮</b>。"},
- {u:U.u1,q:"一个物体<b>从前面看</b>是正方形，它一定是正方体吗？",o:["一定是","不一定"],a:1,
-  trap:"用一个视图下结论。也可能是<b>又扁又长的长方体</b>，厚度藏在后面看不见。<b>至少看两个方向。</b>"},
- {u:U.u1,q:"从<b>上面</b>看一个立着的圆柱，看到的是？",o:["长方形","圆","正方形"],a:1,
-  trap:"想成了从侧面看。圆柱<b>侧面看是长方形，上面看是圆</b>。球才是哪个方向看都是圆。"},
- {u:U.u2,q:"计算 <em>42 − 18 ÷ 6</em>",o:["4","39","36"],a:1,
-  trap:"从左往右算成 (42−18)÷6=4。<b>没括号先乘除后加减</b>：18÷6=3，42−3=<b>39</b>。"},
- {u:U.u2,q:"下面脱式对吗？<em>36 − 12 + 8 = 36 − 20 = 16</em>",o:["对","错，应该是 32"],a:1,
-  trap:"看到 12 和 8 能凑 20 就先加。<b>加减同级必须从左往右</b>：36−12=24，24+8=<b>32</b>。凑整只在<b>纯加法</b>里能随便挪。"},
- {u:U.u2,q:"「先把 25 和 3 加起来，再乘 4」，算式怎么写？",o:["25 + 3 × 4","(25 + 3) × 4"],a:1,
-  trap:"不加括号。不加括号时乘法会先算，意思就变了：25+3×4=<b>37</b>，(25+3)×4=<b>112</b>。<b>括号就是用来改顺序的。</b>"},
- {u:U.u3,q:"一根小棒左端对着尺子的 <em>3</em>，右端对着 <em>11</em>，它有多长？",o:["11 厘米","8 厘米","14 厘米"],a:1,
-  trap:"直接读右端的数。这叫<b>断尺读数</b>，要用 <b>右端 − 左端</b>：11−3 = <b>8 厘米</b>。只有左端对准 0 时才能直接读。"},
- {u:U.u3,q:"<em>5 分米 + 30 厘米 = （　）厘米</em>",o:["35 厘米","80 厘米"],a:1,
-  trap:"单位不同直接相加。<b>先统一</b>：5 分米 = 50 厘米，50+30 = <b>80 厘米</b>。"},
- {u:U.u3,q:"<em>1 千米 = （　）米</em>",o:["100 米","1000 米","10 米"],a:1,
-  trap:"套用了「相邻单位×10」。<b>千米到米是特例，跨一大步 ×1000</b>；其余相邻的才是 ×10。"},
- {u:U.s1,q:"曹冲称象的关键，是让船两次下沉到 ______",o:["同一条水位线","最深的地方"],a:0,
-  trap:"只记住了「用石头代替大象」，忘了为什么能代替。<b>水位相同 → 重量相同</b>，这才是整个办法的机关。"},
- {u:U.s1,q:"1 头牛 = 3 只羊，1 只羊 = 4 只兔，1 头牛 = 几只兔？",o:["7 只","12 只"],a:1,
-  trap:"把 3 和 4 加起来。这是<b>换两次</b>：牛→3 只羊，每只羊再→4 只兔，3 × 4 = <b>12 只</b>。等量替换是一层层换下去，用<b>乘</b>。"},
- {u:U.s1,q:"下面哪个<b>不是</b>等量替换的例子？",o:["1 张 10 元换 2 张 5 元","用天平比出谁更重","把 3 个 25 看成 25 的 3 倍"],a:1,
-  trap:"等量替换的前提是<b>两边相等</b>。天平比谁重是在<b>找不相等</b>，不是替换。"},
- {u:U.u4,q:"计算 <em>305 × 4</em>",o:["1220","124","1230"],a:0,
-  trap:"十位是 0 就跳过。5×4=20 写 0 进 2；<b>0×4=0，还要加上进位的 2，写 2</b>；3×4=12 → <b>1220</b>。这一位不能空。"},
- {u:U.u4,q:"计算 <em>89 × 7</em>",o:["563","623","6356"],a:1,
-  trap:"连续进位时漏加。9×7=63 写 3 进 6；8×7=56，<b>再加进位的 6 = 62</b> → <b>623</b>。答 563 就是漏了那个 6。"},
- {u:U.u4,q:"<em>198 × 5</em> 大约是多少？",o:["1000","500","2000"],a:0,
-  trap:"硬算或者估歪。把 198 看成 <b>200</b>，200×5 = <b>1000</b>。估算是用来<b>检查数量级</b>的，算出 300 就知道错了。"},
- {u:U.s2,q:"学号规则「1 位年级 + 2 位班级 + 2 位座号」，<em>40213</em> 表示什么？",o:["4 年级 2 班 13 号","4 年级 21 班 3 号"],a:0,
-  trap:"不按位数分段乱拆。<b>先数好每段几位</b>：4 | 02 | 13。班级「02」前面的 0 是凑位数用的，读作 2 班。"},
- {u:U.s2,q:"身份证号里，<b>出生年月日</b>占几位？",o:["6 位","8 位","18 位"],a:1,
-  trap:"和前面的地址码（6 位）混了。顺序是：地址 6 位 + <b>出生日期 8 位</b>（如 20170315）+ 顺序码 3 位 + 校验码 1 位。"},
- {u:U.s2,q:"好的编码必须满足哪两条？",o:["不重复 + 有规律","越长越好 + 好背"],a:0,
-  trap:"以为编码是随便编的。<b>不重复</b>才能一人一个，<b>有规律</b>才能一看就知道是谁。"},
- {u:U.u5,q:"下面哪句话是<b>对</b>的？",o:["直线比射线长","射线比线段长","直线和射线都量不出长度，没法比"],a:2,
-  trap:"以为「无限长」也能比长短。直线两头无限、射线一头无限，<b>根本量不出来</b>。只有<b>线段</b>能量、能比。"},
- {u:U.u5,q:"用<b>放大镜</b>看一个角，角会变大吗？",o:["会变大","不会变"],a:1,
-  trap:"看到「变大了」就以为角变大。放大镜只是把<b>边看起来变长</b>，<b>张口一点没变</b>。<b>角的大小只看张口。</b>"},
- {u:U.u5,q:"从一个点引出 <em>4 条射线</em>，一共能数出几个角？",o:["3 个","6 个","4 个"],a:1,
-  trap:"只数了相邻的 3 个。要把<b>隔开的也算上</b>：1+2+3 = <b>6 个</b>。同理直线上 4 个点有 6 条线段。<b>按顺序数，先单个再两个合起来。</b>"},
- {u:U.u6,q:"把一个饼分成 4 份，每份一定是它的 <em>1/4</em> 吗？",o:["一定是","不一定"],a:1,
-  trap:"看到「分成 4 份」就写 1/4。题目<b>没说平均分</b>！切得有大有小就不能叫分数。<b>看到分数先问：平均吗？</b>"},
- {u:U.u6,q:"一个西瓜吃了 <em>3/8</em>，还剩几分之几？",o:["3/8","5/8","5/3"],a:1,
-  trap:"忘了「整个是 1」。整个 = <b>8/8</b>，8/8 − 3/8 = <b>5/8</b>。答 5/3 的人是<b>把分母也减了</b> —— 分母永远不动。"},
- {u:U.u6,q:"<em>12 个苹果的 1/3</em> 是几个？",o:["3 个","4 个","36 个"],a:1,
-  trap:"看到 1/3 不知道该乘还是该除。<b>求几分之一就是除以分母</b>：把 12 平均分成 3 份，12÷3 = <b>4 个</b>。"}
-],{okText:"✅ <b>躲过去了！</b>",noText:"❌ 掉坑里了。",
-  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　躲过 <span class="num">'+r+'</span> 个坑',
-  tail:(r,n)=>r===n?"🛡️ 一个坑都没踩，太稳了":(r>=Math.ceil(n*0.8)?"👍 大部分躲过了，把踩到的再读一遍":(r>=Math.ceil(n*0.55)?"💪 过半了，错的都是必考点":"📚 踩坑不丢人 —— 「坑在哪」才是重点"))});
+var BANK={
+ u1: [
+ {q:"用小正方体搭一个图形，<b>从上面看</b>是一排 3 个正方形，<b>至少</b>用几个？",o:["3 个","6 个","无法确定"],a:0,e:"上面看到 3 格说明有 3 摞，每摞<b>至少</b> 1 个 → 至少 3 个。但实际可能是 4 个、5 个 —— <b>上面看不出高矮</b>。别把「至少」当成「一定」。"},
+ {q:"一个物体<b>从前面看</b>是正方形，它一定是正方体吗？",o:["一定是","不一定"],a:1,e:"也可能是<b>又扁又长的长方体</b>，厚度藏在后面看不见。<b>一个视图定不了形状，至少要看两个方向。</b>"},
+ {q:"从<b>上面</b>看一个立着的圆柱，看到的是（　）。",o:["长方形","圆","正方形"],a:1,e:"圆柱<b>侧面看是长方形，上面看是圆</b>。球才是哪个方向看都是圆。"},
+ {q:"站在一个位置看一个长方体，最多能同时看到几个面？",o:["3 个","4 个","6 个"],a:0,e:"前面、上面，再加左面或右面中的一个 —— 最多 <b>3 个</b>，其余三个面被挡住了。"},
+ {q:"从前面看，看到的是物体的（　）。",o:["宽和高","厚和高","宽和厚"],a:0,e:"前面看 <b>宽×高</b>，左面看 <b>厚×高</b>，上面看 <b>宽×厚</b>。这三句要背下来。"},
+ {q:"<b>从左面看</b>和<b>从右面看</b>，下面说法对的是（　）。",o:["格子数一样，左右相反","格子数不一样","完全相同"],a:0,e:"像照镜子：<b>格子个数一样，但左右翻过来了</b>。给左视图问右视图，直接左右翻，不用重新数。"},
+ {q:"从上面看一堆积木，<b>一摞堆了 3 层</b>，上面看是几格？",o:["1 格","3 格"],a:0,e:"从上面看<b>不管堆多高，一摞只算一格</b>。重合的不重复数。"},
+ {q:"在方格纸上画视图，下面做法正确的是（　）。",o:["只画轮廓，一格一格涂满","要画出立体感和阴影","要把远的画小一点"],a:0,e:"三视图是<b>影子</b>，不是照片。只有轮廓，没有远近深浅。"},
+ {q:"「从上面看是 3 格一排，从前面看也是 3 格一排」，一共用了几个小正方体？",o:["3 个","4 个","6 个"],a:0,e:"上面看 3 格 → 3 摞；前面看只有 1 行 → 每摞 1 层。3×1 = <b>3 个</b>。<b>上面定摞数，前面定层数。</b>"},
+ {q:"下面哪句话是<b>错</b>的？",o:["从一个方向就能确定摆法","球从任何方向看都是圆","正方体三个方向看都是正方形"],a:0,e:"第一句错 —— 同一个视图能对应好几种摆法，<b>至少要看两个方向</b>。"}
+],
+ u2: [
+ {q:"计算 <em>42 − 18 ÷ 6</em>",o:["4","39","36"],a:1,e:"没括号<b>先乘除后加减</b>：18÷6=3，42−3=<b>39</b>。算成 4 的人是从左往右硬算成 (42−18)÷6。"},
+ {q:"下面脱式对吗？<em>36 − 12 ＋ 8 = 36 − 20 = 16</em>",o:["对","错，应该是 32"],a:1,e:"<b>加减同级必须从左往右</b>：36−12=24，24+8=<b>32</b>。凑整只在<b>纯加法</b>里能随便挪。"},
+ {q:"「先把 25 和 3 加起来，再乘 4」，算式怎么写？",o:["25 ＋ 3 × 4","(25 ＋ 3) × 4"],a:1,e:"不加括号时乘法抢先算，意思就变了：25+3×4=<b>37</b>，(25+3)×4=<b>112</b>。<b>括号就是用来改顺序的。</b>"},
+ {q:"计算 <em>100 − 4 × 6 ÷ 3</em>",o:["92","192","96"],a:0,e:"乘除同级从左往右：4×6=24，24÷3=8，最后 100−8=<b>92</b>。"},
+ {q:"计算 <em>(48 ＋ 12) ÷ 6 × 2</em>",o:["20","5","1"],a:0,e:"先括号 60，再 60÷6=10，再 10×2=<b>20</b>。括号算完就把括号去掉。"},
+ {q:"<em>72 ÷ (3 × 3)</em> 和 <em>72 ÷ 3 × 3</em> 的结果（　）。",o:["一个是 8，一个是 72","都是 8","都是 72"],a:0,e:"带括号先算 3×3=9，72÷9=<b>8</b>；不带括号从左往右，72÷3=24，24×3=<b>72</b>。<b>一个括号差出 9 倍。</b>"},
+ {q:"「3 个书架，每个 5 层，每层 20 本」，一共多少本？",o:["300 本","100 本","28 本"],a:0,e:"先求共几层 3×5=15，再求本数 15×20=<b>300</b>。综合算式 <em>3 × 5 × 20</em>，这叫<b>连乘</b>。"},
+ {q:"买 4 支笔用 12 元，买 7 支要多少元？",o:["21 元","84 元","28 元"],a:0,e:"先求 1 支多少钱 12÷4=3，再求 7 支 3×7=<b>21 元</b>。综合算式 <em>12 ÷ 4 × 7</em>，这叫<b>归一问题</b>。"},
+ {q:"分步式 <em>25＋3=28</em>、<em>28×4=112</em> 合成综合算式是（　）。",o:["(25 ＋ 3) × 4","25 ＋ 3 × 4"],a:0,e:"<b>第一步是加减、第二步是乘除，就必须加括号</b>，不然乘法会抢先算。"},
+ {q:"分步式 <em>3×4=12</em>、<em>20−12=8</em> 合成综合算式是（　）。",o:["20 − 3 × 4","(20 − 3) × 4"],a:0,e:"这回第一步本来就是乘法，<b>它天然先算，不用加括号</b>。"},
+ {q:"脱式计算 <em>56 ÷ 8 ＋ 9 × 2</em>，第一行应该写（　）。",o:["= 7 ＋ 18","= 7 × 2","= 65 × 2"],a:0,e:"乘除都在同一级，<b>可以一起算完</b>：56÷8=7，9×2=18，第二行 7+18=<b>25</b>。"},
+ {q:"脱式时，没轮到计算的数应该（　）。",o:["原样往下抄","先省略不写","随便写个数"],a:0,e:"<b>没参与计算的要原样抄下来</b>，一个都不能丢 —— 这是脱式扣分第二大原因。"}
+],
+ u3: [
+ {q:"一根小棒左端对着尺子的 <em>3</em>，右端对着 <em>11</em>，它有多长？",o:["11 厘米","8 厘米","14 厘米"],a:1,e:"这叫<b>断尺读数</b>，要用 <b>右端 − 左端</b>：11−3=<b>8 厘米</b>。只有左端对准 0 时才能直接读右端。"},
+ {q:"<em>5 分米 ＋ 30 厘米 = （　）厘米</em>",o:["35 厘米","80 厘米"],a:1,e:"<b>先统一单位</b>：5 分米 = 50 厘米，50+30 = <b>80 厘米</b>。单位不同绝不能直接相加。"},
+ {q:"<em>1 千米 = （　）米</em>",o:["100 米","1000 米","10 米"],a:1,e:"<b>千米到米是 ×1000</b>，是个特例；毫米-厘米-分米-米之间才是 ×10。"},
+ {q:"<em>3 米 = （　）毫米</em>",o:["3000 毫米","300 毫米","30 毫米"],a:0,e:"米→分米 ×10，分米→厘米 ×10，厘米→毫米 ×10，一共 <b>×1000</b>。"},
+ {q:"<em>500 厘米 = （　）米</em>",o:["5 米","50 米","0.5 米"],a:0,e:"<b>小单位换大单位用除</b>：厘米到米是 ÷100，500÷100=<b>5 米</b>。"},
+ {q:"<em>1 米 3 厘米</em> 和 <em>130 厘米</em>，哪个长？",o:["1 米 3 厘米","130 厘米","一样长"],a:1,e:"1 米 3 厘米 = 100+3 = <b>103 厘米</b> &lt; 130 厘米。别看到后面有个 3 就随手写成 130。"},
+ {q:"一枚 1 元硬币的厚度大约是 2（　）。",o:["毫米","厘米","分米"],a:0,e:"毫米是给<b>很薄很细</b>的东西用的：硬币厚度、铅笔芯粗细、身份证厚度。"},
+ {q:"小明的身高大约是 140（　）。",o:["毫米","厘米","米"],a:1,e:"140 厘米 = 1 米 4 分米，正好。140 毫米只有 14 厘米，那是一支笔。"},
+ {q:"从家到学校大约 2（　）。",o:["米","分米","千米"],a:2,e:"两地距离用<b>千米</b>。2 千米走路约半小时。"},
+ {q:"<em>1 千米 − 400 米 = （　）米</em>",o:["600 米","996 米","60 米"],a:0,e:"先把 1 千米换成 1000 米，1000−400=<b>600 米</b>。"},
+ {q:"绕标准跑道（400 米）跑（　）圈正好是 1 千米。",o:["2 圈半","2 圈","4 圈"],a:0,e:"400×2=800，还差 200 米，正好半圈 → <b>2 圈半</b>。"},
+ {q:"下面排序<b>从小到大</b>正确的是（　）。",o:["毫米 &lt; 厘米 &lt; 分米 &lt; 米 &lt; 千米","毫米 &lt; 分米 &lt; 厘米 &lt; 米 &lt; 千米"],a:0,e:"单位楼梯从下到上：<b>毫米、厘米、分米、米、千米</b>。相邻都是 10 倍，只有米到千米是 1000 倍。"}
+],
+ s1: [
+ {q:"曹冲称象的关键，是让船两次下沉到（　）。",o:["同一条水位线","最深的地方"],a:0,e:"<b>水位相同 → 重量相同</b>，这才是整个办法的机关。只记住「用石头代替大象」是没抓住重点。"},
+ {q:"1 头牛 = 3 只羊，1 只羊 = 4 只兔，1 头牛 = 几只兔？",o:["7 只","12 只"],a:1,e:"这是<b>换两次</b>：牛→3 只羊，每只羊再→4 只兔，3×4 = <b>12 只</b>。<b>换几次乘几次，绝不是加。</b>"},
+ {q:"下面哪个<b>不是</b>等量替换？",o:["1 张 10 元换 2 张 5 元","用天平比出谁更重","1 个西瓜换 4 个苹果（天平平了）"],a:1,e:"等量替换的前提是<b>两边相等</b>。天平比谁重是在<b>找不相等</b>，不是替换。"},
+ {q:"天平左边 1 个西瓜，右边 4 个苹果，天平平了。那么 3 个西瓜等于几个苹果？",o:["12 个","7 个","4 个"],a:0,e:"1 个西瓜 = 4 个苹果，3 个西瓜 = 4×3 = <b>12 个苹果</b>。"},
+ {q:"只有一台最大 100 千克的秤，要称一堆 350 千克的石头，怎么办？",o:["分批称，再把重量加起来","称不了，只能放弃"],a:0,e:"<b>把做不到的事拆成能做到的事</b> —— 这就是曹冲的思路。"},
+ {q:"曹冲称象用到的数学思想叫（　）。",o:["等量替换","四舍五入","平均分"],a:0,e:"称不了的东西，<b>换成一样重、但能称的东西</b>。"}
+],
+ u4: [
+ {q:"计算 <em>305 × 4</em>",o:["1220","124","1230"],a:0,e:"十位是 0 也要算：5×4=20 写 0 进 2；<b>0×4=0，还要加上进位的 2，写 2</b>；3×4=12 → <b>1220</b>。这一位不能空。"},
+ {q:"计算 <em>89 × 7</em>",o:["563","623","6356"],a:1,e:"9×7=63 写 3 进 6；8×7=56，<b>再加进位的 6 = 62</b> → <b>623</b>。答 563 就是漏了那个 6。"},
+ {q:"<em>198 × 5</em> 大约是多少？",o:["1000","500","2000"],a:0,e:"把 198 看成 <b>200</b>，200×5 = <b>1000</b>。估算是用来<b>检查数量级</b>的。"},
+ {q:"计算 <em>240 × 3</em>",o:["72","720","7200"],a:1,e:"先算 24×3=72，<b>再把末尾那个 0 添回去</b> → 720。添几个 0 看原来末尾有几个。"},
+ {q:"计算 <em>378 × 6</em>",o:["2268","1848","2168"],a:0,e:"连续进位：8×6=48 写 8 进 4；7×6=42+4=46 写 6 进 4；3×6=18+4=22 → <b>2268</b>。"},
+ {q:"<em>0 × 8 = （　）</em>",o:["0","8","80"],a:0,e:"<b>0 和任何数相乘都得 0。</b>另一条铁律：<b>0 不能作除数。</b>"},
+ {q:"三位数乘一位数，积可能是（　）位数。",o:["三位或四位","一定是四位","一定是三位"],a:0,e:"最小 100×1=100（3 位），最大 999×9=8991（4 位）。<b>算出两位数一定错了。</b>"},
+ {q:"带 200 元买 4 件 48 元的衣服，钱够吗？",o:["够","不够"],a:0,e:"问「够不够」<b>往大估</b>：48 看成 50，4×50=200，实际比 200 少 → <b>够</b>。"},
+ {q:"100 元买 19 元一本的书，最多买几本？",o:["5 本","6 本"],a:0,e:"问「最多几个」<b>往小估价钱不行，要往大估</b>：19 看成 20，100÷20=<b>5 本</b>。这样才不会买超。"},
+ {q:"「4 箱牛奶，每箱 6 盒，每盒 3 元」，一共多少钱？",o:["72 元","24 元","13 元"],a:0,e:"先算共几盒 4×6=24，再算钱 24×3=<b>72 元</b>。综合算式 <em>4 × 6 × 3</em>。"},
+ {q:"带 300 元买 4 个 65 元的书包，还剩多少钱？",o:["40 元","940 元","235 元"],a:0,e:"<em>300 − 65 × 4 = 300 − 260 = 40 元</em>。<b>别写成 (300−65)×4</b> —— 只买了 4 个书包，不是买了 4 次「300 减 65」。"},
+ {q:"验算 <em>378 × 6 = 2268</em> 最快的办法是（　）。",o:["2268 ÷ 6 看是否等于 378","再乘一遍","看末位对不对"],a:0,e:"<b>用积除以那个一位数，看能不能回到原来的数。</b>"},
+ {q:"笔算 <em>456 × 7</em> 时，7 应该写在（　）下面。",o:["个位 6","百位 4","十位 5"],a:0,e:"<b>一位数要和个位对齐</b>。数位对不齐，后面全白算。"},
+ {q:"<em>6 × 500 = （　）</em>",o:["3000","300","30000"],a:0,e:"先算 6×5=30，再添末尾 2 个 0 → <b>3000</b>。"}
+],
+ s2: [
+ {q:"学号规则「1 位年级 ＋ 2 位班级 ＋ 2 位座号」，<em>40213</em> 表示什么？",o:["4 年级 2 班 13 号","4 年级 21 班 3 号"],a:0,e:"<b>先数好每段几位</b>：4 | 02 | 13。班级「02」前面的 0 是凑位数用的，读作 2 班。"},
+ {q:"身份证号里，<b>出生年月日</b>占几位？",o:["6 位","8 位","18 位"],a:1,e:"顺序是：地址码 6 位 ＋ <b>出生日期 8 位</b>（如 20170315）＋ 顺序码 3 位 ＋ 校验码 1 位，共 18 位。"},
+ {q:"好的编码必须满足哪两条？",o:["不重复 ＋ 有规律","越长越好 ＋ 好背"],a:0,e:"<b>不重复</b>才能一人一个，<b>有规律</b>才能一看就知道是谁。"},
+ {q:"身份证号的倒数第 2 位是<b>双数</b>，表示（　）。",o:["女","男","看不出来"],a:0,e:"顺序码倒数第 2 位：<b>单数男、双数女</b>。这是编码「每一段都有意思」的例子。"},
+ {q:"图书编号「类别 2 位 ＋ 书架 2 位 ＋ 顺序 3 位」，<em>0305012</em> 是（　）。",o:["03 类 05 号书架第 012 本","3 类 50 号书架第 12 本"],a:0,e:"按位数分段：03 | 05 | 012。<b>分段是编码的全部秘密。</b>"},
+ {q:"关于自己和家人的身份证号、家庭住址、电话号码，正确做法是（　）。",o:["不发到网上、不告诉陌生人","发到班级群方便联系","写在作业本封面上"],a:0,e:"这些都是<b>个人信息</b>。学编码是为了理解规则，<b>不是用来分享私人信息的</b>。课件里的号码都是编出来举例的假号。"}
+],
+ u5: [
+ {q:"下面哪句话是<b>对</b>的？",o:["直线比射线长","射线比线段长","直线和射线都量不出长度，没法比"],a:2,e:"直线两头无限、射线一头无限，<b>根本量不出来</b>。只有<b>线段</b>能量、能比。"},
+ {q:"用<b>放大镜</b>看一个角，角会变大吗？",o:["会变大","不会变"],a:1,e:"放大镜只是把<b>边看起来变长</b>，<b>张口一点没变</b>。<b>角的大小只看张口。</b>"},
+ {q:"从一个点引出 <em>4 条射线</em>，一共能数出几个角？",o:["3 个","6 个","4 个"],a:1,e:"要把<b>隔开的也算上</b>：1+2+3 = <b>6 个</b>。<b>按顺序数，先数单个再数合起来的。</b>"},
+ {q:"线段有几个端点？",o:["2 个","1 个","0 个"],a:0,e:"<b>线段 2 个端点，射线 1 个，直线 0 个。</b>端点个数就是它们的身份证。"},
+ {q:"过<b>两个点</b>能画几条直线？",o:["1 条","2 条","无数条"],a:0,e:"「<b>两点确定一条直线</b>」。过<b>一个</b>点才是无数条。"},
+ {q:"把一个角的两条边<b>剪短一半</b>，这个角（　）。",o:["不变","变小了","变大了"],a:0,e:"<b>角的大小与边的长短无关</b>，只看两边张开的程度。这是本单元最爱考的一句。"},
+ {q:"比直角小的角叫（　）。",o:["锐角","钝角","平角"],a:0,e:"锐角尖尖的（&lt;90°），钝角胖胖的（&gt;90° 且 &lt;180°）。"},
+ {q:"平角是（　）度。",o:["180","90","360"],a:0,e:"直角 <b>90°</b>，平角 <b>180°</b>（拉成一条直线），周角 <b>360°</b>（转回原处）。"},
+ {q:"用三角尺的直角去比一个角，角的另一条边<b>落在直角里面</b>，这是（　）。",o:["锐角","直角","钝角"],a:0,e:"里面 → 比直角小 → <b>锐角</b>；外面 → <b>钝角</b>；重合 → <b>直角</b>。"},
+ {q:"一个三角形里最多有几个直角？",o:["1 个","2 个","3 个"],a:0,e:"两个直角就已经 180° 了，第三条边合不上。<b>钝角也最多 1 个。</b>"},
+ {q:"钟面上 <b>3 点整</b>，两针的夹角是（　）。",o:["直角","锐角","平角"],a:0,e:"3 点整时针指 3、分针指 12，隔 3 个大格，每格 30° → <b>90°，直角</b>。6 点整是平角。"},
+ {q:"一条线段上除两个端点外再点 <em>2 个点</em>，一共有几条线段？",o:["6 条","3 条","4 条"],a:0,e:"共 4 个点，线段数 = 1+2+3 = <b>6 条</b>。和数角是同一个公式。"}
+],
+ u6: [
+ {q:"把一个饼分成 4 份，每份一定是它的 <em>1/4</em> 吗？",o:["一定是","不一定"],a:1,e:"题目<b>没说平均分</b>！切得有大有小就不能叫分数。<b>看到分数先问一句：平均吗？</b>"},
+ {q:"一个西瓜吃了 <em>3/8</em>，还剩几分之几？",o:["3/8","5/8","5/3"],a:1,e:"整个 = <b>8/8</b>，8/8 − 3/8 = <b>5/8</b>。答 5/3 的人<b>把分母也减了</b> —— 分母永远不动。"},
+ {q:"<em>12 个苹果的 1/3</em> 是几个？",o:["3 个","4 个","36 个"],a:1,e:"<b>求几分之一就是除以分母</b>：12 平均分成 3 份，12÷3 = <b>4 个</b>。"},
+ {q:"<em>12 个苹果的 2/3</em> 是几个？",o:["8 个","4 个","6 个"],a:0,e:"<b>两步走：① 除以分母 12÷3=4　② 乘分子 4×2=8</b>。"},
+ {q:"<em>1/3</em> 和 <em>1/5</em> 哪个大？",o:["1/3","1/5","一样大"],a:0,e:"分子相同看分母，<b>分母小的反而大</b>。同一块饼分给 3 个人，每人当然比分给 5 个人拿得多。"},
+ {q:"<em>3/7</em> 和 <em>2/7</em> 哪个大？",o:["3/7","2/7"],a:0,e:"分母相同看分子，<b>分子大的大</b>。3 份比 2 份多。"},
+ {q:"<em>2/7 ＋ 3/7 = （　）</em>",o:["5/14","5/7"],a:1,e:"同分母相加，<b>分母不动，只加分子</b>。"},
+ {q:"<em>5/8 − 2/8 = （　）</em>",o:["3/8","3/0","3/16"],a:0,e:"同分母相减，分母照抄，分子相减。"},
+ {q:"<em>3/4</em> 的分数单位是（　）。",o:["1/4","1/3","3"],a:0,e:"<b>平均分成几份，其中 1 份就是分数单位。</b>3/4 里面有 3 个 1/4。"},
+ {q:"<em>1 − 3/8 = （　）</em>",o:["5/8","1/8","3/8"],a:0,e:"把 1 看成 <b>8/8</b>，8/8−3/8=<b>5/8</b>。<b>1 就是「满分母」</b>，跟谁减就变成谁的分母。"},
+ {q:"下面哪个分数<b>等于 1</b>？",o:["6/6","1/6","6/1"],a:0,e:"<b>分子和分母一样大，分数就等于 1。</b>"},
+ {q:"15 分钟是 1 小时的（　）。",o:["1/4","1/15","1/2"],a:0,e:"1 小时 = 60 分，60÷15=4，所以 15 分钟是 1 小时的 <b>1/4</b>（也叫一刻钟）。"}
+]
+};
+var COPT={okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
+  label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
+  tail:(r,n)=>r===n?"🎯 本章全对，下一章走起":(r>=Math.ceil(n*0.8)?"👍 不错，把错的那几道读一遍讲解":"📚 回到上面的讲解再看一遍，错的都是必考点")};
+document.querySelectorAll("[data-bank]").forEach(function(el){
+  el.id = el.id || ("qb_"+el.dataset.bank);
+  buildQuiz("#"+el.id, BANK[el.dataset.bank], COPT);
+});
 
 buildQuiz("#qbody",[
- {q:"从上面看一个球，看到的是？",o:["圆","正方形"],a:0,e:"球从任何方向看都是圆。"},
+ {q:"从上面看一个球，看到的是（　）。",o:["圆","正方形"],a:0,e:"球从任何方向看都是圆。"},
  {q:"只从一个方向看，能确定积木怎么摆吗？",o:["能","不能"],a:1,e:"一个视图对应多种摆法，至少看两个方向。"},
- {q:"<em>25 + 3 × 4</em> 先算什么？",o:["25 + 3","3 × 4"],a:1,e:"没括号先乘除，3×4=12，再 25+12=37。"},
- {q:"<em>(25 + 3) × 4 =</em>",o:["37","112"],a:1,e:"括号先算：28×4=112。"},
- {q:"<em>1 厘米 = （　）毫米</em>",o:["10","100","1000"],a:0,e:"相邻单位×10，只有千米到米是×1000。"},
+ {q:"<em>25 ＋ 3 × 4</em> 先算什么？",o:["25 ＋ 3","3 × 4"],a:1,e:"没括号先乘除，3×4=12，再 25+12=37。"},
+ {q:"<em>(25 ＋ 3) × 4 = （　）</em>",o:["37","112"],a:1,e:"括号先算：28×4=112。"},
+ {q:"<em>1 厘米 = （　）毫米</em>",o:["10","100","1000"],a:0,e:"相邻单位 ×10，只有千米到米是 ×1000。"},
  {q:"小棒从尺子的 2 量到 9，长多少？",o:["9 厘米","7 厘米"],a:1,e:"断尺读数：9−2=7 厘米。"},
- {q:"一支铅笔大约长 18 ______",o:["毫米","厘米","米"],a:1,e:"18 厘米差不多是手掌多一点。"},
- {q:"曹冲称象用的数学思想叫？",o:["等量替换","四舍五入"],a:0,e:"称不了的换成能称的。"},
+ {q:"一支铅笔大约长 18（　）。",o:["毫米","厘米","米"],a:1,e:"18 厘米差不多是手掌多一点。"},
+ {q:"曹冲称象用的数学思想叫（　）。",o:["等量替换","四舍五入"],a:0,e:"称不了的换成能称的。"},
  {q:"计算 <em>240 × 3</em>",o:["72","720","7200"],a:1,e:"先算 24×3=72，再把末尾的 0 添回去。"},
  {q:"计算 <em>89 × 7</em>",o:["563","623"],a:1,e:"连续进位：8×7=56 再加进位 6 = 62。"},
- {q:"学号 <em>30411</em> 表示（1位年级+2位班+2位号）",o:["3年级4班11号","30年级4班11号"],a:0,e:"按位数分段：3 | 04 | 11。"},
- {q:"比直角小的角叫？",o:["锐角","钝角"],a:0,e:"锐角尖尖的，钝角胖胖的。"},
+ {q:"学号 <em>30411</em> 表示（1 位年级＋2 位班＋2 位号）",o:["3 年级 4 班 11 号","30 年级 4 班 11 号"],a:0,e:"按位数分段：3 | 04 | 11。"},
+ {q:"比直角小的角叫（　）。",o:["锐角","钝角"],a:0,e:"锐角尖尖的，钝角胖胖的。"},
  {q:"角的大小跟什么有关？",o:["边画多长","两边张开的大小"],a:1,e:"只看张口，与边长无关。"},
  {q:"<em>1/2</em> 和 <em>1/3</em> 哪个大？",o:["1/2","1/3"],a:0,e:"分子相同看分母：分的份数少，每份大。"},
- {q:"<em>2/7 + 3/7 =</em>",o:["5/14","5/7"],a:1,e:"同分母相加，分母不动，只加分子。"}
+ {q:"<em>2/7 ＋ 3/7 = （　）</em>",o:["5/14","5/7"],a:1,e:"同分母相加，分母不动，只加分子。"}
 ],{okText:"✅ <b>答对了！</b>",noText:"❌ 再想想。",
   label:(d,n,r)=>'已答 <span class="num">'+d+'</span> / '+n+'　答对 <span class="num">'+r+'</span> 题',
   tail:(r,n)=>r===n?"🏆 满分！这本书你已经通关了":(r>=12?"🎉 很稳！把错题回到对应关卡再玩一遍":(r>=9?"💪 及格啦，再试一轮":"📚 从第一关开始点着玩一遍，比读十遍管用"))});
