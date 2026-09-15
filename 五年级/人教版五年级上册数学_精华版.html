@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{margin:0}
+body{margin:0;background:#fafaf9;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<title>五上数学精华版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EDF2F6; --grid:rgba(45,127,249,.11);
+  --card:#FFFFFF; --card2:#F5F8FB;
+  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7;
+  --shadow:rgba(22,32,43,.22);
+  --orange:#FF5A36; --yellow:#FFC02E; --mint:#0FA98B;
+  --sky:#2D7FF9; --grape:#7C56E8; --rose:#E23D7C;
+  --ok:#0FA98B; --bad:#E23D7C;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F1720; --grid:rgba(126,180,255,.08);
+    --card:#18232F; --card2:#1E2B39;
+    --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+    --shadow:rgba(0,0,0,.5);
+    --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+    --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+    --ok:#2FD3AE; --bad:#FF6FA5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1720; --grid:rgba(126,180,255,.08);
+  --card:#18232F; --card2:#1E2B39;
+  --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C;
+  --shadow:rgba(0,0,0,.5);
+  --orange:#FF7C5C; --yellow:#FFD35C; --mint:#2FD3AE;
+  --sky:#5EA1FF; --grape:#A98CFF; --rose:#FF6FA5;
+  --ok:#2FD3AE; --bad:#FF6FA5;
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 90px}
+h1,h2,h3,h4,.kk{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400;letter-spacing:.02em}
+.num{font-family:"Fredoka","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+
+.hero{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--shadow);padding:26px 24px 22px}
+.hero h1{margin:6px 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.2;text-wrap:balance}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
+.lede{margin:0 0 4px;max-width:62ch;color:var(--soft);font-size:16.5px}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;background:var(--card2);color:var(--ink);padding:5px 13px 6px;font-size:14px;text-decoration:none;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;transition:transform .12s,background .12s}
+.chip:hover{transform:translate(-1px,-2px);background:var(--yellow);color:#16202B}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.chip.sx{border-style:dashed}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.lv{--lc:var(--sky);background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);margin-top:34px;overflow:hidden}
+.lv.sx{border-style:dashed}
+.lv-head{display:flex;align-items:center;gap:13px;padding:14px 20px;background:var(--lc);border-bottom:3px solid var(--ink);color:#fff}
+.lv-badge{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:11px;background:#fff;color:var(--ink);display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:18px;border:2px solid var(--ink)}
+.lv-head h2{margin:0;font-size:clamp(19px,3.4vw,25px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.lv-head .tag{margin-left:auto;font-size:12.5px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.lv-body{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:880px){.lv-body{grid-template-columns:1fr}}
+.talk{padding:20px 22px;border-right:2px dashed var(--line)}
+@media (max-width:880px){.talk{border-right:none;border-bottom:2px dashed var(--line)}}
+.play{padding:20px 22px;background:var(--card2)}
+.talk p{margin:0 0 11px}
+.say{font-size:16.5px}
+.say b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lc) 34%,transparent) 62%);padding:0 2px}
+
+h4.sub{margin:20px 0 9px;font-size:18px;color:var(--lc);display:flex;align-items:center;gap:9px}
+h4.sub:first-child{margin-top:0}
+h4.sub .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--lc);color:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:14px;font-weight:700}
+h4.sub::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--lc) 28%,transparent);border-radius:1px}
+
+.note{display:flex;gap:10px;align-items:flex-start;border-left:4px solid var(--lc);background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:0 10px 10px 0;padding:10px 13px;margin:12px 0 0;font-size:15px;line-height:1.68}
+.note .ic{flex:none;font-size:17px;line-height:1.4}
+.note.warn{--lc:var(--rose)}
+.note strong{color:var(--ink)}
+.kj{margin-top:12px;padding:12px 15px;background:var(--ink);color:var(--paper);border-radius:12px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:16.5px;line-height:1.7;letter-spacing:.03em}
+.kj span{color:var(--yellow)}
+table.tb{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+table.tb th,table.tb td{border:2px solid var(--line);padding:6px 9px;text-align:left}
+table.tb th{background:color-mix(in srgb,var(--lc) 16%,transparent);font-weight:700}
+table.tb td b{color:var(--lc)}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.lbl{font-size:13.5px;color:var(--soft);font-weight:700}
+button.btn{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:15px;border:2px solid var(--ink);border-radius:11px;background:var(--card);color:var(--ink);padding:5px 14px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);transition:transform .1s,box-shadow .1s,background .1s}
+button.btn:hover{background:var(--yellow);color:#16202B}
+button.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+button.btn.pri{background:var(--lc,var(--sky));color:#fff}
+button.btn.pri:hover{filter:brightness(1.1)}
+button.btn.sm{font-size:13.5px;padding:3px 10px 4px;border-radius:9px}
+.stepper{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:11px;background:var(--card);padding:2px 4px}
+.stepper button{border:none;background:none;font-size:19px;line-height:1;cursor:pointer;color:var(--ink);width:27px;height:27px;border-radius:7px;font-family:"Fredoka",sans-serif}
+.stepper button:hover{background:var(--yellow);color:#16202B}
+.stepper .v{min-width:32px;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px}
+select,input[type=number]{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 8px}
+input[type=number]{width:96px}
+.readout{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:11px 14px;text-align:center}
+.readout .big{font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(21px,4.4vw,30px);line-height:1.3;color:var(--lc,var(--sky))}
+.readout .sub{font-size:14.5px;color:var(--soft)}
+.stepnote{margin-top:10px;font-size:15px;background:var(--card);border:2px dashed var(--line);border-radius:11px;padding:9px 12px}
+.svgbox{background:var(--card);border:2px solid var(--ink);border-radius:13px;padding:8px;display:grid;place-items:center;overflow-x:auto}
+.svgbox svg{max-width:100%;height:auto;display:block}
+.tool{border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:16px;background:var(--card)}
+.tool>.tt{font-family:"ZCOOL KuaiLe",sans-serif;font-size:16px;color:var(--lc);margin-bottom:9px}
+
+/* 分类整理 */
+.pool{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:50px;padding:6px;border:2px dashed var(--line);border-radius:12px;background:var(--card)}
+.pool span{font-size:30px;line-height:1;cursor:pointer;transition:transform .12s}
+.pool span:hover{transform:scale(1.16)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.bin{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:7px;text-align:center;min-height:76px}
+.bin .bt{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:3px}
+.bin .bi{font-size:24px;line-height:1.25;word-break:break-all}
+.bin .bc{font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:var(--lc)}
+
+/* 点阵 */
+.dots{display:grid;gap:6px;justify-content:center;margin:8px 0}
+.dt{width:22px;height:22px;border-radius:50%;background:var(--lc);border:2px solid var(--ink)}
+.dt.row0{background:var(--yellow)}
+
+/* 口诀表 */
+.mt{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-family:"Fredoka",sans-serif;font-size:12px}
+.mt b{border:1.5px solid var(--line);border-radius:5px;background:var(--card);text-align:center;padding:4px 0;font-weight:600;cursor:pointer}
+.mt b.hd{background:var(--ink);color:var(--paper);cursor:default}
+.mt b.on{background:var(--lc);color:#fff;border-color:var(--ink)}
+.mt b.dim{opacity:.28}
+
+/* 乘除关系 */
+.tri{display:grid;gap:7px;margin:10px 0}
+.trow{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-size:17px}
+.trow .tg{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:var(--card)}
+.trow .tg.a{background:var(--yellow);color:#16202B}
+.trow .tg.b{background:var(--mint);color:#fff}
+.trow .tg.c{background:var(--grape);color:#fff}
+
+/* 尺子 */
+.rulerbox{overflow-x:auto}
+
+.pits{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.pits h2{margin:0;padding:14px 20px;background:var(--rose);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.pitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.pit{padding:15px 20px;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.pit h3{margin:0 0 5px;font-size:16.5px;color:var(--rose)}
+.pit p{margin:0;font-size:15px;color:var(--soft)}
+.pit p b{color:var(--ink)}
+
+.quiz{margin-top:34px;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.quiz h2{margin:0;padding:14px 20px;background:var(--grape);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(19px,3.4vw,24px)}
+.quiz.drill h2{background:var(--orange)}
+.qbody{padding:18px 20px}
+.q{padding:13px 0;border-bottom:2px dashed var(--line)}
+.q:last-of-type{border-bottom:none}
+.q .qt{font-size:16.5px;margin-bottom:9px}
+.q .qt em{font-style:normal;font-family:"Fredoka",sans-serif;font-weight:600;color:var(--grape)}
+.utag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--ut,var(--sky));border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px 2px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:"Noto Sans SC",sans-serif;font-size:15.5px;border:2px solid var(--ink);border-radius:10px;background:var(--card2);color:var(--ink);padding:5px 15px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.opt:hover{background:var(--yellow);color:#16202B}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;box-shadow:none}
+.fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.4em}
+.fb b{color:var(--ink)}
+.trap{margin-top:8px;font-size:15px;border-left:4px solid var(--rose);background:color-mix(in srgb,var(--rose) 10%,transparent);border-radius:0 10px 10px 0;padding:9px 12px;display:none}
+.trap.show{display:block}
+.trap b{color:var(--ink)}
+.trap .tl{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;color:var(--rose);font-size:15px;display:block;margin-bottom:2px}
+.score{margin-top:16px;padding:13px 16px;border:2px solid var(--ink);border-radius:13px;background:var(--ink);color:var(--paper);font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:18px;text-align:center}
+.score span{color:var(--yellow);font-family:"Fredoka",sans-serif}
+footer{margin-top:34px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* 五六年级新增控件 */
+input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:none;
+  cursor:pointer;vertical-align:middle;width:170px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;
+  background:var(--line);border:2px solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;
+  margin-top:-9px;border-radius:50%;background:var(--lc,var(--sky));border:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:8px;border-radius:5px;background:var(--line);
+  border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:var(--lc,var(--sky));border:2px solid var(--ink)}
+input[type=text]{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:16px;
+  border:2px solid var(--ink);border-radius:10px;background:var(--card);
+  color:var(--ink);padding:4px 9px;width:120px}
+.chipline{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipline button{font-family:"Fredoka","Noto Sans SC",sans-serif;font-size:14px;
+  border:2px solid var(--ink);border-radius:9px;background:var(--card);color:var(--ink);
+  padding:3px 9px;cursor:pointer}
+.chipline button[aria-pressed=true]{background:var(--lc,var(--sky));color:#fff}
+table.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.mini th,table.mini td{border:1.5px solid var(--line);padding:5px 7px;text-align:center}
+table.mini th{background:color-mix(in srgb,var(--lc,var(--sky)) 14%,transparent);font-weight:700}
+table.mini td.hl{background:var(--yellow);color:#16202B;font-weight:700}
+
+/* 每章后面的练习 */
+.quiz.chap{margin-top:18px}
+.quiz.chap h2{background:var(--lc);font-size:clamp(17px,3vw,21px);padding:12px 20px}
+.quiz.chap .qbody{padding:14px 20px}
+.quiz.chap .q{padding:11px 0}
+.quiz.chap .qt{font-size:15.5px}
+</style><div class="wrap">
+<header class="hero">
+  <div class="eyebrow">人教版 2024 课标 · 2026 审定新教材 · 五年级上册 · 精华版</div>
+  <h1>一本书的重点，<span class="hl">全在这一页</span></h1>
+  <p class="lede">目录按人教社官方电子课本逐条核对过 —— <b>这是 2026 年审定的新教材</b>，和老版差别很大：<b>新增「图形的运动」和综合实践「有趣的密铺」</b>，老版的「简易方程」改成了<b>「用字母表示数和数量关系」（不解方程）</b>，「植树问题」整块删掉了。全书拆成 <b>89 个小节</b>，<b>每章讲完紧跟本章练习</b>，共 <b>110 道题</b>，答完自动讲解错在哪。右边 <b>9 个</b>能点能拖的工具，自己动手试比看十遍管用。</p>
+  <div class="chips">
+    <a class="chip" href="#u1" style="--c:var(--sky)"><i class="dot"></i>一 观察简单组合体</a>
+    <a class="chip" href="#u2" style="--c:var(--orange)"><i class="dot"></i>二 小数乘法</a>
+    <a class="chip" href="#u3" style="--c:var(--mint)"><i class="dot"></i>三 小数除法</a>
+    <a class="chip" href="#u4" style="--c:var(--grape)"><i class="dot"></i>四 图形的运动</a>
+    <a class="chip" href="#u5" style="--c:var(--rose)"><i class="dot"></i>五 用字母表示数和数量关系</a>
+    <a class="chip" href="#u6" style="--c:var(--sky)"><i class="dot"></i>六 多边形的面积</a>
+    <a class="chip sx" href="#s1" style="--c:var(--yellow)"><i class="dot"></i>实践 有趣的密铺</a>
+    <a class="chip" href="#u7" style="--c:var(--orange)"><i class="dot"></i>七 可能性</a>
+    <a class="chip" href="#u8" style="--c:var(--mint)"><i class="dot"></i>八 复习与关联</a>
+    <a class="chip" href="#pits" style="--c:var(--rose)"><i class="dot"></i>14 个坑</a>
+    <a class="chip" href="#quiz" style="--c:var(--sky)"><i class="dot"></i>期末大挑战</a>
+  </div>
+</header>
+<section class="lv" id="u1" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">一</div><h2>观察简单组合体</h2><span class="tag">搭积木 + 还原</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>这一单元只干一件事</h4>
+      <p class="say">给你几个小正方体，摆成一个<b>组合体</b>，然后问：<b>从前面、从左面、从上面看，分别看到什么形状？</b></p>
+      <p class="say">再反过来：<b>给你三个方向看到的形状，把组合体还原出来。</b>就这两件事，翻来覆去地考。</p>
+      <div class="note"><span class="ic">🧱</span><div><strong>摆组合体有一条规则：</strong><b>每一个小正方体至少要有一个面和其他小正方体重合。</b>也就是说不能悬空、不能只碰一条棱或一个角 —— 得<b>面贴面</b>地连在一起。</div></div>
+      <h4 class="sub"><span class="n">2</span>三个方向，各看什么</h4>
+      <table class="tb"><tr><th>方向</th><th>看到的是</th><th>格子怎么排</th></tr><tr><td><b>从前面看</b></td><td>宽 和 高</td><td>列 = 宽，行 = 高</td></tr><tr><td><b>从左面看</b></td><td>厚 和 高</td><td>列 = 厚，行 = 高</td></tr><tr><td><b>从上面看</b></td><td>宽 和 厚</td><td>列 = 宽，行 = 厚</td></tr></table>
+      <p class="say">这三句是全单元的地基，背下来省一半事。</p>
+      <h4 class="sub"><span class="n">3</span>重合的不重复数</h4>
+      <p class="say">从前面看的时候，<b>前后叠在一起</b>的小正方体会重合成<b>一个</b>格子，只算一次。</p>
+      <p class="say">从上面看的时候，<b>不管那一摞堆多高</b>，都只算<b>一格</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是画视图时最常见的错：</strong>看到 4 个小正方体就画 4 格。<b>要先想清楚哪些被挡住、哪些重合了。</b></div></div>
+      <h4 class="sub"><span class="n">4</span>一个视图，定不了形状</h4>
+      <p class="say">同一个视图能对应<b>好几种摆法</b>。所以「只看一个方向就能确定组合体怎么摆」是<b>错的</b>。</p>
+      <p class="say">举例：从上面看是一排 3 格 —— 可能是 3 个平躺，也可能其中一摞是 2 层、3 层……<b>上面看不出高矮</b>。</p>
+      <div class="note"><span class="ic">👀</span><div><strong>结论：</strong><b>至少要看两个方向</b>才有希望定下来；很多时候<b>三个方向都看了也可能有多种摆法</b>。</div></div>
+      <h4 class="sub"><span class="n">5</span>反过来还原：至少几个，最多几个</h4>
+      <p class="say">这是新教材加强的题型。做法固定：<b>先看「从上面看」定出有几摞，再看「从前面看」定出最高几层。</b></p>
+      <p class="say">「从上面看是 3 格，从前面看最高 2 层」→ 3 摞，其中<b>至少有一摞</b>是 2 层：</p>
+      <p class="say"><b>最少</b>：3 摞每摞 1 个，再把其中一摞垒到 2 层 → 3 ＋ 1 = <b>4 个</b>；</p>
+      <p class="say"><b>最多</b>：3 摞<b>全都</b>垒到 2 层 → 3 × 2 = <b>6 个</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>「至少」和「一定」差一个字，差一道题：</strong>问「至少」就取最少那种摆法；问「一定是」，答案永远是<b>不一定</b>。</div></div>
+      <h4 class="sub"><span class="n">6</span>两个视图够不够</h4>
+      <p class="say">「从上面看」＋「从前面看」通常还不够，因为<b>不知道那几层分别落在哪一摞</b>。</p>
+      <p class="say">但有一种情况能定死：<b>从上面看只有一摞</b>（1 格）时，前面看几层就是几个。</p>
+      <div class="note"><span class="ic">🔍</span><div><strong>考试问法：</strong>「至少看几个方向才能确定？」标准答案是<b>三个方向（前、左、上）</b>，而且三个都看了还可能有多种摆法。</div></div>
+      <h4 class="sub"><span class="n">7</span>从左面看 和 从右面看</h4>
+      <p class="say">这两个方向的<b>格子个数完全一样，但左右是反过来的</b> —— 像照镜子。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>常见坑：</strong>给你「从左面看」的图，问「从右面看」是哪个。<b>把图左右翻过来</b>就行，别重新数格子。</div></div>
+      <h4 class="sub"><span class="n">8</span>画视图的规范</h4>
+      <p class="say">① <b>先数清几列几行</b>；② <b>一格一格涂满</b>，不画立体感、不画阴影、不管远近；③ <b>画完对一遍格子数</b>。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>一句话：</strong>视图是<b>影子</b>，不是照片 —— 影子只有轮廓，没有深浅。</div></div>
+      <h4 class="sub"><span class="n">9</span>三个特殊选手</h4>
+      <table class="tb"><tr><th>物体</th><th>前面</th><th>左面</th><th>上面</th></tr><tr><td><b>球</b></td><td>圆</td><td>圆</td><td>圆</td></tr><tr><td><b>圆柱（立着）</b></td><td>长方形</td><td>长方形</td><td><b>圆</b></td></tr><tr><td><b>正方体</b></td><td>正方形</td><td>正方形</td><td>正方形</td></tr></table>
+      <div class="note"><span class="ic">🔍</span><div><strong>反过来考：</strong>「从前面看是正方形，它一定是正方体吗？」<b>不一定</b> —— 也可能是又扁又长的长方体，厚度藏在后面看不见。</div></div>
+      <h4 class="sub"><span class="n">10</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>从一个方向看到的形状能确定组合体的摆法</td><td>×　至少要看两个方向</td></tr><tr><td>从上面看是 4 格，一定用了 4 个小正方体</td><td>×　<b>至少</b> 4 个，可能更多</td></tr><tr><td>从左面看和从右面看，格子数一样</td><td>√　但左右相反</td></tr><tr><td>组合体里的小正方体可以只碰一个角</td><td>×　<b>至少要有一个面重合</b></td></tr><tr><td>立着的圆柱从上面看是圆</td><td>√　侧面看是长方形</td></tr><tr><td>三个方向都看了，摆法就一定唯一</td><td>×　仍可能有多种</td></tr></table>
+      <div class="kj">前面看 <span>宽×高</span>　左面看 <span>厚×高</span>　上面看 <span>宽×厚</span><br>重合<span>不重复</span>数　上面<span>定摞数</span>　前面<span>定层数</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">搭组合体 · 三视图联动</div>
+        <div class="row"><span class="lbl">点方格加高（0→1→2→3→0），右边三视图自动更新</span></div>
+        <div id="v3Plan"></div>
+        <div class="svgbox" style="margin-top:10px">
+          <svg id="v3Iso" viewBox="0 0 320 230" width="320" height="230"
+               role="img" aria-label="组合体立体图"></svg>
+        </div>
+        <div id="v3Views"></div>
+        <div class="row" style="margin-top:12px;justify-content:center">
+          <button class="btn sm" data-v3="L">L 形</button>
+          <button class="btn sm" data-v3="T">T 形</button>
+          <button class="btn sm" data-v3="S">阶梯</button>
+          <button class="btn sm" data-v3="C">2×2 柱</button>
+          <button class="btn sm" data-v3="R">一排 4 个</button>
+        </div>
+        <div class="stepnote" id="v3Note">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">反过来还原 · 至少要几个小正方体</div>
+        <div class="row">
+          <span class="lbl">从上面看的形状（点一点选中的格子）：</span>
+        </div>
+        <div id="v3Top"></div>
+        <div class="row" style="margin-top:10px">
+          <span class="lbl">从前面看的高度（每列最高几层）：</span>
+          <span class="stepper"><button data-v3h="-1">−</button>
+            <span class="v" id="v3Hv">2</span><button data-v3h="1">＋</button></span>
+        </div>
+        <div class="readout" style="margin-top:10px">
+          <div class="big num" id="v3Min">—</div>
+          <div class="sub" id="v3MinS">—</div>
+        </div>
+        <div class="stepnote">「至少」＝ 每摞只放能满足高度要求的最少个数；<b>上面看不出高矮，所以只能说「至少」</b>。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u1" style="--lc:var(--sky)">
+  <h2>📝 一 观察简单组合体 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u1"></div>
+</section>
+<section class="lv" id="u2" style="--lc:var(--orange)">
+  <div class="lv-head"><div class="lv-badge">二</div><h2>小数乘法</h2><span class="tag">竖式 + 小数点</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>小数乘整数：先当整数算</h4>
+      <p class="say"><em>0.8 × 3</em> 怎么算？想成 <b>3 个 0.8 相加</b>：0.8＋0.8＋0.8 = <b>2.4</b>。</p>
+      <p class="say">但加法太慢。<b>真正的做法是：先把小数当成整数算，再点小数点。</b></p>
+      <p class="say"><em>0.8 × 3</em> → 先算 <b>8 × 3 = 24</b>，因为 0.8 有 <b>1 位</b>小数，就从右往左数 1 位点上 → <b>2.4</b>。</p>
+      <h4 class="sub"><span class="n">2</span>为什么可以「先当整数算」</h4>
+      <p class="say">把 0.8 <b>扩大 10 倍</b>变成 8，积就跟着<b>扩大 10 倍</b>；所以算完要<b>再缩小 10 倍</b>，也就是把小数点<b>往左移 1 位</b>。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>这条叫<b>积的变化规律</b>：</strong><b>一个因数扩大几倍，积就扩大几倍。</b>整个小数乘法的算理就靠它。</div></div>
+      <h4 class="sub"><span class="n">3</span>小数乘小数</h4>
+      <p class="say"><em>0.56 × 0.4</em>：先算 <b>56 × 4 = 224</b>；0.56 有 2 位、0.4 有 1 位，<b>一共 3 位</b>，从右数 3 位点上 → <b>0.224</b>。</p>
+      <div class="kj">先<span>当整数</span>算　再<span>数位数</span>　最后<span>点上去</span><br>积的小数位数 = <span>两个因数的小数位数之和</span></div>
+      <h4 class="sub"><span class="n">4</span>位数不够，前面补 0</h4>
+      <p class="say"><em>0.05 × 0.3</em>：5 × 3 = 15，一共要 <b>3 位</b>小数，可是 15 只有两位 —— <b>前面补一个 0</b>，写成 <b>0.015</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这一条几乎年年考：</strong>位数不够千万别硬点成 0.15。<b>先把位数补够，再点小数点。</b></div></div>
+      <h4 class="sub"><span class="n">5</span>积末尾的 0 要去掉</h4>
+      <p class="say"><em>2.5 × 0.4 = 1.00</em> —— 按规矩点完是 1.00，但<b>末尾的 0 不影响大小，要化简成 1</b>。</p>
+      <div class="note"><span class="ic">✂️</span><div><strong>顺序别搞反：</strong><b>先点小数点，再去掉末尾的 0。</b>反过来做一定错。</div></div>
+      <h4 class="sub"><span class="n">6</span>积和 1 比一比</h4>
+      <table class="tb"><tr><th>乘数</th><th>积和原数比</th></tr><tr><td>乘数 <b>&lt; 1</b>（0 除外）</td><td>积 <b>比原数小</b>　6 × 0.4 = 2.4</td></tr><tr><td>乘数 <b>= 1</b></td><td>积 <b>等于</b>原数</td></tr><tr><td>乘数 <b>&gt; 1</b></td><td>积 <b>比原数大</b>　6 × 1.2 = 7.2</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>判断题常客：</strong>「一个数乘小数，积一定比原数小」—— <b>错</b>。1.2 也是小数，乘了变大。要说「<b>乘比 1 小的数</b>」才对。</div></div>
+      <h4 class="sub"><span class="n">7</span>验算的两招</h4>
+      <p class="say">① <b>交换两个因数再乘一遍</b>，看结果一样不一样；</p>
+      <p class="say">② <b>用积除以一个因数</b>，看能不能回到另一个因数；</p>
+      <p class="say">③ <b>估算兜底</b>：0.56 × 0.4 —— 两个都不到 1，积一定<b>小于 0.56</b>，算出 2.24 一眼就知道错了。</p>
+      <h4 class="sub"><span class="n">8</span>积的近似数</h4>
+      <p class="say">「保留两位小数」的做法：<b>多算出一位</b>，看下一位够不够 5 —— 满 5 进 1，不满 5 舍去。</p>
+      <p class="say"><em>0.56 × 0.4 = 0.224</em> ≈ <b>0.22</b>（千分位是 4，舍去）。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两件事：</strong>① 近似数要写「<b>≈</b>」，不能写「=」；② <b>保留位数不够时末尾的 0 要留着</b> —— 1.7 保留两位是 <b>1.70</b>，不能写 1.7。</div></div>
+      <h4 class="sub"><span class="n">9</span>连乘、乘加、乘减</h4>
+      <p class="say">顺序和整数完全一样：<b>有括号先括号，没括号先乘除后加减，同级从左往右。</b></p>
+      <p class="say"><em>1.2 × 3 × 0.5 = 3.6 × 0.5 = 1.8</em>　　<em>2.5 × 4 ＋ 3.6 = 10 ＋ 3.6 = 13.6</em></p>
+      <p class="say"><em>20 − 2.5 × 4 = 20 − 10 = 10</em>　←　别写成 (20 − 2.5) × 4</p>
+      <h4 class="sub"><span class="n">10</span>运算定律照样能用</h4>
+      <table class="tb"><tr><th>定律</th><th>式子</th><th>用处</th></tr><tr><td>交换律</td><td>a × b = b × a</td><td>换个顺序好算</td></tr><tr><td>结合律</td><td>(a × b) × c = a × (b × c)</td><td>凑整</td></tr><tr><td>分配律</td><td>(a ＋ b) × c = ac ＋ bc</td><td>拆开算</td></tr></table>
+      <p class="say"><b>整数的乘法运算定律，对小数完全适用。</b>这是简算的全部依据。</p>
+      <h4 class="sub"><span class="n">11</span>简算的四个常用套路</h4>
+      <p class="say">① <b>凑整</b>：<em>0.25 × 8.5 × 4 = (0.25 × 4) × 8.5 = 1 × 8.5 = 8.5</em></p>
+      <p class="say">② <b>提公因数</b>：<em>3.6 × 99 ＋ 3.6 = 3.6 × (99 ＋ 1) = 3.6 × 100 = 360</em></p>
+      <p class="say">③ <b>拆成整十再分配</b>：<em>1.5 × 102 = 1.5 × 100 ＋ 1.5 × 2 = 150 ＋ 3 = 153</em></p>
+      <p class="say">④ <b>拆成整十减</b>：<em>2.4 × 99 = 2.4 × 100 − 2.4 = 240 − 2.4 = 237.6</em></p>
+      <div class="note"><span class="ic">🎯</span><div><strong>记几组「黄金搭档」：</strong><b>0.25 × 4 = 1</b>，<b>0.125 × 8 = 1</b>，<b>0.5 × 2 = 1</b>，<b>2.5 × 4 = 10</b>。看到一个就去找另一个。</div></div>
+      <h4 class="sub"><span class="n">12</span>解决问题：分段计费</h4>
+      <p class="say">「出租车起步价 7 元（3 km 以内），超过 3 km 每千米 1.5 元。坐 6.3 km 要多少钱？」</p>
+      <p class="say">① 超出部分：6.3 − 3 = 3.3 km，<b>不足 1 km 按 1 km 算</b> → 算 <b>4 km</b>；</p>
+      <p class="say">② 超出的钱：1.5 × 4 = 6 元；③ 一共：7 ＋ 6 = <b>13 元</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>分段计费两个坑：</strong>① <b>别忘减掉起步包含的路程</b>；② <b>不足 1 千米按 1 千米算</b>（进一法），题目这么说就得这么办。</div></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">小数乘法竖式 · 小数点怎么点</div>
+        <div class="row">
+          <span class="lbl">因数一</span><input type="text" id="dmA" value="0.56" style="width:92px">
+          <span class="lbl">因数二</span><input type="text" id="dmB" value="0.4" style="width:92px">
+          <button class="btn sm" data-dm="2.4,0.8">2.4 × 0.8</button>
+          <button class="btn sm" data-dm="0.056,0.15">0.056 × 0.15</button>
+          <button class="btn sm" data-dm="1.25,8">1.25 × 8</button>
+        </div>
+        <div class="svgbox"><svg id="dmSvg" viewBox="0 0 520 260" width="520" height="260"
+            role="img" aria-label="小数乘法竖式"></svg></div>
+        <div class="stepnote" id="dmNote">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">积的大小 · 和 1 比一比</div>
+        <div class="row"><span class="lbl">一个数（不为 0）乘小数，积一定变大吗？拖一拖看</span></div>
+        <div class="row">
+          <span class="lbl">6 ×</span>
+          <input type="range" id="dmR" min="1" max="250" step="1" value="40">
+          <span class="num" id="dmRv" style="font-weight:700">0.40</span>
+        </div>
+        <div class="readout"><div class="big num" id="dmRes">—</div>
+          <div class="sub" id="dmCmp">—</div></div>
+        <div class="stepnote"><b>乘数比 1 小 → 积比原数小；乘数比 1 大 → 积比原数大；乘数等于 1 → 不变。</b>
+          这一条是判断题的常客。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u2" style="--lc:var(--orange)">
+  <h2>📝 二 小数乘法 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u2"></div>
+</section>
+<section class="lv" id="u3" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">三</div><h2>小数除法</h2><span class="tag">移小数点 + 循环小数</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>除数是整数：小数点对齐就行</h4>
+      <p class="say"><em>22.4 ÷ 4</em>：像整数一样除，<b>商的小数点要和被除数的小数点对齐</b>，答案 <b>5.6</b>。</p>
+      <div class="note"><span class="ic">📏</span><div><strong>就这一条：</strong><b>商的小数点，对着被除数的小数点点。</b>其余和整数除法一模一样。</div></div>
+      <h4 class="sub"><span class="n">2</span>整数部分不够除，商 0 占位</h4>
+      <p class="say"><em>1.8 ÷ 4</em>：整数部分 1 不够除 4，<b>商的个位写 0</b>，点上小数点，再往下除 → <b>0.45</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>那个 0 绝不能空着：</strong>写成 .45 或 45 都错。<b>不够除就在那一位商 0。</b></div></div>
+      <h4 class="sub"><span class="n">3</span>除到末尾还有余数：添 0 继续除</h4>
+      <p class="say"><em>2.5 ÷ 2</em>：个位商 1，余 0.5；小数部分 5 ÷ 2 = 2 余 1，<b>末尾添 0 变 10</b>，10 ÷ 2 = 5 → <b>1.25</b>。</p>
+      <div class="note"><span class="ic">0️⃣</span><div><strong>为什么能添 0？</strong>因为 <b>2.5 = 2.50 = 2.500</b>，末尾添 0 大小不变。<b>只有小数末尾的 0 才能随便添。</b></div></div>
+      <h4 class="sub"><span class="n">4</span>除数是小数：先把它变成整数</h4>
+      <p class="say">这是本单元的核心。<b>除数有几位小数，被除数和除数的小数点就一起往右移几位。</b></p>
+      <p class="say"><em>7.98 ÷ 4.2</em> → 除数 4.2 有 1 位小数 → 两个数都右移 1 位 → <b>79.8 ÷ 42 = 1.9</b>。</p>
+      <div class="note"><span class="ic">⚖️</span><div><strong>为什么商不变？</strong><b>商不变的性质</b>：被除数和除数<b>同时</b>乘（或除以）同一个不为 0 的数，商不变。两个都乘 10，商当然一样。</div></div>
+      <h4 class="sub"><span class="n">5</span>被除数位数不够，末尾添 0</h4>
+      <p class="say"><em>21 ÷ 1.5</em>：除数右移 1 位变 15，被除数 21 也要右移 1 位 → <b>210</b>（末尾添一个 0）→ 210 ÷ 15 = <b>14</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两个高频错：</strong>① <b>只移了除数，没移被除数</b>；② 被除数位数不够时<b>忘了添 0</b>。移完先检查：两个数都移了同样多位吗？</div></div>
+      <h4 class="sub"><span class="n">6</span>商的近似数</h4>
+      <p class="say">「保留一位小数」→ <b>多除出一位（两位）再看</b>：<em>2 ÷ 3 = 0.66…</em>，第二位是 6，满 5 进 1 → ≈ <b>0.7</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>别在中途四舍五入：</strong>要保留几位，就<b>一定多除出一位</b>再判断。除到刚好那一位就停，等于把后面全丢了。</div></div>
+      <h4 class="sub"><span class="n">7</span>循环小数</h4>
+      <p class="say"><em>1 ÷ 3 = 0.333…</em>，3 无穷地重复 —— 这叫<b>循环小数</b>，重复的那一段叫<b>循环节</b>。</p>
+      <p class="say">简便写法：在循环节的<b>首末两个数字上各点一个点</b>。0.333… 写作 <b>0.3̇</b>；5.727272… 写作 <b>5.7̇2̇</b>。</p>
+      <table class="tb"><tr><th>小数</th><th>循环节</th><th>简写</th></tr><tr><td>0.333…</td><td>3</td><td>0.3̇</td></tr><tr><td>5.727272…</td><td>72</td><td>5.7̇2̇</td></tr><tr><td>3.1414…（3.1414141…）</td><td>14</td><td>3.1̇4̇</td></tr><tr><td>0.4666…</td><td>6</td><td>0.46̇</td></tr></table>
+      <div class="note"><span class="ic">🔁</span><div><strong>一个易混点：</strong><b>循环节不一定从小数点后第一位开始。</b>0.4666… 的循环节只是 6，前面那个 4 不循环。</div></div>
+      <h4 class="sub"><span class="n">8</span>有限小数 · 无限小数</h4>
+      <table class="tb"><tr><th>分类</th><th>什么样</th><th>例子</th></tr><tr><td><b>有限小数</b></td><td>小数部分位数<b>有限</b></td><td>0.25　3.6</td></tr><tr><td><b>无限循环小数</b></td><td>无限，且有循环节</td><td>0.3̇　5.7̇2̇</td></tr><tr><td><b>无限不循环小数</b></td><td>无限，没有循环节</td><td>π = 3.14159265…</td></tr></table>
+      <p class="say"><b>循环小数一定是无限小数，但无限小数不一定循环。</b></p>
+      <h4 class="sub"><span class="n">9</span>商和 1 比一比</h4>
+      <table class="tb"><tr><th>除数</th><th>商和被除数比</th></tr><tr><td>除数 <b>&lt; 1</b></td><td>商 <b>比被除数大</b>　6 ÷ 0.5 = 12</td></tr><tr><td>除数 <b>= 1</b></td><td>商 <b>等于</b>被除数</td></tr><tr><td>除数 <b>&gt; 1</b></td><td>商 <b>比被除数小</b>　6 ÷ 2 = 3</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>和乘法正好反着：</strong>乘小数变小、除小数变大。<b>「除法一定让数变小」是错的</b> —— 除以比 1 小的数，商反而更大。</div></div>
+      <h4 class="sub"><span class="n">10</span>用计算器找规律</h4>
+      <p class="say">算一算：<em>1 ÷ 11 = 0.0̇9̇</em>，<em>2 ÷ 11 = 0.1̇8̇</em>，<em>3 ÷ 11 = 0.2̇7̇</em>……</p>
+      <p class="say">发现了吗？<b>循环节正好是 09、18、27、36……都是 9 的倍数。</b></p>
+      <div class="note"><span class="ic">🔢</span><div><strong>新教材鼓励这么学：</strong>先用计算器算出一串结果，<b>再自己找规律、再用规律预测下一个</b>，最后验证。这比背结论重要得多。</div></div>
+      <h4 class="sub"><span class="n">11</span>解决问题：进一法和去尾法</h4>
+      <p class="say"><b>进一法</b>（不管余多少都往上加 1）：「每个瓶子装 0.4 kg 香油，2.5 kg 要几个瓶子？」→ 2.5 ÷ 0.4 = 6.25 → <b>7 个</b>（剩下的也得装）。</p>
+      <p class="say"><b>去尾法</b>（余下的不算）：「25 kg 面粉，每袋装 3 kg，能装几袋？」→ 25 ÷ 3 ≈ 8.3 → <b>8 袋</b>（不够一袋不算）。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>怎么选？问自己一句：</strong><b>余下的那点东西，还要不要？</b>要 → 进一法；不要 → 去尾法。<b>这两种都不用四舍五入。</b></div></div>
+      <h4 class="sub"><span class="n">12</span>小数除法检查清单</h4>
+      <table class="tb"><tr><th>查什么</th><th>怎么查</th></tr><tr><td>小数点移了几位</td><td><b>看除数</b>有几位小数，两个数<b>都</b>移同样多</td></tr><tr><td>被除数位数够吗</td><td>不够就<b>末尾添 0</b></td></tr><tr><td>商的小数点对齐了吗</td><td>对着<b>移动后</b>被除数的小数点</td></tr><tr><td>不够除的位商 0 了吗</td><td>每一位都要有数字</td></tr><tr><td>近似数用 ≈ 了吗</td><td>近似数不能写「=」</td></tr></table>
+      <div class="kj">除数变整数　<span>两个一起移</span><br>商点对齐　<span>不够就商 0</span>　余了<span>添 0 接着除</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">除数是小数 · 小数点往哪儿移</div>
+        <div class="row">
+          <span class="lbl">被除数</span><input type="text" id="ddA" value="7.98" style="width:92px">
+          <span class="lbl">除数</span><input type="text" id="ddB" value="4.2" style="width:92px">
+          <button class="btn sm" data-dd="0.532,0.28">0.532 ÷ 0.28</button>
+          <button class="btn sm" data-dd="21,1.5">21 ÷ 1.5</button>
+          <button class="btn sm" data-dd="1,3">1 ÷ 3</button>
+        </div>
+        <div class="svgbox"><svg id="ddSvg" viewBox="0 0 520 220" width="520" height="220"
+            role="img" aria-label="小数除法移小数点"></svg></div>
+        <div class="stepnote" id="ddNote">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">商的近似值 · 保留几位</div>
+        <div class="row">
+          <span class="lbl">保留</span>
+          <select id="ddK">
+            <option value="0">整数</option>
+            <option value="1">一位小数</option>
+            <option value="2" selected>两位小数</option>
+            <option value="3">三位小数</option>
+          </select>
+          <span class="lbl">（四舍五入）</span>
+        </div>
+        <div class="readout"><div class="big num" id="ddAp">—</div>
+          <div class="sub" id="ddApS">—</div></div>
+        <div class="stepnote"><b>要保留几位，就一定要多除出一位再看。</b>
+          近似数要用「≈」，不能写「=」。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u3" style="--lc:var(--mint)">
+  <h2>📝 三 小数除法 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u3"></div>
+</section>
+<section class="lv" id="u4" style="--lc:var(--grape)">
+  <div class="lv-head"><div class="lv-badge">四</div><h2>图形的运动</h2><span class="tag">方格纸上平移旋转对称</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>三种运动，一眼分清</h4>
+      <table class="tb"><tr><th>运动</th><th>要说清几件事</th><th>变的是</th></tr><tr><td><b>平移</b></td><td>2 件：<b>方向 ＋ 距离</b></td><td>只有位置</td></tr><tr><td><b>旋转</b></td><td>3 件：<b>中心 ＋ 方向 ＋ 角度</b></td><td>位置和朝向</td></tr><tr><td><b>轴对称</b></td><td>1 件：<b>对称轴在哪</b></td><td>位置和朝向（镜像）</td></tr></table>
+      <div class="note"><span class="ic">🔑</span><div><strong>三种运动有个共同点：</strong><b>形状和大小永远不变</b>，只是挪了地方或换了朝向。这叫「全等变换」。</div></div>
+      <h4 class="sub"><span class="n">2</span>平移：每个点走一样多</h4>
+      <p class="say">「向右平移 5 格」的意思是 —— <b>图形上每一个点</b>都向右走 5 格，不是把图形挪到第 5 格那里。</p>
+      <p class="say">画法：<b>先挑几个关键顶点</b>，每个点都数同样的方向和格数，<b>再把新点连起来</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>数格子最容易错的地方：</strong>数的是「<b>走过几格</b>」，不是「经过几条线」。画完<b>挑另一个顶点再数一遍</b>，两次一致才对。</div></div>
+      <h4 class="sub"><span class="n">3</span>旋转：三件事缺一不可</h4>
+      <p class="say">「绕点 O 顺时针旋转 90°」—— <b>中心</b>是 O，<b>方向</b>是顺时针，<b>角度</b>是 90°。少说一个就定不下来。</p>
+      <p class="say">方向用钟表记：<b>顺时针</b>＝和钟表指针同向；<b>逆时针</b>＝反过来。</p>
+      <table class="tb"><tr><th>转多少</th><th>结果</th></tr><tr><td><b>90°</b></td><td>转一个直角，横的变竖的</td></tr><tr><td><b>180°</b></td><td>转半圈，正好<b>倒过来</b></td></tr><tr><td><b>270°</b></td><td>= 反方向转 90°</td></tr><tr><td><b>360°</b></td><td>转一整圈，<b>回到原处</b></td></tr></table>
+      <h4 class="sub"><span class="n">4</span>方格纸上画旋转</h4>
+      <p class="say">关键性质：<b>旋转前后，每个点到旋转中心的距离都不变。</b></p>
+      <p class="say">画法：① 找到旋转中心；② 看某个顶点<b>相对中心</b>是「右 3 上 2」；③ 顺时针转 90° 后变成「下 3 右 2」；④ 每个点都这么转，再连起来。</p>
+      <div class="note"><span class="ic">📐</span><div><strong>有个更快的土办法：</strong><b>把图形的一条边转 90° 看看方向对不对</b> —— 原来横着的转完一定竖着。方向错了就整个反了。</div></div>
+      <h4 class="sub"><span class="n">5</span>轴对称：对折能重合</h4>
+      <p class="say">沿一条直线对折，<b>两边完全重合</b>，这个图形就是<b>轴对称图形</b>，折痕叫<b>对称轴</b>。</p>
+      <p class="say">核心性质：<b>对应点连线被对称轴垂直平分</b> —— 说白了就是<b>对应点到对称轴的距离相等</b>。</p>
+      <div class="note"><span class="ic">✏️</span><div><strong>画轴对称图形的步骤：</strong>① 数每个顶点到对称轴<b>有几格</b>；② 在另一边数<b>同样的格数</b>点上点；③ 把点连起来。</div></div>
+      <h4 class="sub"><span class="n">6</span>各图形的对称轴条数</h4>
+      <table class="tb"><tr><th>图形</th><th>对称轴</th></tr><tr><td>长方形</td><td><b>2 条</b>（不是 4 条！）</td></tr><tr><td>正方形</td><td><b>4 条</b></td></tr><tr><td>等腰三角形</td><td>1 条</td></tr><tr><td>等边三角形</td><td>3 条</td></tr><tr><td>等腰梯形</td><td>1 条</td></tr><tr><td>一般的平行四边形</td><td><b>0 条</b></td></tr><tr><td>圆</td><td><b>无数条</b></td></tr><tr><td>正 n 边形</td><td><b>n 条</b></td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>长方形是 2 条，不是 4 条：</strong>两条<b>对角线折过去不重合</b>（折出来是两个不一样的三角形），所以不算对称轴。这一条年年考。</div></div>
+      <h4 class="sub"><span class="n">7</span>平行四边形为什么 0 条对称轴</h4>
+      <p class="say">一般的平行四边形<b>对折怎么折都不重合</b> —— 它有的是<b>中心对称</b>（绕中心转 180° 能重合），不是轴对称。</p>
+      <div class="note"><span class="ic">🔄</span><div><strong>顺便记一条：</strong><b>平行四边形绕两条对角线的交点旋转 180°，能和自己完全重合。</b>长方形、正方形也有这个性质。</div></div>
+      <h4 class="sub"><span class="n">8</span>运动前后，什么变什么不变</h4>
+      <table class="tb"><tr><th></th><th>位置</th><th>朝向</th><th>形状</th><th>大小</th></tr><tr><td>平移</td><td><b>变</b></td><td>不变</td><td>不变</td><td>不变</td></tr><tr><td>旋转</td><td><b>变</b></td><td><b>变</b></td><td>不变</td><td>不变</td></tr><tr><td>轴对称</td><td><b>变</b></td><td><b>变</b>（镜像）</td><td>不变</td><td>不变</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>最爱考的一句：</strong>「平移改变图形的方向」—— <b>错</b>，平移<b>方向不变</b>，只有位置变。旋转和轴对称才改变朝向。</div></div>
+      <h4 class="sub"><span class="n">9</span>生活里的运动现象</h4>
+      <table class="tb"><tr><th>现象</th><th>是什么</th></tr><tr><td>电梯上下、抽屉推拉、传送带</td><td><b>平移</b></td></tr><tr><td>风扇叶片、钟表指针、方向盘、陀螺</td><td><b>旋转</b></td></tr><tr><td>摩天轮<b>整体</b></td><td>旋转</td></tr><tr><td>摩天轮上的<b>座舱</b></td><td><b>平移</b>（一直朝上，没转）</td></tr><tr><td>蝴蝶、剪纸窗花、脸谱</td><td><b>轴对称</b></td></tr></table>
+      <h4 class="sub"><span class="n">10</span>设计图案</h4>
+      <p class="say">把一个基本图形<b>反复平移</b>，就得到条带花纹；<b>绕一点反复旋转</b>（每次 60°、90°、120°），就得到花朵图案；<b>沿两条互相垂直的轴翻折</b>，就得到窗花。</p>
+      <div class="note"><span class="ic">🎨</span><div><strong>设计题的评分点：</strong>说清<b>用的是哪种运动</b>、<b>参数是多少</b>（平移几格 / 绕哪个点转几度 / 对称轴在哪）。光画出来不写方法要扣分。</div></div>
+      <h4 class="sub"><span class="n">11</span>常考判断句，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>平移和旋转都不改变图形的形状和大小</td><td>√</td></tr><tr><td>平移改变图形的位置和方向</td><td>×　<b>方向不变</b></td></tr><tr><td>旋转改变图形的位置和方向</td><td>√</td></tr><tr><td>长方形有 4 条对称轴</td><td>×　只有 <b>2 条</b></td></tr><tr><td>平行四边形是轴对称图形</td><td>×　一般的 <b>0 条</b>对称轴</td></tr><tr><td>圆有无数条对称轴</td><td>√</td></tr><tr><td>旋转 360° 后图形回到原来的位置</td><td>√</td></tr><tr><td>描述旋转只要说角度就够了</td><td>×　还要说<b>中心和方向</b></td></tr></table>
+      <div class="kj">平移＝<span>方向＋距离</span>　旋转＝<span>中心＋方向＋角度</span><br>轴对称：<span>对应点到轴的距离相等</span>　三种运动<span>形状大小都不变</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">方格纸上的三种运动</div>
+        <div class="chipline" id="mvMode">
+          <button data-m="move" aria-pressed="true">平移</button>
+          <button data-m="rot" aria-pressed="false">旋转</button>
+          <button data-m="sym" aria-pressed="false">轴对称</button>
+        </div>
+        <div class="row" id="mvCtl"></div>
+        <div class="svgbox"><svg id="mvSvg" viewBox="0 0 460 340" width="460" height="340"
+            role="img" aria-label="方格纸上的图形运动"></svg></div>
+        <div class="stepnote" id="mvNote">—</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u4" style="--lc:var(--grape)">
+  <h2>📝 四 图形的运动 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u4"></div>
+</section>
+<section class="lv" id="u5" style="--lc:var(--rose)">
+  <div class="lv-head"><div class="lv-badge">五</div><h2>用字母表示数和数量关系</h2><span class="tag">代入求值 + 写关系</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>为什么要用字母</h4>
+      <p class="say">小明今年 10 岁，爸爸比他大 26 岁。<b>爸爸今年 36 岁</b> —— 这只说清了今年。</p>
+      <p class="say">明年呢？十年后呢？如果用 <b>a</b> 表示小明的年龄，<b>爸爸的年龄就是 a ＋ 26</b> —— 一个式子把<b>所有年份</b>都说清了。</p>
+      <div class="note"><span class="ic">💡</span><div><strong>字母的本事：</strong><b>一个字母代表「任意一个数」，一个式子能一口气表示无数种情况。</b>这就是从算术走向代数的第一步。</div></div>
+      <h4 class="sub"><span class="n">2</span>书写规矩（考试真的扣分）</h4>
+      <table class="tb"><tr><th>规矩</th><th>对</th><th>错</th></tr><tr><td>数字写在字母<b>前面</b></td><td>3a</td><td>a3</td></tr><tr><td>乘号<b>可以省略</b></td><td>3a、ab</td><td>3×a</td></tr><tr><td>加减号<b>绝不能省</b></td><td>a ＋ 7</td><td>a7</td></tr><tr><td>1 乘字母<b>只写字母</b></td><td>a</td><td>1a</td></tr><tr><td>a × a 写成<b>平方</b></td><td>a²</td><td>aa</td></tr><tr><td>除法写成<b>分数</b></td><td>a/4</td><td>a÷4（可以，但不规范）</td></tr><tr><td>带单位要<b>加括号</b></td><td>(a ＋ 7) 岁</td><td>a ＋ 7 岁</td></tr></table>
+      <h4 class="sub"><span class="n">3</span>2a 和 a² 完全不是一回事</h4>
+      <p class="say"><b>2a = a ＋ a</b>（两个 a <b>相加</b>）；<b>a² = a × a</b>（两个 a <b>相乘</b>）。</p>
+      <p class="say">a = 3 时：2a = 6，a² = 9；a = 5 时：2a = 10，a² = 25。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>只有两个巧合：</strong><b>a = 0 时都是 0，a = 2 时都是 4</b>，其余一律不等。把 a² 读成「a 的平方」，别读成「a 二」。</div></div>
+      <h4 class="sub"><span class="n">4</span>代入求值：三步走</h4>
+      <p class="say">① <b>抄式子</b>；② <b>把字母换成给的数</b>（换完最好加括号）；③ <b>按运算顺序算</b>。</p>
+      <p class="say">求 <em>2a ＋ 5</em> 当 a = 6：2 × 6 ＋ 5 = 12 ＋ 5 = <b>17</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>两个常错：</strong>① <b>把 2a 当成「2 和 a 拼起来」</b>（算成 26）；② <b>代入负数或小数时忘了加括号</b>。</div></div>
+      <h4 class="sub"><span class="n">5</span>用字母表示公式</h4>
+      <table class="tb"><tr><th>公式</th><th>字母写法</th></tr><tr><td>正方形周长 / 面积（边长 a）</td><td><b>C = 4a</b>　<b>S = a²</b></td></tr><tr><td>长方形周长 / 面积（长 a 宽 b）</td><td><b>C = 2(a ＋ b)</b>　<b>S = ab</b></td></tr><tr><td>平行四边形面积</td><td><b>S = ah</b></td></tr><tr><td>三角形面积</td><td><b>S = ah ÷ 2</b></td></tr><tr><td>梯形面积</td><td><b>S = (a ＋ b)h ÷ 2</b></td></tr><tr><td>路程（速度 v 时间 t）</td><td><b>s = vt</b></td></tr><tr><td>总价（单价 a 数量 n）</td><td><b>总价 = an</b></td></tr></table>
+      <p class="say"><b>公式是「用字母表示数量关系」的最典型例子</b> —— 短、准、放之四海而皆准。</p>
+      <h4 class="sub"><span class="n">6</span>用字母表示数量关系</h4>
+      <table class="tb"><tr><th>话</th><th>式子</th></tr><tr><td>比 a 多 7</td><td><b>a ＋ 7</b></td></tr><tr><td>比 a 少 7</td><td><b>a − 7</b></td></tr><tr><td>a 的 3 倍</td><td><b>3a</b></td></tr><tr><td>是 a 的 3 倍<b>还多</b> 5</td><td><b>3a ＋ 5</b></td></tr><tr><td>比 a 的 3 倍<b>少</b> 5</td><td><b>3a − 5</b></td></tr><tr><td>a 的一半</td><td><b>a ÷ 2</b> 或 <b>a/2</b></td></tr><tr><td>比 a 的一半多 3</td><td><b>a ÷ 2 ＋ 3</b></td></tr><tr><td>甲 a 个，乙比甲的 2 倍少 4，两人一共</td><td><b>a ＋ (2a − 4) = 3a − 4</b></td></tr></table>
+      <div class="note"><span class="ic">🔍</span><div><strong>翻译的诀窍：</strong><b>从后往前读</b>。「比 a 的 3 倍少 5」→ 先写「a 的 3 倍」= 3a，再「少 5」→ 3a − 5。</div></div>
+      <h4 class="sub"><span class="n">7</span>含字母的式子能化简</h4>
+      <p class="say"><b>a ＋ a = 2a</b>，<b>a ＋ a ＋ a = 3a</b>，<b>5a − 2a = 3a</b>（都是 a，直接数个数）。</p>
+      <p class="say"><b>a × a = a²</b>，<b>a² × a = a³</b>（相乘要写成幂）。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>不能乱合：</strong><b>a ＋ b 合不了</b>（不是同一个字母）；<b>2a ＋ 3 也合不了</b>（一个带字母一个不带）。<b>只有「一模一样的字母部分」才能合。</b></div></div>
+      <h4 class="sub"><span class="n">8</span>字母能取哪些值</h4>
+      <p class="say">字母虽然代表任意数，但<b>要符合实际</b>。</p>
+      <p class="say">「小明 a 岁」→ a 得是正数，而且不会是 200；「买 n 本书」→ n 得是<b>非负整数</b>；「用 60 − a 表示剩下的钱」→ <b>a 不能大于 60</b>。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>这类题这么问：</strong>「a 最大能取多少 / 能不能取 0」—— <b>回到题目的实际意义去判断</b>，别只看式子。</div></div>
+      <h4 class="sub"><span class="n">9</span>用式子表示规律</h4>
+      <p class="say">摆小棒：1 个正方形用 4 根，2 个连着用 7 根，3 个用 10 根……第 n 个用几根？</p>
+      <p class="say">看增量：<b>每多一个正方形就多 3 根</b>，第 1 个是 4 根 → <b>3n ＋ 1</b>。</p>
+      <p class="say">验算：n = 3 → 3 × 3 ＋ 1 = 10 ✓。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>找规律三步：</strong>① <b>算出相邻两项的差</b>（每次多几）；② 差就是 n 前面的系数；③ <b>代入第 1 项把常数补齐</b>，最后<b>再代一个数验证</b>。</div></div>
+      <h4 class="sub"><span class="n">10</span>新教材不要求解方程</h4>
+      <p class="say">老教材这一单元叫「简易方程」，要解 <em>x ＋ 3 = 8</em> 这种。<b>新教材改成「用字母表示数和数量关系」，重点是「会写、会代入」，不解方程。</b></p>
+      <div class="note"><span class="ic">📖</span><div><strong>但有一类题还是会出现：</strong>「用式子表示，并求出 a = 5 时的值」—— 这就是<b>写式子 ＋ 代入求值</b>，两步都要写清楚。</div></div>
+      <h4 class="sub"><span class="n">11</span>常考坑，一次过完</h4>
+      <table class="tb"><tr><th>说法 / 写法</th><th>对错</th></tr><tr><td>a3</td><td>×　写成 <b>3a</b></td></tr><tr><td>a ＋ a = a²</td><td>×　等于 <b>2a</b></td></tr><tr><td>a × a = 2a</td><td>×　等于 <b>a²</b></td></tr><tr><td>a 一定比 a ＋ 1 小</td><td>√</td></tr><tr><td>2a 一定大于 a</td><td>×　a = 0 时相等，a 为负时更小</td></tr><tr><td>字母只能表示整数</td><td>×　可以是小数、分数</td></tr><tr><td>用 a 表示年龄，a 可以取任意数</td><td>×　要符合实际</td></tr></table>
+      <div class="kj">数字<span>写前面</span>　乘号<span>可省略</span>　加减号<span>不能省</span><br>2a＝<span>a＋a</span>　a²＝<span>a×a</span>　代入前<span>先加括号</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">用字母表示数 · 代入求值</div>
+        <div class="row">
+          <span class="lbl">式子</span>
+          <select id="ltF">
+            <option value="3a">3a　（a 的 3 倍）</option>
+            <option value="a+7">a ＋ 7</option>
+            <option value="2a+5">2a ＋ 5</option>
+            <option value="a2">a²　（a × a）</option>
+            <option value="2a">2a　（a ＋ a）</option>
+            <option value="60-a">60 − a</option>
+            <option value="a/4">a ÷ 4</option>
+          </select>
+          <span class="lbl">a =</span>
+          <input type="range" id="ltA" min="0" max="20" value="6" style="width:150px">
+          <span class="num" id="ltAv" style="font-weight:700">6</span>
+        </div>
+        <div class="readout"><div class="big num" id="ltOut">—</div>
+          <div class="sub" id="ltSub">—</div></div>
+        <table class="mini" id="ltTb"></table>
+        <div class="stepnote" id="ltNote">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">2a 和 a² 完全不是一回事</div>
+        <div class="svgbox"><svg id="ltCmp" viewBox="0 0 440 180" width="440" height="180"
+            role="img" aria-label="2a 与 a 的平方对比"></svg></div>
+        <div class="stepnote"><b>2a = a ＋ a</b>（两个 a 相加）；<b>a² = a × a</b>（两个 a 相乘）。
+          只有 a = 0 或 a = 2 时它们才相等，其余都不等。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">写数量关系 · 常见题型</div>
+        <table class="mini">
+          <tr><th>话</th><th>式子</th></tr>
+          <tr><td>比 a 多 7</td><td><b>a ＋ 7</b></td></tr>
+          <tr><td>比 a 少 7</td><td><b>a − 7</b></td></tr>
+          <tr><td>a 的 3 倍</td><td><b>3a</b></td></tr>
+          <tr><td>是 a 的 3 倍还多 5</td><td><b>3a ＋ 5</b></td></tr>
+          <tr><td>比 a 的 3 倍少 5</td><td><b>3a − 5</b></td></tr>
+          <tr><td>速度 v，时间 t，路程</td><td><b>vt</b></td></tr>
+          <tr><td>正方形边长 a，周长 / 面积</td><td><b>4a</b> / <b>a²</b></td></tr>
+        </table>
+        <div class="stepnote"><b>书写规矩：</b>数字写在字母前面（3a 不写 a3）；
+          乘号可以省略，<b>加减号绝不能省</b>；1 乘字母只写字母（1a → a）。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u5" style="--lc:var(--rose)">
+  <h2>📝 五 用字母表示数和数量关系 · 本章练习（12 题）</h2>
+  <div class="qbody" data-bank="u5"></div>
+</section>
+<section class="lv" id="u6" style="--lc:var(--sky)">
+  <div class="lv-head"><div class="lv-badge">六</div><h2>多边形的面积</h2><span class="tag">拖底和高 + 割补</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>先用数方格起步</h4>
+      <p class="say">在方格纸上数格子求面积：<b>满格算 1，半格算 0.5</b>，加起来就是面积。</p>
+      <p class="say">数方格能算出来，但<b>太慢，而且不是整格就麻烦</b> —— 所以要找公式。</p>
+      <div class="note"><span class="ic">🔑</span><div><strong>整个单元的思路只有一个字：<b>转化</b>。</strong><b>把不会算的图形，变成会算的图形。</b>长方形面积我们早就会了，剩下的都往它身上靠。</div></div>
+      <h4 class="sub"><span class="n">2</span>平行四边形面积：割补</h4>
+      <p class="say">沿着高剪下一个直角三角形，<b>平移到另一边</b> —— 平行四边形就变成了<b>长方形</b>。</p>
+      <p class="say">长方形的<b>长</b>＝原来的<b>底</b>，<b>宽</b>＝原来的<b>高</b>，面积一点没变。</p>
+      <div class="kj">平行四边形面积 = <span>底 × 高</span><br>S = <span>a h</span></div>
+      <h4 class="sub"><span class="n">3</span>底和高必须配对</h4>
+      <p class="say">平行四边形有<b>两组</b>底和高。算面积时，<b>用的高必须是这条底对应的高</b>（和这条底垂直的那一条）。</p>
+      <p class="say">「底 6 cm，这条底上的高 4 cm，另一条边 5 cm」→ 面积是 <b>6 × 4 = 24</b>，<b>不是 6 × 5</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是本单元第一大坑：</strong>题目常故意多给一条<b>斜边</b>的长度来骗你。<b>斜边不是高，高一定垂直于底。</b></div></div>
+      <h4 class="sub"><span class="n">4</span>三角形面积：两个拼一个</h4>
+      <p class="say"><b>两个完全一样的三角形，一定能拼成一个平行四边形。</b>拼成的平行四边形，底就是三角形的底，高就是三角形的高。</p>
+      <p class="say">平行四边形面积是 ah，一个三角形是它的<b>一半</b>。</p>
+      <div class="kj">三角形面积 = <span>底 × 高 ÷ 2</span><br>S = <span>a h ÷ 2</span></div>
+      <h4 class="sub"><span class="n">5</span>那个「÷2」别忘</h4>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>全单元失分第一名：</strong>三角形面积忘了 ÷2，答案正好大一倍。<b>写完先看一眼：三角形的式子里有没有 ÷2。</b></div></div>
+      <p class="say">反过来求底或高也要注意：<b>底 = 面积 × 2 ÷ 高</b>，<b>高 = 面积 × 2 ÷ 底</b> —— <b>先 ×2，再除</b>。</p>
+      <h4 class="sub"><span class="n">6</span>梯形面积</h4>
+      <p class="say">两个完全一样的梯形，也能拼成一个平行四边形 —— 这个平行四边形的<b>底正好是（上底 ＋ 下底）</b>，高不变。</p>
+      <div class="kj">梯形面积 = <span>(上底 ＋ 下底) × 高 ÷ 2</span><br>S = <span>(a ＋ b) h ÷ 2</span></div>
+      <div class="note"><span class="ic">📐</span><div><strong>梯形的高只有一个方向：</strong><b>必须从上底垂直画到下底。</b>直角梯形那条垂直于底的腰，本身就是高。</div></div>
+      <h4 class="sub"><span class="n">7</span>反过来求上底 / 下底 / 高</h4>
+      <p class="say"><b>高 = 面积 × 2 ÷ (上底 ＋ 下底)</b>；<b>(上底 ＋ 下底) = 面积 × 2 ÷ 高</b>；</p>
+      <p class="say">知道一个底求另一个：<b>先算出两底之和，再减掉已知的那个</b>。</p>
+      <div class="note"><span class="ic">✍️</span><div><strong>一句话：</strong><b>凡是「÷2」的公式，反过来求就先「×2」。</b></div></div>
+      <h4 class="sub"><span class="n">8</span>等底等高 → 面积相等</h4>
+      <p class="say"><b>底相等、高也相等的两个三角形，面积一定相等</b>（哪怕长得完全不同）。</p>
+      <p class="say">两条平行线之间，<b>高处处相等</b> —— 所以同底、顶点在同一条平行线上移动的三角形，面积一直不变。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>反过来不成立：</strong><b>面积相等的两个三角形，底和高不一定分别相等</b>（可能是「底大高小」换「底小高大」）。</div></div>
+      <h4 class="sub"><span class="n">9</span>平行四边形和三角形的关系</h4>
+      <table class="tb"><tr><th>关系</th><th>结论</th></tr><tr><td>等底等高的平行四边形和三角形</td><td>三角形面积是平行四边形的 <b>一半</b></td></tr><tr><td>面积相等、底也相等</td><td>三角形的高是平行四边形的 <b>2 倍</b></td></tr><tr><td>面积相等、高也相等</td><td>三角形的底是平行四边形的 <b>2 倍</b></td></tr></table>
+      <h4 class="sub"><span class="n">10</span>组合图形的面积</h4>
+      <p class="say">两条路：<b>① 分割</b> —— 切成几个会算的图形，面积<b>相加</b>；<b>② 填补</b> —— 补成一个大图形，再<b>减掉</b>补的那块。</p>
+      <div class="note"><span class="ic">🧩</span><div><strong>选哪条路？</strong><b>看题目把哪些边长给全了。</b>缺的边长先用「对边相等」「整体减部分」补出来，再动手。</div></div>
+      <p class="say">还有一招很实用：<b>把不规则的图形，用平移或旋转拼成规则图形</b>（比如两个梯形拼成长方形）。</p>
+      <h4 class="sub"><span class="n">11</span>更大的面积单位：公顷和平方千米</h4>
+      <table class="tb"><tr><th>单位</th><th>多大</th><th>换算</th></tr><tr><td><b>平方米</b></td><td>1 m × 1 m</td><td>= 100 平方分米</td></tr><tr><td><b>公顷</b>（ha）</td><td><b>100 m × 100 m</b></td><td>= <b>10000</b> 平方米</td></tr><tr><td><b>平方千米</b>（km²）</td><td><b>1000 m × 1000 m</b></td><td>= <b>100</b> 公顷 = 1000000 平方米</td></tr></table>
+      <div class="note"><span class="ic">🏟️</span><div><strong>找感觉：</strong>一个标准足球场大约 <b>0.7 公顷</b>；<b>1 公顷 ≈ 1.4 个足球场</b>；<b>1 平方千米 ≈ 140 个足球场</b>。</div></div>
+      <h4 class="sub"><span class="n">12</span>面积单位换算</h4>
+      <p class="say"><b>相邻两个小面积单位之间是 100</b>（平方厘米→平方分米→平方米）；</p>
+      <p class="say"><b>平方米 → 公顷 是 10000</b>；<b>公顷 → 平方千米 是 100</b>。</p>
+      <p class="say"><em>3 公顷 = 30000 平方米</em>　　<em>50000 平方米 = 5 公顷</em>　　<em>2 平方千米 = 200 公顷</em></p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>别把长度的进率套进来：</strong>长度 米↔千米 是 1000；<b>面积 平方米↔公顷 是 10000，公顷↔平方千米 是 100</b>。三个进率都不一样，要分开记。</div></div>
+      <div class="kj">平行四边形 <span>ah</span>　三角形 <span>ah÷2</span>　梯形 <span>(a＋b)h÷2</span><br>高一定<span>垂直于底</span>　三角形梯形<span>别忘 ÷2</span>　反过来求先<span>×2</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">三个面积公式 · 拖一拖看关系</div>
+        <div class="chipline" id="paK">
+          <button data-k="par" aria-pressed="true">平行四边形</button>
+          <button data-k="tri" aria-pressed="false">三角形</button>
+          <button data-k="trap" aria-pressed="false">梯形</button>
+        </div>
+        <div class="row">
+          <span class="lbl">底 a</span><input type="range" id="paA" min="2" max="10" value="6">
+          <span class="num" id="paAv">6</span>
+          <span class="lbl">高 h</span><input type="range" id="paH" min="1" max="7" value="4">
+          <span class="num" id="paHv">4</span>
+          <span id="paBw" hidden><span class="lbl">上底 b</span>
+            <input type="range" id="paB" min="1" max="9" value="3">
+            <span class="num" id="paBv">3</span></span>
+        </div>
+        <div class="svgbox"><svg id="paSvg" viewBox="0 0 560 310" width="560" height="310"
+            role="img" aria-label="多边形面积推导"></svg></div>
+        <div class="readout"><div class="big num" id="paOut">—</div>
+          <div class="sub" id="paSub">—</div></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm pri" id="paCut">看割补 / 拼合过程</button>
+        </div>
+        <div class="stepnote" id="paNote">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">等底等高 → 面积一定相等</div>
+        <div class="svgbox"><svg id="paEq" viewBox="0 0 440 170" width="440" height="170"
+            role="img" aria-label="等底等高的三角形面积相等"></svg></div>
+        <div class="stepnote"><b>三个三角形底一样、高一样，面积就都一样</b>（虽然长得完全不同）。
+          反过来：面积相等、底也相等的两个三角形，高一定相等。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">更大的面积单位</div>
+        <table class="mini">
+          <tr><th>单位</th><th>多大</th><th>换算</th></tr>
+          <tr><td><b>平方米</b></td><td>1 m × 1 m</td><td>= 100 平方分米</td></tr>
+          <tr><td><b>公顷</b></td><td>100 m × 100 m</td><td>= <b>10000</b> 平方米</td></tr>
+          <tr><td><b>平方千米</b></td><td>1000 m × 1000 m</td><td>= <b>100</b> 公顷 = 1000000 平方米</td></tr>
+        </table>
+        <div class="stepnote"><b>相邻两个大面积单位之间是 100</b>（平方米→公顷→平方千米）。
+          一个标准足球场大约 <b>0.7 公顷</b>；<b>1 平方千米 ≈ 140 个足球场</b>。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u6" style="--lc:var(--sky)">
+  <h2>📝 六 多边形的面积 · 本章练习（14 题）</h2>
+  <div class="qbody" data-bank="u6"></div>
+</section>
+<section class="lv sx" id="s1" style="--lc:var(--yellow)">
+  <div class="lv-head" style="color:#16202B"><div class="lv-badge">实践</div><h2 style="color:#16202B;text-shadow:none">有趣的密铺</h2><span class="tag" style="border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.1)">360° 判定</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>什么叫密铺</h4>
+      <p class="say">用形状、大小完全一样的一种或几种平面图形，<b>既不重叠、又不留空隙</b>地铺满一片平面 —— 这就叫<b>密铺</b>（也叫镶嵌）。</p>
+      <p class="say">地砖、蜂巢、马路上的花砖、足球的表面，都是密铺。</p>
+      <h4 class="sub"><span class="n">2</span>判定标准只有一条：360°</h4>
+      <p class="say"><b>围着一个顶点转一圈是 360°。</b>所以能密铺的关键是：<b>拼在同一个顶点处的那几个角，加起来正好是 360°。</b></p>
+      <p class="say">多了就重叠，少了就留缝。</p>
+      <div class="kj">密铺看<span>顶点</span>　几个角加起来 <span>= 360°</span><br>多了<span>重叠</span>　少了<span>留缝</span></div>
+      <h4 class="sub"><span class="n">3</span>哪些正多边形能单独密铺</h4>
+      <table class="tb"><tr><th>图形</th><th>每个角</th><th>360° ÷ 角</th><th>能不能</th></tr><tr><td>正三角形</td><td>60°</td><td><b>6</b></td><td><b>能</b></td></tr><tr><td>正方形</td><td>90°</td><td><b>4</b></td><td><b>能</b></td></tr><tr><td>正五边形</td><td>108°</td><td>3.33…</td><td><b>不能</b></td></tr><tr><td>正六边形</td><td>120°</td><td><b>3</b></td><td><b>能</b></td></tr><tr><td>正八边形</td><td>135°</td><td>2.67</td><td><b>不能</b></td></tr></table>
+      <div class="note"><span class="ic">🐝</span><div><strong>只有这三个：</strong><b>正三角形、正方形、正六边形</b> —— 正多边形里能单独密铺的就这三种，一个不多。蜜蜂选了正六边形，因为同样周长围出的面积最大，最省蜡。</div></div>
+      <h4 class="sub"><span class="n">4</span>正五边形为什么永远不行</h4>
+      <p class="say">正五边形每个角 108°：<b>3 个是 324°</b>（差 36° 留缝），<b>4 个是 432°</b>（超了 72° 重叠）。</p>
+      <p class="say"><b>360 不是 108 的整数倍，所以怎么摆都合不上。</b></p>
+      <div class="note"><span class="ic">🔢</span><div><strong>这就是判定的力量：</strong>不用真去铺，<b>算一下 360 能不能被这个角整除</b>就知道了。</div></div>
+      <h4 class="sub"><span class="n">5</span>不是正多边形的也能铺</h4>
+      <p class="say"><b>任意三角形都能密铺</b> —— 内角和 180°，两个拼成平行四边形，6 个角围一个顶点正好 360°。</p>
+      <p class="say"><b>任意四边形也都能密铺</b> —— 内角和 360°，四个角围着一个顶点正好转一圈。</p>
+      <div class="note"><span class="ic">🧩</span><div><strong>所以长方形、平行四边形、梯形、任意四边形全都能铺。</strong>这也说明：<b>「能不能密铺」和「是不是正多边形」没关系，只和角的度数有关。</b></div></div>
+      <h4 class="sub"><span class="n">6</span>几种搭配着铺 + 自己设计</h4>
+      <p class="say">单独不行的，搭配一下常常就行了：<b>正八边形（135°）＋ 正方形（90°）</b> → 135 × 2 ＋ 90 = <b>360°</b>，完美。</p>
+      <p class="say"><b>正三角形 ＋ 正方形</b>：60 × 3 ＋ 90 × 2 = <b>360°</b>，也行。</p>
+      <div class="note"><span class="ic">🎨</span><div><strong>自己设计的步骤：</strong>① 选几种图形，<b>先算角度凑 360°</b>；② 拼出一个「基本单元」；③ 把这个单元<b>不断平移</b>铺满整张纸；④ 涂上颜色，说清用了哪些图形、每个顶点几个什么角。</div></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">哪些图形能密铺</div>
+        <div class="chipline" id="tlK">
+          <button data-k="sq" aria-pressed="true">正方形</button>
+          <button data-k="tri" aria-pressed="false">正三角形</button>
+          <button data-k="hex" aria-pressed="false">正六边形</button>
+          <button data-k="pen" aria-pressed="false">正五边形</button>
+          <button data-k="oct" aria-pressed="false">正八边形</button>
+        </div>
+        <div class="svgbox"><svg id="tlSvg" viewBox="0 0 440 260" width="440" height="260"
+            role="img" aria-label="密铺图案"></svg></div>
+        <div class="readout"><div class="big num" id="tlOut">—</div>
+          <div class="sub" id="tlSub">—</div></div>
+        <div class="stepnote" id="tlNote">—</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_s1" style="--lc:var(--yellow)">
+  <h2>📝 实践 有趣的密铺 · 本章练习（6 题）</h2>
+  <div class="qbody" data-bank="s1"></div>
+</section>
+<section class="lv" id="u7" style="--lc:var(--orange)">
+  <div class="lv-head"><div class="lv-badge">七</div><h2>可能性</h2><span class="tag">转盘 + 抽卡试验</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>三句话说清可能性</h4>
+      <table class="tb"><tr><th>情况</th><th>怎么说</th><th>例子</th></tr><tr><td>一定会发生</td><td><b>必然</b></td><td>太阳从东边升起</td></tr><tr><td>一定不会发生</td><td><b>不可能</b></td><td>掷一个骰子掷出 7</td></tr><tr><td>可能发生也可能不发生</td><td><b>可能</b></td><td>明天下雨</td></tr></table>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>用词要精确：</strong>「可能」「一定」「不可能」三个词不能混用。盒子里全是白球 → 摸出白球是<b>必然</b>，摸出红球是<b>不可能</b>。</div></div>
+      <h4 class="sub"><span class="n">2</span>可能性的大小：看份数</h4>
+      <p class="say">袋子里 3 个红球、1 个蓝球。摸出<b>红球的可能性大</b>，因为红球<b>个数多</b>。</p>
+      <div class="kj">份数<span>多</span> → 可能性<span>大</span><br>份数<span>一样多</span> → 可能性<span>相等</span></div>
+      <h4 class="sub"><span class="n">3</span>用分数表示可能性</h4>
+      <p class="say">4 个球里 3 个红、1 个蓝：摸到红球的可能性是 <b>3/4</b>，摸到蓝球是 <b>1/4</b>。</p>
+      <p class="say"><b>所有情况的可能性加起来一定等于 1。</b>3/4 ＋ 1/4 = 1。</p>
+      <div class="note"><span class="ic">🔢</span><div><strong>算法固定：</strong><b>可能性 = 符合要求的份数 ÷ 总份数。</b>必然事件是 1，不可能事件是 0，其余都在 0 和 1 之间。</div></div>
+      <h4 class="sub"><span class="n">4</span>转盘题怎么看</h4>
+      <p class="say">转盘的可能性看<b>扇形的大小（圆心角）</b>，不是看颜色块数。</p>
+      <p class="say">把圆平均分成 8 份，红占 4 份、蓝占 3 份、黄占 1 份 → 红 <b>4/8 = 1/2</b>，蓝 <b>3/8</b>，黄 <b>1/8</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>陷阱：</strong>如果扇形<b>不是平均分</b>的，不能数块数，要<b>看角度</b>。「红蓝各一块」不代表可能性相等。</div></div>
+      <h4 class="sub"><span class="n">5</span>击鼓传花：随机现象</h4>
+      <p class="say">击鼓传花、抽卡片、掷骰子、摸球 —— 这些都是<b>随机现象</b>：<b>结果事先无法确定，但所有可能的结果是清楚的。</b></p>
+      <p class="say">掷一个骰子，<b>结果一定是 1~6 中的一个</b>（这是确定的），<b>但具体是哪个事先不知道</b>（这是随机的）。</p>
+      <h4 class="sub"><span class="n">6</span>可能性大，不等于一定发生</h4>
+      <p class="say">袋子里 9 个红球、1 个白球，摸 1 次<b>很可能</b>是红球 —— <b>但摸出白球完全可能</b>。</p>
+      <div class="note warn"><span class="ic">⚠️</span><div><strong>这是本单元最大的坑：</strong>「可能性大」说的是<b>多次试验下的趋势</b>，不是对某一次的保证。<b>转 4 次也可能一次红都没转到。</b></div></div>
+      <h4 class="sub"><span class="n">7</span>试验次数越多，越接近理论值</h4>
+      <p class="say">抛硬币，理论上正面朝上的可能性是 <b>1/2</b>。</p>
+      <p class="say">抛 10 次，可能 7 次正面（70%）；抛 100 次，大概 45~55 次；<b>抛 10000 次，就非常接近 50% 了</b>。</p>
+      <div class="note"><span class="ic">📊</span><div><strong>结论：</strong><b>次数少，实际比例可以离理论值很远；次数越多，实际比例越靠近理论可能性。</b>右边的转盘工具转 100 次试试就看出来了。</div></div>
+      <h4 class="sub"><span class="n">8</span>设计公平的游戏</h4>
+      <p class="say"><b>公平 = 双方获胜的可能性相等。</b></p>
+      <p class="say">「掷骰子，点数大于 3 甲赢，小于 3 乙赢」—— <b>不公平</b>：甲有 4、5、6 三种，乙只有 1、2 两种，还漏了 3。</p>
+      <p class="say">改公平：<b>「点数是双数甲赢，单数乙赢」</b>（3 比 3）；或者<b>「大于 3 甲赢，不大于 3 乙赢」</b>（3 比 3）。</p>
+      <div class="note"><span class="ic">⚖️</span><div><strong>检查公平的方法：</strong><b>把所有可能的结果一个不漏地列出来，数一数各方各占几种。</b>相等才公平。</div></div>
+      <h4 class="sub"><span class="n">9</span>用可能性做决定</h4>
+      <p class="say">「天气预报说明天降水概率 80%」→ 不是「80% 的地方会下雨」，也不是「下 80% 的时间」，而是<b>「像明天这样的天气条件下，历史上大约 80% 的情况下会下雨」</b> —— 所以<b>该带伞</b>。</p>
+      <div class="note"><span class="ic">🎯</span><div><strong>新教材很看重这一步：</strong>回答这类题要说两句话：<b>① 可能性是多少 ② 所以应该怎么做。</b>只写一句会丢分。</div></div>
+      <h4 class="sub"><span class="n">10</span>常考坑，一次过完</h4>
+      <table class="tb"><tr><th>说法</th><th>对错</th></tr><tr><td>袋里有红白球，一定能摸到红球</td><td>×　只是<b>可能</b></td></tr><tr><td>可能性大的事件一定发生</td><td>×　只是趋势</td></tr><tr><td>抛硬币 10 次，一定 5 次正面</td><td>×　次数少偏差可以很大</td></tr><tr><td>必然事件的可能性是 1</td><td>√</td></tr><tr><td>不可能事件的可能性是 0</td><td>√</td></tr><tr><td>所有结果的可能性加起来等于 1</td><td>√</td></tr><tr><td>转盘上红蓝各一块，可能性就相等</td><td>×　要看<b>扇形大小</b></td></tr><tr><td>「点数大于 3 甲赢，小于 3 乙赢」是公平的</td><td>×　4:2，还漏了 3</td></tr></table>
+      <div class="kj">必然 <span>1</span>　不可能 <span>0</span>　可能 <span>介于 0 和 1</span><br>份数多<span>可能性大</span>　但<span>不保证某一次</span>　次数多<span>才接近</span></div>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">转盘 · 可能性大小</div>
+        <div class="row">
+          <span class="lbl">红</span><span class="stepper"><button data-sp="r,-1">−</button>
+            <span class="v" id="spRv">3</span><button data-sp="r,1">＋</button></span>
+          <span class="lbl">蓝</span><span class="stepper"><button data-sp="b,-1">−</button>
+            <span class="v" id="spBv">1</span><button data-sp="b,1">＋</button></span>
+          <span class="lbl">黄</span><span class="stepper"><button data-sp="y,-1">−</button>
+            <span class="v" id="spYv">0</span><button data-sp="y,1">＋</button></span>
+        </div>
+        <div class="svgbox"><svg id="spSvg" viewBox="0 0 300 300" width="300" height="300"
+            role="img" aria-label="转盘"></svg></div>
+        <div class="row" style="margin-top:10px;justify-content:center">
+          <button class="btn sm pri" id="spGo">转 1 次</button>
+          <button class="btn sm" id="spGo100">转 100 次</button>
+          <button class="btn sm" id="spClr">清空记录</button>
+        </div>
+        <table class="mini" id="spTb"></table>
+        <div class="stepnote" id="spNote">—</div>
+      </div>
+
+      <div class="tool">
+        <div class="tt">三句话说清可能性</div>
+        <table class="mini">
+          <tr><th>情况</th><th>怎么说</th></tr>
+          <tr><td>一定会发生</td><td><b>必然</b>（太阳从东边升起）</td></tr>
+          <tr><td>一定不会发生</td><td><b>不可能</b>（掷骰子掷出 7）</td></tr>
+          <tr><td>可能发生也可能不发生</td><td><b>可能</b>（明天下雨）</td></tr>
+        </table>
+        <div class="stepnote"><b>份数多 → 可能性大。</b>但可能性大<b>不等于</b>一定发生 ——
+          转 4 次也可能一次红都没转到。<b>次数越多，实际比例才越接近理论上的可能性</b>。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="quiz chap" id="q_u7" style="--lc:var(--orange)">
+  <h2>📝 七 可能性 · 本章练习（10 题）</h2>
+  <div class="qbody" data-bank="u7"></div>
+</section>
+<section class="lv" id="u8" style="--lc:var(--mint)">
+  <div class="lv-head"><div class="lv-badge">八</div><h2>复习与关联</h2><span class="tag">把线接上</span></div>
+  <div class="lv-body">
+    <div class="talk">
+      <h4 class="sub"><span class="n">1</span>数的运算，一条线串起来</h4>
+      <p class="say">整数乘除法 → 小数乘除法，<b>算理一模一样，只多了一个「小数点点在哪」的问题</b>。</p>
+      <table class="tb"><tr><th>运算</th><th>关键一句</th></tr><tr><td>小数乘法</td><td>积的小数位数 = 两个因数小数位数之<b>和</b></td></tr><tr><td>小数除法</td><td><b>除数</b>有几位小数，两个数一起右移几位</td></tr><tr><td>积和 1 比</td><td>乘 &lt;1 的数变小，乘 &gt;1 的数变大</td></tr><tr><td>商和 1 比</td><td>除以 &lt;1 的数变大，除以 &gt;1 的数变小</td></tr></table>
+      <h4 class="sub"><span class="n">2</span>图形与几何，一条线串起来</h4>
+      <p class="say"><b>观察简单组合体</b>：从立体到平面（三视图），再从平面还原回立体。</p>
+      <p class="say"><b>图形的运动</b>：平移、旋转、轴对称 —— 形状大小都不变。</p>
+      <p class="say"><b>多边形的面积</b>：全部靠<b>转化</b>推出来，长方形是所有公式的源头。</p>
+      <div class="note"><span class="ic">🔗</span><div><strong>三块是连着的：</strong>密铺用到<b>角</b>和<b>平移</b>；面积推导用到<b>割补（平移）</b>和<b>拼合（旋转 180°）</b>。</div></div>
+      <h4 class="sub"><span class="n">3</span>字母与关系</h4>
+      <p class="say">四年级学的<b>加法模型</b>（部分＋部分＝总量）和<b>乘法模型</b>（单一量×数量＝总量），现在能用字母一行写完：</p>
+      <p class="say"><b>a ＋ b = c</b>　　<b>a × n = 总量</b>　　<b>s = vt</b>　　<b>总价 = 单价 × 数量</b></p>
+      <div class="note"><span class="ic">💡</span><div><strong>这就是代数的意义：</strong><b>把「一类问题」的关系一次写清，而不是一道一道地算。</b></div></div>
+      <h4 class="sub"><span class="n">4</span>统计与概率</h4>
+      <p class="say">三年级<b>收集整理已经发生的数据</b>；五年级开始想<b>还没发生的事</b> —— 这就是可能性。</p>
+      <p class="say">两件事其实是一件事的两头：<b>用过去的数据（频率），去估计未来的可能性（概率）</b>。试验次数越多，两者越接近。</p>
+      <h4 class="sub"><span class="n">5</span>期末复习怎么做最省力</h4>
+      <p class="say">① <b>先做本册的期末大挑战</b>（就在下面），错哪补哪；</p>
+      <p class="say">② 错题回到<b>对应那一章</b>，把讲解和「为什么」逐条读一遍；</p>
+      <p class="say">③ <b>右边的工具动手拖一遍</b> —— 面积公式和图形运动，拖一遍胜过读十遍；</p>
+      <p class="say">④ 每章末尾的<b>黑底口诀条</b>是「要能一口气说出来的」，考前只看这些就够。</p>
+    </div>
+    <div class="play">
+      <div class="tool">
+        <div class="tt">知识串起来</div>
+        <table class="mini">
+          <tr><th>这一块</th><th>和谁连着</th><th>连在哪</th></tr>
+          <tr><td><b>小数乘法</b></td><td>整数乘法 · 积的变化规律</td><td>先当整数算 → 再点小数点；一个因数扩大几倍积就扩大几倍</td></tr><tr><td><b>小数除法</b></td><td>整数除法 · 商不变的性质</td><td>除数变整数靠「两个数同时乘 10」，商才不变</td></tr><tr><td><b>图形的运动</b></td><td>三下的平移旋转 · 轴对称</td><td>从「认一认」升级到「在方格纸上画出来」</td></tr><tr><td><b>用字母表示数</b></td><td>四上的加法模型和乘法模型</td><td>模型里的三个量，现在用字母写成式子</td></tr><tr><td><b>多边形的面积</b></td><td>三下的长方形面积</td><td>全部靠「转化成长方形」推出来</td></tr><tr><td><b>有趣的密铺</b></td><td>三上的角 · 四上的多边形</td><td>密铺的判定就是「角度凑 360°」</td></tr><tr><td><b>可能性</b></td><td>三下的数据收集与整理</td><td>从「已经发生的数据」走到「还没发生的事件」</td></tr>
+        </table>
+        <div class="stepnote">复习不是把每一章再读一遍，而是<b>把它们之间的线接上</b> ——
+          能说出「这个知识从哪来、又去哪」，才算真的学会了。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="pits" id="pits">
+  <h2>⚠️ 上册最爱扣分的 14 个坑</h2>
+  <div class="pitlist">
+    <div class="pit"><h3>只看一个方向就下结论</h3><p>同一视图对应多种摆法。<b>至少看两个方向。</b></p></div>
+    <div class="pit"><h3>「至少」当成「一定」</h3><p>上面 3 格、前面 2 层，至少 4 个，<b>但最多可以是 6 个</b>。</p></div>
+    <div class="pit"><h3>小数乘法位数不够硬点</h3><p>0.05×0.3 要 3 位小数，<b>前面补 0</b> → 0.015，不是 0.15。</p></div>
+    <div class="pit"><h3>「乘小数一定变小」</h3><p>1.2 也是小数。<b>要说「乘比 1 小的数」。</b></p></div>
+    <div class="pit"><h3>小数除法只移了除数</h3><p>被除数<b>也要</b>移同样多位，位数不够<b>末尾添 0</b>。</p></div>
+    <div class="pit"><h3>近似数写成「=」</h3><p>近似数一律用 <b>≈</b>；1.7 保留两位要写 <b>1.70</b>。</p></div>
+    <div class="pit"><h3>进一法和去尾法混用</h3><p>问自己：<b>余下的还要不要？</b>要 → 进一，不要 → 去尾。</p></div>
+    <div class="pit"><h3>平行四边形用斜边当高</h3><p><b>高一定垂直于底。</b>题目多给斜边就是来骗你的。</p></div>
+    <div class="pit"><h3>三角形、梯形忘了 ÷2</h3><p>全单元失分第一名。<b>写完先看式子里有没有 ÷2。</b></p></div>
+    <div class="pit"><h3>反过来求高忘了 ×2</h3><p><b>高 = 面积 × 2 ÷ 底。</b>带 ÷2 的公式反过来先 ×2。</p></div>
+    <div class="pit"><h3>面积单位进率串了</h3><p>平方米↔公顷 是 <b>10000</b>，公顷↔平方千米 是 <b>100</b>。</p></div>
+    <div class="pit"><h3>长方形对称轴数成 4 条</h3><p><b>只有 2 条</b>，对角线折过去不重合。</p></div>
+    <div class="pit"><h3>2a 和 a² 搞混</h3><p><b>2a = a＋a，a² = a×a。</b>只有 a=0 或 2 时相等。</p></div>
+    <div class="pit"><h3>以为可能性大就一定发生</h3><p><b>只是趋势。</b>次数越多，实际比例才越接近理论值。</p></div>
+  </div>
+</section>
+<section class="quiz" id="quiz">
+  <h2>🏆 八 复习与关联 —— 期末大挑战（18 题）</h2>
+  <div class="qbody" id="quizBody"></div>
+</section>
+<footer>
+  单元与页码按人教版《数学·五年级上册》（2026 年审定）官方电子课本目录核对<br>一 观察简单组合体(1) / 二 小数乘法(7) / 三 小数除法(24) / 四 图形的运动(39) /<br>五 用字母表示数和数量关系(55) / 六 多边形的面积(72) / 有趣的密铺(95) / 七 可能性(98) / 八 复习与关联(107)
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var CN=["零","一","二","三","四","五","六","七","八","九"];
+var NS="http://www.w3.org/2000/svg";
+var mk=function(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e};
+var U={
+ u1:["一 观察简单组合体","var(--sky)"],
+ u2:["二 小数乘法","var(--orange)"],
+ u3:["三 小数除法","var(--mint)"],
+ u4:["四 图形的运动","var(--grape)"],
+ u5:["五 用字母表示数和数量关系","var(--rose)"],
+ u6:["六 多边形的面积","var(--sky)"],
+ s1:["实践 有趣的密铺","var(--yellow)"],
+ u7:["七 可能性","var(--orange)"],
+ u8:["八 复习与关联","var(--mint)"]};
+var BANK={
+ u1: [
+ ["摆组合体时，每个小正方体（　）。",["至少要有一个面和其他小正方体重合","只碰一条棱也可以","可以悬空"],0,"规则就是<b>面贴面</b>：至少有一个面和别的小正方体重合，不能只碰棱或角，也不能悬空。"],
+ ["从前面看，看到的是物体的（　）。",["宽和高","厚和高","宽和厚"],0,"前面看 <b>宽×高</b>，左面看 <b>厚×高</b>，上面看 <b>宽×厚</b>。"],
+ ["从上面看一摞堆了 3 层的小正方体，看到几格？",["1 格","3 格"],0,"从上面看<b>不管堆多高，一摞只算一格</b>。"],
+ ["从上面看是 3 格，从前面看最高 2 层，<b>至少</b>用几个小正方体？",["4 个","3 个","6 个"],0,"3 摞每摞 1 个，再把其中一摞垒到 2 层：3 ＋ 1 = <b>4 个</b>。最多是 3×2 = 6 个。"],
+ ["上题中<b>最多</b>用几个？",["6 个","4 个","5 个"],0,"3 摞<b>全都</b>垒到 2 层 → 3 × 2 = <b>6 个</b>。"],
+ ["只看一个方向，能确定组合体的摆法吗？",["不能","能"],0,"同一个视图能对应好几种摆法，<b>至少要看两个方向</b>，而且三个方向都看了也可能有多种。"],
+ ["从左面看和从右面看，下面说法对的是（　）。",["格子数一样，左右相反","格子数不一样","完全相同"],0,"像照镜子：<b>格子个数一样，左右翻过来</b>。给左视图问右视图，直接左右翻。"],
+ ["从上面看一个立着的圆柱，看到的是（　）。",["长方形","圆","正方形"],1,"圆柱<b>侧面看长方形，上面看圆</b>。球才是哪个方向看都是圆。"],
+ ["一个物体从前面看是正方形，它一定是正方体吗？",["一定是","不一定"],1,"也可能是又扁又长的长方体，<b>厚度藏在后面看不见</b>。"],
+ ["在方格纸上画视图，正确做法是（　）。",["只画轮廓，一格一格涂满","要画出立体感和阴影","远的画小一点"],0,"视图是<b>影子</b>，只有轮廓，没有远近深浅。"]
+],
+ u2: [
+ ["<em>0.8 × 3 = （　）</em>",["2.4","24","0.24"],0,"先算 8×3=24，0.8 有 1 位小数 → 从右数 1 位点上 → <b>2.4</b>。"],
+ ["<em>0.56 × 0.4 = （　）</em>",["0.224","2.24","0.0224"],0,"56×4=224；0.56 有 2 位、0.4 有 1 位，<b>共 3 位</b> → 0.224。"],
+ ["<em>0.05 × 0.3 = （　）</em>",["0.015","0.15","1.5"],0,"5×3=15，要 3 位小数，<b>位数不够前面补 0</b> → 0.015。"],
+ ["积的小数位数等于（　）。",["两个因数小数位数之和","两个因数小数位数之差","较多的那个"],0,"这是小数乘法唯一要记的规则。"],
+ ["<em>2.5 × 0.4 = （　）</em>",["1","1.00","10"],0,"点完是 1.00，<b>末尾的 0 要去掉</b> → 1。注意顺序：先点小数点，再化简。"],
+ ["下面说法正确的是（　）。",["一个数乘比 1 小的数，积比原数小","一个数乘小数，积一定比原数小","一个数乘小数，积一定比原数大"],0,"1.2 也是小数，乘了变大。<b>要说「乘比 1 小的数」才对。</b>"],
+ ["<em>6 × 1.2</em> 的积和 6 比（　）。",["大","小","相等"],0,"乘数 1.2 <b>比 1 大</b>，积比原数大。"],
+ ["<em>0.224</em> 保留两位小数约是（　）。",["0.22","0.23","0.2"],0,"千分位是 4，<b>不满 5 舍去</b> → ≈0.22。近似数要写「≈」。"],
+ ["<em>1.7</em> 保留两位小数应写成（　）。",["1.70","1.7","2.00"],0,"<b>保留位数不够时末尾的 0 要留着</b>，1.70 才表示精确到百分位。"],
+ ["<em>20 − 2.5 × 4 = （　）</em>",["10","70","17.5"],0,"<b>先乘后减</b>：2.5×4=10，20−10=10。别写成 (20−2.5)×4。"],
+ ["简算 <em>0.25 × 8.5 × 4</em> 最快的办法是（　）。",["先算 0.25 × 4","先算 0.25 × 8.5","从左往右硬算"],0,"<b>0.25 × 4 = 1</b> 是黄金搭档，先凑整 → 1 × 8.5 = 8.5。"],
+ ["<em>3.6 × 99 ＋ 3.6 = （　）</em>",["360","356.4","363.6"],0,"提公因数：3.6 × (99＋1) = 3.6 × 100 = <b>360</b>。"],
+ ["<em>2.4 × 99 = （　）</em>",["237.6","240","242.4"],0,"2.4 × 100 − 2.4 = 240 − 2.4 = <b>237.6</b>。"],
+ ["出租车 3 km 以内 7 元，超过部分每千米 1.5 元（不足 1 km 按 1 km 算）。坐 6.3 km 要（　）。",["13 元","11.95 元","12 元"],0,"超出 6.3−3=3.3 km，<b>不足 1 km 按 1 km</b> → 按 4 km 算：1.5×4=6，7＋6=<b>13 元</b>。"]
+],
+ u3: [
+ ["<em>22.4 ÷ 4 = （　）</em>",["5.6","56","0.56"],0,"像整数一样除，<b>商的小数点和被除数的小数点对齐</b>。"],
+ ["<em>1.8 ÷ 4 = （　）</em>",["0.45","4.5",".45"],0,"整数部分 1 不够除 4，<b>个位商 0</b>，写成 0.45。"],
+ ["<em>7.98 ÷ 4.2</em> 应该怎么算？",["变成 79.8 ÷ 42","变成 798 ÷ 42","变成 7.98 ÷ 42"],0,"<b>除数有 1 位小数 → 两个数都右移 1 位</b> → 79.8 ÷ 42 = 1.9。"],
+ ["<em>21 ÷ 1.5</em> 变成整数除法是（　）。",["210 ÷ 15","21 ÷ 15","2100 ÷ 15"],0,"除数右移 1 位变 15，被除数 21 也右移 1 位，<b>位数不够末尾添 0</b> → 210。"],
+ ["被除数和除数同时乘 10，商（　）。",["不变","扩大 10 倍","缩小 10 倍"],0,"这叫<b>商不变的性质</b>，是小数除法移小数点的依据。"],
+ ["<em>2 ÷ 3</em> 保留一位小数约是（　）。",["0.7","0.6","0.66"],0,"<b>多除一位</b>得 0.66，第二位是 6 满 5 进 1 → ≈0.7。"],
+ ["<em>1 ÷ 3 = 0.333…</em>，它的循环节是（　）。",["3","33","0.3"],0,"重复的那一段叫循环节，这里就是一个 <b>3</b>。简写成 0.3̇。"],
+ ["<em>0.4666…</em> 的循环节是（　）。",["6","46","466"],0,"<b>循环节不一定从小数点后第一位开始</b>，前面那个 4 不循环。"],
+ ["下面哪个是<b>无限不循环</b>小数？",["π = 3.14159…","0.3̇","0.25"],0,"π 无限且没有循环节。<b>循环小数一定无限，无限小数不一定循环。</b>"],
+ ["<em>6 ÷ 0.5</em> 的商和 6 比（　）。",["大","小","相等"],0,"除数 0.5 <b>比 1 小</b>，商比被除数大（6÷0.5=12）。"],
+ ["下面说法正确的是（　）。",["除以比 1 小的数，商比原数大","除法一定让数变小","商一定比被除数小"],0,"和乘法正好反着：<b>乘小数变小，除小数变大。</b>"],
+ ["每个瓶子装 0.4 kg 香油，2.5 kg 香油要几个瓶子？",["7 个","6 个","6.25 个"],0,"2.5÷0.4=6.25，<b>剩下的也得装</b> → 用<b>进一法</b>，7 个。"],
+ ["25 kg 面粉，每袋装 3 kg，能装几袋？",["8 袋","9 袋","8.3 袋"],0,"25÷3≈8.3，<b>不够一袋不算</b> → 用<b>去尾法</b>，8 袋。"],
+ ["商的小数点应该和（　）对齐。",["移动后被除数的小数点","原来被除数的小数点","除数的小数点"],0,"移完小数点之后，商的小数点对着<b>新的</b>被除数小数点。"]
+],
+ u4: [
+ ["描述一次平移要说清（　）。",["方向和距离","中心和角度","对称轴"],0,"<b>平移 = 方向 ＋ 距离</b>（2 件事）；旋转是中心＋方向＋角度（3 件事）。"],
+ ["描述一次旋转要说清几件事？",["3 件：中心、方向、角度","2 件：方向和距离","1 件：角度"],0,"少说一件就定不下来。方向说<b>顺时针 / 逆时针</b>。"],
+ ["「向右平移 5 格」的意思是（　）。",["每个点都往右数 5 格","把图形挪到第 5 格","把图形放大 5 倍"],0,"平移是<b>每一个点</b>都走同样的方向、同样的格数。"],
+ ["一个图形旋转 <b>180°</b> 后（　）。",["正好倒过来","完全一样","变大了"],0,"90° 转一个直角，<b>180° 转半圈正好倒过来</b>，360° 回到原处。"],
+ ["旋转前后，每个点到旋转中心的距离（　）。",["不变","变大","变小"],0,"这是画旋转图形最有用的性质。"],
+ ["轴对称图形中，对应点连线（　）。",["被对称轴垂直平分","和对称轴平行","长度等于对称轴"],0,"说白了就是<b>对应点到对称轴的距离相等</b>。"],
+ ["<b>长方形</b>有几条对称轴？",["2 条","4 条","0 条"],0,"只有 2 条。<b>对角线折过去不重合</b>，不算对称轴 —— 这一条年年考。"],
+ ["<b>正方形</b>有几条对称轴？",["4 条","2 条","无数条"],0,"上下、左右、两条对角线，共 4 条。"],
+ ["下面哪个图形<b>不是</b>轴对称图形？",["一般的平行四边形","等腰梯形","圆"],0,"一般的平行四边形<b>0 条</b>对称轴，它是中心对称（转 180° 重合），不是轴对称。"],
+ ["<b>圆</b>有几条对称轴？",["无数条","1 条","4 条"],0,"任何一条直径所在的直线都是对称轴。"],
+ ["摩天轮转动时，始终朝上的<b>座舱</b>做的是（　）。",["平移","旋转"],0,"转的是轮子；座舱<b>只换位置不换朝向</b> → 平移。"],
+ ["下面说法<b>错</b>的是（　）。",["平移改变图形的方向","旋转改变图形的方向","三种运动都不改变图形大小"],0,"<b>平移方向不变</b>，只有位置变。"]
+],
+ u5: [
+ ["「a 的 3 倍」写成（　）。",["3a","a3","a＋3"],0,"<b>数字写在字母前面</b>，乘号省略。"],
+ ["<em>a ＋ a = （　）</em>",["2a","a²","2a²"],0,"都是 a，<b>数个数</b> → 2a。相乘才是 a²。"],
+ ["<em>a × a = （　）</em>",["a²","2a","a2"],0,"写成平方，读作「a 的平方」。"],
+ ["a = 3 时，<em>2a</em> 和 <em>a²</em> 分别是（　）。",["6 和 9","6 和 6","23 和 9"],0,"2a = 2×3 = 6；a² = 3×3 = 9。<b>只有 a=0 或 a=2 时二者相等。</b>"],
+ ["a = 6 时，<em>2a ＋ 5 = （　）</em>",["17","31","26"],0,"代入：2×6＋5 = 12＋5 = 17。<b>别把 2a 当成「2 和 a 拼起来」。</b>"],
+ ["「比 a 的 3 倍少 5」写成（　）。",["3a − 5","3(a − 5)","5 − 3a"],0,"<b>从后往前读</b>：先「a 的 3 倍」= 3a，再「少 5」→ 3a − 5。"],
+ ["正方形边长 a，周长和面积分别是（　）。",["4a 和 a²","a² 和 4a","2a 和 a²"],0,"周长 C = 4a（4 条边），面积 S = a²（边长×边长）。"],
+ ["速度 v、时间 t，路程是（　）。",["vt","v ＋ t","v ÷ t"],0,"s = vt。这是用字母写数量关系最常见的一条。"],
+ ["下面哪个式子<b>不能</b>再化简？",["2a ＋ 3","a ＋ a","5a − 2a"],0,"<b>一个带字母一个不带，合不了</b>。a＋a=2a，5a−2a=3a。"],
+ ["用 <em>60 − a</em> 表示剩下的钱（共 60 元，花了 a 元），a（　）。",["不能大于 60","可以取任意数","只能取整数"],0,"<b>字母取值要符合实际</b>，花的钱不可能超过总钱数。"],
+ ["摆小棒：1 个正方形 4 根，2 个连着 7 根，3 个 10 根……第 n 个用（　）根。",["3n ＋ 1","4n","3n"],0,"<b>每多一个多 3 根</b>，第 1 个是 4 根 → 3n＋1。验算 n=3：3×3＋1=10 ✓。"],
+ ["下面说法正确的是（　）。",["a 一定比 a ＋ 1 小","2a 一定大于 a","字母只能表示整数"],0,"第二句错：a=0 时 2a=a；第三句错：字母可以是小数、分数。"]
+],
+ u6: [
+ ["平行四边形面积 = （　）。",["底 × 高","底 × 高 ÷ 2","(上底＋下底) × 高 ÷ 2"],0,"剪下一个三角形平移过去，就<b>变成长方形</b>：长＝底，宽＝高 → S = ah。"],
+ ["平行四边形底 6 cm、这条底上的高 4 cm、斜边 5 cm，面积是（　）。",["24 cm²","30 cm²","20 cm²"],0,"<b>斜边不是高！</b>面积 = 6 × 4 = 24。题目多给斜边就是来骗人的。"],
+ ["三角形面积 = （　）。",["底 × 高 ÷ 2","底 × 高","底 ＋ 高"],0,"<b>两个完全一样的三角形能拼成平行四边形</b>，所以一个是它的一半。"],
+ ["三角形底 8 cm、高 5 cm，面积是（　）。",["20 cm²","40 cm²","13 cm²"],0,"8 × 5 ÷ 2 = 20。<b>那个 ÷2 是全单元失分第一名。</b>"],
+ ["三角形面积 24 cm²、底 8 cm，高是（　）。",["6 cm","3 cm","12 cm"],0,"<b>高 = 面积 × 2 ÷ 底</b> = 24×2÷8 = 6。凡是带 ÷2 的公式，反过来先 ×2。"],
+ ["梯形面积 = （　）。",["(上底＋下底) × 高 ÷ 2","上底 × 下底 ÷ 2","(上底＋下底) × 高"],0,"两个一样的梯形拼成平行四边形，底正好是 (a＋b)。"],
+ ["梯形上底 3、下底 7、高 4，面积是（　）。",["20","40","14"],0,"(3＋7) × 4 ÷ 2 = 20。"],
+ ["底相等、高也相等的两个三角形，面积（　）。",["一定相等","不一定相等","一定不相等"],0,"面积只由底和高决定，<b>形状再不同也一样大</b>。"],
+ ["面积相等的两个三角形，底和高（　）。",["不一定分别相等","一定分别相等","一定不相等"],0,"可能是「底大高小」换「底小高大」。<b>反过来不成立。</b>"],
+ ["<em>1 公顷 = （　）平方米</em>",["10000","100","1000"],0,"公顷是 <b>100 m × 100 m</b> = 10000 平方米。"],
+ ["<em>1 平方千米 = （　）公顷</em>",["100","1000","10000"],0,"1 km² = 1000m×1000m = 1000000 m² = <b>100 公顷</b>。"],
+ ["<em>3 公顷 = （　）平方米</em>",["30000","300","3000"],0,"×10000 → 30000。"],
+ ["一个标准足球场的面积大约是（　）。",["0.7 公顷","7 公顷","0.7 平方千米"],0,"<b>1 公顷 ≈ 1.4 个足球场</b>，1 平方千米 ≈ 140 个足球场。"],
+ ["求组合图形面积，可以（　）。",["分割相加，或补全再减","只能数格子","只能用三角形公式"],0,"<b>分割法</b>和<b>填补法</b>都行，看题目给全了哪些边长。"]
+],
+ s1: [
+ ["密铺的意思是（　）。",["既不重叠又不留空隙地铺满","只要铺满就行","图形要一样大"],0,"两个条件都要满足：<b>不重叠、不留缝</b>。"],
+ ["判断能不能密铺，要看（　）。",["顶点处几个角加起来是不是 360°","图形是不是正多边形","边长一样不一样"],0,"<b>围着一个顶点转一圈是 360°</b>，这是唯一标准。"],
+ ["下面哪种正多边形<b>不能</b>单独密铺？",["正五边形","正六边形","正三角形"],0,"正五边形每个角 108°，360÷108 不是整数 —— 3 个差 36°，4 个超 72°。"],
+ ["正多边形里能单独密铺的有（　）种。",["3","4","5"],0,"只有<b>正三角形、正方形、正六边形</b>三种。"],
+ ["任意四边形能密铺吗？",["能","不能"],0,"四边形内角和 <b>360°</b>，四个角围一个顶点正好转一圈。任意三角形也能。"],
+ ["正八边形（135°）配上（　）就能密铺。",["正方形","正三角形","正六边形"],0,"135 × 2 ＋ 90 = <b>360°</b>。几种搭配着铺，可能性大得多。"]
+],
+ u7: [
+ ["「掷一个骰子掷出 7」属于（　）。",["不可能","可能","必然"],0,"骰子只有 1~6，掷出 7 <b>一定不会发生</b>。"],
+ ["袋里 3 个红球 1 个蓝球，摸出红球的可能性是（　）。",["3/4","1/4","1/3"],0,"<b>可能性 = 符合要求的份数 ÷ 总份数</b> = 3/4。"],
+ ["所有结果的可能性加起来等于（　）。",["1","0","100"],0,"3/4 ＋ 1/4 = 1。<b>必然事件是 1，不可能事件是 0。</b>"],
+ ["袋里 9 个红球 1 个白球，摸 1 次（　）。",["可能摸到白球","一定摸到红球","不可能摸到白球"],0,"<b>可能性大不等于一定发生。</b>这是本单元最大的坑。"],
+ ["抛硬币 10 次，正面朝上（　）。",["可能不是 5 次","一定是 5 次","一定超过 5 次"],0,"<b>次数少，偏差可以很大</b>；次数越多才越接近 1/2。"],
+ ["转盘上红、蓝各一块，转到红的可能性和蓝相等吗？",["要看扇形大小才知道","一定相等","一定不相等"],0,"<b>转盘看扇形的大小（圆心角），不是数块数。</b>"],
+ ["「掷骰子，点数大于 3 甲赢，小于 3 乙赢」这个游戏（　）。",["不公平","公平"],0,"甲有 4、5、6 三种，乙只有 1、2 两种，<b>还漏了 3</b>。"],
+ ["把上题改公平，可以是（　）。",["点数是双数甲赢，单数乙赢","点数大于 2 甲赢","点数是 6 甲赢"],0,"双数 2、4、6 和单数 1、3、5 各 3 种，<b>3 比 3 才公平</b>。"],
+ ["天气预报说明天降水概率 80%，应该（　）。",["带伞","不带伞，因为不一定下雨","80% 的时间带伞"],0,"可能性很大就该做准备。回答这类题要说<b>「可能性是多少」＋「所以怎么做」</b>。"],
+ ["检查一个游戏是否公平，办法是（　）。",["把所有可能结果列全，数各方各占几种","试玩几次看谁赢","看规则写得长不长"],0,"<b>一个不漏地列出来</b>，各方种数相等才公平。"]
+]
+};
+var QUIZ=[
+ ["u1","从上面看是 3 格，从前面看最高 2 层，至少几个小正方体？",["4 个","3 个","6 个"],0,"上面定摞数（3 摞），前面定层数（最高 2 层）：3＋1 = 4 个。"],
+ ["u1","从左面看和从右面看，格子数（　）。",["一样，左右相反","不一样"],0,"像照镜子。"],
+ ["u2","<em>0.56 × 0.4 = （　）</em>",["0.224","2.24"],0,"积的小数位数 = 2＋1 = 3 位。"],
+ ["u2","<em>0.05 × 0.3 = （　）</em>",["0.015","0.15"],0,"位数不够，<b>前面补 0</b>。"],
+ ["u2","<em>6 × 0.4</em> 的积和 6 比（　）。",["小","大","相等"],0,"乘比 1 小的数，积变小。"],
+ ["u3","<em>7.98 ÷ 4.2</em> 变成整数除法是（　）。",["79.8 ÷ 42","798 ÷ 42"],0,"除数 1 位小数 → 两个数都右移 1 位。"],
+ ["u3","<em>2 ÷ 3</em> 保留一位小数约是（　）。",["0.7","0.6"],0,"多除一位得 0.66，满 5 进 1。"],
+ ["u3","每瓶装 0.4 kg，2.5 kg 要几个瓶子？",["7 个","6 个"],0,"进一法：6.25 → 7 个。"],
+ ["u4","长方形有几条对称轴？",["2 条","4 条"],0,"对角线折过去不重合。"],
+ ["u4","平移会改变图形的方向吗？",["不会","会"],0,"平移只改位置，<b>朝向不变</b>。"],
+ ["u5","<em>a ＋ a = （　）</em>",["2a","a²"],0,"相加数个数，相乘才是平方。"],
+ ["u5","「比 a 的 3 倍少 5」写成（　）。",["3a − 5","3(a − 5)"],0,"从后往前读。"],
+ ["u6","三角形底 8、高 5，面积是（　）。",["20","40"],0,"8×5÷2 = 20，<b>÷2 别忘</b>。"],
+ ["u6","梯形上底 3、下底 7、高 4，面积是（　）。",["20","40"],0,"(3＋7)×4÷2 = 20。"],
+ ["u6","<em>1 公顷 = （　）平方米</em>",["10000","100"],0,"100 m × 100 m。"],
+ ["s1","下面哪种正多边形不能单独密铺？",["正五边形","正六边形"],0,"108° 除不进 360°。"],
+ ["u7","袋里 3 红 1 蓝，摸到红球的可能性是（　）。",["3/4","1/4"],0,"符合要求的份数 ÷ 总份数。"],
+ ["u7","「可能性大」是否意味着一定发生？",["不是","是"],0,"可能性大只是趋势，不保证某一次。"]
+];
+function buildQuiz(list,box){
+  var el=$(box); if(!el) return;
+  list=list.map(function(q){return q.length>=5?q:[null].concat(q)});
+  var right=0,done=0,total=list.length;
+  el.innerHTML=list.map(function(q,i){
+    var u=q[0]?(U[q[0]]||["",""]):null;
+    return '<div class="q" data-i="'+i+'">'
+      +'<div class="qt">'+(u?'<span class="utag" style="--ut:'+u[1]+'">'+u[0]+'</span>':'')+'<em>'+(i+1)+'.</em> '+q[1]+'</div>'
+      +'<div class="opts">'+q[2].map(function(o,j){return '<button class="opt" data-j="'+j+'">'+o+'</button>'}).join("")+'</div>'
+      +'<div class="fb"></div><div class="trap"><span class="tl">为什么</span><span></span></div></div>';
+  }).join("")+'<div class="score" id="'+box.slice(1)+'Sc">答对 <span>0</span> / '+total+'</div>';
+  el.addEventListener("click",function(e){
+    var b=e.target.closest(".opt"); if(!b||b.disabled) return;
+    var qd=b.closest(".q"), i=+qd.dataset.i, j=+b.dataset.j, q=list[i];
+    qd.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+    var ok=(j===q[3]);
+    b.classList.add(ok?"right":"wrong");
+    if(!ok) qd.querySelectorAll(".opt")[q[3]].classList.add("right");
+    qd.querySelector(".fb").innerHTML = ok?"<b>对了！</b>":"<b>正确答案："+q[2][q[3]]+"</b>";
+    var t=qd.querySelector(".trap");
+    t.classList.add("show"); t.querySelectorAll("span")[1].innerHTML=q[4];
+    done++; if(ok) right++;
+    var sc=$(box+"Sc"); if(sc) sc.innerHTML="答对 <span>"+right+"</span> / "+total+(done===total?(right===total?"　全对！这一册你拿下了 🎉":(right>=total*0.8?"　很稳，把错的那几道再看一遍":"　别急，把「为什么」逐条读一遍再来一轮")):"");
+  });
+}
+
+function init(){
+
+  (function(){
+    var P="v3";
+    var W=3,D=3;
+    var SH={L:[[1,1,0],[1,0,0],[0,0,0]],T:[[1,1,1],[0,1,0],[0,0,0]],
+            S:[[1,2,3],[0,0,0],[0,0,0]],C:[[2,2,0],[2,2,0],[0,0,0]],
+            R:[[1,1,1],[1,0,0],[0,0,0]]};
+    var h=SH.L.map(function(r){return r.slice()});
+    function total(){var t=0;for(var y=0;y<D;y++)for(var x=0;x<W;x++)t+=h[y][x];return t}
+    function plan(){
+      var box=$("#"+P+"Plan"); box.innerHTML="";
+      var g=document.createElement("div");
+      g.style.cssText="display:grid;grid-template-columns:repeat("+W+",46px);gap:5px;justify-content:center";
+      for(var y=0;y<D;y++)for(var x=0;x<W;x++){
+        var b=document.createElement("button");
+        b.type="button"; b.dataset.x=x; b.dataset.y=y;
+        b.textContent=h[y][x]||"";
+        b.style.cssText="height:46px;border:2px solid var(--ink);border-radius:9px;cursor:pointer;"
+          +"font-family:Fredoka,sans-serif;font-size:17px;font-weight:700;"
+          +"background:"+(h[y][x]?"var(--sky)":"var(--card)")+";color:"+(h[y][x]?"#fff":"var(--soft)");
+        g.appendChild(b);
+      }
+      box.appendChild(g);
+      var t=document.createElement("div");
+      t.className="lbl"; t.style.cssText="text-align:center;margin-top:6px";
+      t.textContent="俯视格子里的数字 = 那一摞有几层";
+      box.appendChild(t);
+    }
+    function iso(){
+      var svg=$("#"+P+"Iso"); if(!svg) return; svg.innerHTML="";
+      var a=26,b=15,hh=30,OX=170,OY=48;
+      var cells=[];
+      for(var y=0;y<D;y++)for(var x=0;x<W;x++)for(var z=0;z<h[y][x];z++)cells.push([x,y,z]);
+      cells.sort(function(p,q){return (p[0]+p[1])-(q[0]+q[1])||p[2]-q[2]});
+      cells.forEach(function(c){
+        var x=c[0],y=c[1],z=c[2];
+        var px=OX+(x-y)*a, py=OY+(x+y)*b-z*hh;
+        function poly(pts,fill){
+          var e=mk("polygon",{points:pts,fill:fill,stroke:"#16202B","stroke-width":2.2});
+          svg.appendChild(e);
+        }
+        poly([px-a,py+b,px,py+2*b,px,py+2*b+hh,px-a,py+b+hh].join(" "),"#1C54A6");
+        poly([px,py+2*b,px+a,py+b,px+a,py+b+hh,px,py+2*b+hh].join(" "),"#2469CD");
+        poly([px,py,px+a,py+b,px,py+2*b,px-a,py+b].join(" "),"#2D7FF9");
+      });
+      var t=mk("text",{x:170,y:222,"text-anchor":"middle","font-size":"13",fill:"#5C6E7E"});
+      t.textContent="一共 "+total()+" 个小正方体";
+      svg.appendChild(t);
+    }
+    function grids(){
+      var mh=0;
+      for(var y=0;y<D;y++)for(var x=0;x<W;x++) mh=Math.max(mh,h[y][x]);
+      mh=Math.max(mh,1);
+      function front(){var g=[];for(var r=0;r<mh;r++){var row=[];for(var x=0;x<W;x++){
+        var m=0;for(var y=0;y<D;y++)m=Math.max(m,h[y][x]); row.push(m>=mh-r)} g.push(row)} return [mh,W,g]}
+      function left(){var g=[];for(var r=0;r<mh;r++){var row=[];for(var y=D-1;y>=0;y--){
+        var m=0;for(var x=0;x<W;x++)m=Math.max(m,h[y][x]); row.push(m>=mh-r)} g.push(row)} return [mh,D,g]}
+      function top(){var g=[];for(var y=0;y<D;y++){var row=[];for(var x=0;x<W;x++)row.push(h[y][x]>0); g.push(row)} return [D,W,g]}
+      var box=$("#"+P+"Views"); box.innerHTML="";
+      var wrap=document.createElement("div");
+      wrap.style.cssText="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px";
+      [["从前面看",front()],["从左面看",left()],["从上面看",top()]].forEach(function(it){
+        var rows=it[1][0],cols=it[1][1],g=it[1][2];
+        var d=document.createElement("div"); d.style.cssText="text-align:center";
+        var gg=document.createElement("div");
+        gg.style.cssText="display:grid;grid-template-columns:repeat("+cols+",26px);gap:3px;"
+          +"padding:7px;border:2px solid var(--ink);border-radius:10px;background:var(--card)";
+        for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+          var s=document.createElement("span");
+          s.style.cssText="width:26px;height:26px;border-radius:5px;"
+            +(g[r][c]?"background:var(--sky);border:1.5px solid var(--ink)":"border:1.5px dashed var(--line)");
+          gg.appendChild(s);
+        }
+        d.appendChild(gg);
+        var lb=document.createElement("div"); lb.className="lbl";
+        lb.style.marginTop="5px"; lb.textContent=it[0]; d.appendChild(lb);
+        wrap.appendChild(d);
+      });
+      box.appendChild(wrap);
+    }
+    function note(){
+      var mh=0,stacks=0;
+      for(var y=0;y<D;y++)for(var x=0;x<W;x++){if(h[y][x]>0)stacks++;mh=Math.max(mh,h[y][x])}
+      $("#"+P+"Note").innerHTML="一共 <b>"+total()+"</b> 个小正方体，占 <b>"+stacks
+        +"</b> 摞，最高 <b>"+mh+"</b> 层。<br>从上面看是 <b>"+stacks
+        +" 格</b>（一摞只算一格，堆多高都一样）；从前面看有 <b>"+mh+" 行</b>。";
+    }
+    function all(){plan();iso();grids();note()}
+    $("#"+P+"Plan").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-x]"); if(!b) return;
+      var x=+b.dataset.x,y=+b.dataset.y; h[y][x]=(h[y][x]+1)%4; all();
+    });
+    document.querySelectorAll("[data-"+P+"]").forEach(function(b){
+      b.addEventListener("click",function(){
+        h=SH[b.dataset[P]].map(function(r){return r.slice()}); all();
+      });
+    });
+    all();
+
+    // ---- 还原：至少要几个 ----
+    var top=[[1,1,1],[0,1,0],[0,0,0]], hi=2;
+    function drawTop(){
+      var box=$("#"+P+"Top"); box.innerHTML="";
+      var g=document.createElement("div");
+      g.style.cssText="display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center";
+      for(var y=0;y<3;y++)for(var x=0;x<3;x++){
+        var b=document.createElement("button"); b.type="button";
+        b.dataset.tx=x; b.dataset.ty=y;
+        b.style.cssText="height:44px;border:2px solid var(--ink);border-radius:9px;cursor:pointer;"
+          +"background:"+(top[y][x]?"var(--mint)":"var(--card)");
+        g.appendChild(b);
+      }
+      box.appendChild(g);
+    }
+    function calcMin(){
+      var n=0; for(var y=0;y<3;y++)for(var x=0;x<3;x++) n+=top[y][x];
+      if(n===0){$("#"+P+"Min").textContent="—";$("#"+P+"MinS").textContent="先在上面选几个格子";return}
+      var least=n+(hi-1);   // 其余摞各 1 个，只要有一摞达到 hi
+      $("#"+P+"Min").textContent="至少 "+least+" 个";
+      $("#"+P+"MinS").innerHTML="上面看 <b>"+n+" 格</b> → 有 "+n+" 摞；前面看 <b>"
+        +hi+" 层</b> → 至少有一摞是 "+hi+" 层。<br>"+n+" 摞每摞 1 个，再把其中一摞垒到 "
+        +hi+" 层："+n+" ＋ "+(hi-1)+" = <b>"+least+" 个</b>。最多可以是 "+(n*hi)+" 个。";
+    }
+    $("#"+P+"Top").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-tx]"); if(!b) return;
+      var x=+b.dataset.tx,y=+b.dataset.ty; top[y][x]=top[y][x]?0:1; drawTop(); calcMin();
+    });
+    document.querySelectorAll("[data-"+P+"h]").forEach(function(b){
+      b.addEventListener("click",function(){
+        hi=Math.max(1,Math.min(4,hi+ +b.dataset[P+"h"]));
+        $("#"+P+"Hv").textContent=hi; calcMin();
+      });
+    });
+    drawTop(); calcMin();
+  })();
+
+
+  (function(){
+    var P="dm";
+    function dp(s){var i=s.indexOf(".");return i<0?0:s.length-i-1}
+    function digits(s){return s.replace(".","").replace(/^0+(?=\d)/,"")}
+    function draw(){
+      var sa=$("#"+P+"A").value.trim(), sb=$("#"+P+"B").value.trim();
+      var a=parseFloat(sa), b=parseFloat(sb);
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      if(!isFinite(a)||!isFinite(b)||a<0||b<0){
+        $("#"+P+"Note").textContent="请输入两个非负的数（可以带小数点）"; return;
+      }
+      var da=dp(sa), db=dp(sb), dt=da+db;
+      var ia=digits(sa)||"0", ib=digits(sb)||"0";
+      var prodInt=String(Math.round(parseFloat(ia)*parseFloat(ib)));
+      // 用整数运算避免浮点误差
+      var exact=Math.round(a*Math.pow(10,da))*Math.round(b*Math.pow(10,db));
+      prodInt=String(exact);
+      while(prodInt.length<=dt) prodInt="0"+prodInt;
+      var res=dt?prodInt.slice(0,prodInt.length-dt)+"."+prodInt.slice(prodInt.length-dt):prodInt;
+      var resTrim=dt?res.replace(/0+$/,"").replace(/\.$/,""):res;
+      function T(x,y,s,sz,col,anch,bold){
+        var e=mk("text",{x:x,y:y,"font-size":sz||"26",fill:col||"#16202B",
+          "text-anchor":anch||"end","font-family":"Fredoka, sans-serif",
+          "font-weight":bold===false?"400":"700"});
+        e.textContent=s; svg.appendChild(e); return e;
+      }
+      var RX=300, y0=44;
+      T(RX,y0,sa,"30"); T(RX,y0+44,sb,"30"); T(RX-String(sb).length*17-26,y0+44,"×","30","#E23D7C");
+      svg.appendChild(mk("line",{x1:RX-170,y1:y0+58,x2:RX+10,y2:y0+58,
+        stroke:"#16202B","stroke-width":3}));
+      T(RX,y0+104,ia+" × "+ib+" = "+exact,"22","#5C6E7E","end",false);
+      svg.appendChild(mk("line",{x1:RX-170,y1:y0+120,x2:RX+10,y2:y0+120,
+        stroke:"#16202B","stroke-width":3}));
+      T(RX,y0+164,resTrim,"34","#0FA98B");
+      // 右边说明
+      var L=330;
+      T(L,y0,"① 先当整数算","19","#2D7FF9","start");
+      T(L,y0+30,ia+" × "+ib+" = "+exact,"19","#5C6E7E","start",false);
+      T(L,y0+70,"② 数小数位数","19","#2D7FF9","start");
+      T(L,y0+100,sa+" 有 "+da+" 位","19","#5C6E7E","start",false);
+      T(L,y0+126,sb+" 有 "+db+" 位","19","#5C6E7E","start",false);
+      T(L,y0+152,"一共 "+dt+" 位","20","#E23D7C","start");
+      T(L,y0+192,"③ 从右数 "+dt+" 位点上","19","#2D7FF9","start");
+      T(L,y0+218,res,"22","#0FA98B","start");
+      var n="<b>积的小数位数 = 两个因数的小数位数之和</b>（"+da+" ＋ "+db+" = "+dt+" 位）。";
+      if(dt>String(exact).length) n+="　整数部分不够位，<b>前面要补 0 再点小数点</b>。";
+      if(resTrim!==res) n+="　末尾的 0 可以去掉：<b>"+res+" = "+resTrim+"</b>。";
+      $("#"+P+"Note").innerHTML=n;
+    }
+    ["A","B"].forEach(function(k){
+      $("#"+P+k).addEventListener("input",draw);
+    });
+    document.querySelectorAll("[data-"+P+"]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var v=b.dataset[P].split(",");
+        $("#"+P+"A").value=v[0]; $("#"+P+"B").value=v[1]; draw();
+      });
+    });
+    draw();
+
+    function rr(){
+      var k=(+$("#"+P+"R").value)/100;
+      $("#"+P+"Rv").textContent=k.toFixed(2);
+      var v=6*k;
+      $("#"+P+"Res").textContent="6 × "+k.toFixed(2)+" = "+(Math.round(v*100)/100);
+      var s;
+      if(k<1) s="乘数 "+k.toFixed(2)+" <b>比 1 小</b>，积 "+(Math.round(v*100)/100)+" <b>比 6 小</b>";
+      else if(k>1) s="乘数 "+k.toFixed(2)+" <b>比 1 大</b>，积 "+(Math.round(v*100)/100)+" <b>比 6 大</b>";
+      else s="乘数正好是 1，积<b>等于</b> 6";
+      $("#"+P+"Cmp").innerHTML=s;
+    }
+    $("#"+P+"R").addEventListener("input",rr); rr();
+  })();
+
+
+  (function(){
+    var P="dd";
+    function dp(s){var i=s.indexOf(".");return i<0?0:s.length-i-1}
+    function shift(s,n){   // 把字符串小数右移 n 位
+      if(n<=0) return s;
+      var neg=s[0]==="-"; if(neg) s=s.slice(1);
+      var i=s.indexOf("."), ip=i<0?s:s.slice(0,i), fp=i<0?"":s.slice(i+1);
+      while(fp.length<n) fp+="0";
+      var r=(ip+fp.slice(0,n)).replace(/^0+(?=\d)/,"")+(fp.slice(n)?"."+fp.slice(n):"");
+      return (neg?"-":"")+r;
+    }
+    var cur={q:0,rep:""};
+    function longdiv(a,b){   // 返回 {s, repeat} 字符串商，检测循环
+      var A=Math.round(a*1e9), B=Math.round(b*1e9);
+      if(!B) return {s:"—",rep:""};
+      var ip=Math.floor(A/B), rem=A-ip*B, out=String(ip), seen={}, frac="", rep="";
+      if(rem===0) return {s:out,rep:""};
+      out+=".";
+      for(var i=0;i<24&&rem;i++){
+        if(seen[rem]!==undefined){ rep=frac.slice(seen[rem]); frac=frac.slice(0,seen[rem]); break }
+        seen[rem]=frac.length;
+        rem*=10; frac+=String(Math.floor(rem/B)); rem%=B;
+      }
+      return {s:out+frac,rep:rep};
+    }
+    function draw(){
+      var sa=$("#"+P+"A").value.trim(), sb=$("#"+P+"B").value.trim();
+      var a=parseFloat(sa), b=parseFloat(sb);
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      if(!isFinite(a)||!isFinite(b)||b<=0||a<0){
+        $("#"+P+"Note").textContent="被除数要非负，除数要大于 0"; return;
+      }
+      var db=dp(sb), na=shift(sa,db), nb=shift(sb,db);
+      var r=longdiv(a,b); cur=r;
+      function T(x,y,s,sz,col,anch,bold){
+        var e=mk("text",{x:x,y:y,"font-size":sz||"24",fill:col||"#16202B",
+          "text-anchor":anch||"start","font-family":"Fredoka, sans-serif",
+          "font-weight":bold===false?"400":"700"});
+        e.textContent=s; svg.appendChild(e); return e;
+      }
+      T(24,44,sa+" ÷ "+sb,"32");
+      if(db===0){
+        T(24,86,"除数已经是整数","20","#5C6E7E",null,false);
+        T(24,118,"→ 不用移小数点，直接除","20","#0FA98B");
+      }else{
+        T(24,86,"除数有 "+db+" 位小数","20","#5C6E7E",null,false);
+        T(24,118,"→ 两个数的小数点都往右移 "+db+" 位","20","#E23D7C");
+      }
+      T(24,168,na+" ÷ "+nb,"32","#2D7FF9");
+      svg.appendChild(mk("path",{d:"M300 150 L340 150",stroke:"#16202B","stroke-width":3}));
+      svg.appendChild(mk("polygon",{points:"348,150 334,143 334,157",fill:"#16202B"}));
+      var dr=r.rep; while(dr&&dr.length<4) dr+=r.rep;
+      var disp=r.rep?(r.s+dr+"…"):r.s;
+      T(360,160,disp.length>13?disp.slice(0,13)+"…":disp,"30","#0FA98B");
+      T(360,192,r.rep?"循环小数":"","18","#7C56E8",null,false);
+      var n;
+      if(db===0){
+        n="<b>除数已经是整数，不用移小数点。</b>直接按整数除法除，"
+          +"<b>商的小数点和被除数的小数点对齐</b>；不够除的那一位要<b>商 0 占位</b>，"
+          +"除到末尾还有余数就<b>添 0 接着除</b>。";
+      }else{
+        n="<b>除数是小数 → 先把除数变成整数</b>：除数的小数点往右移 "+db
+          +" 位，被除数也<b>同样</b>往右移 "+db+" 位，商不变（<b>商不变的性质</b>）。";
+        if(dp(sa)<db) n+="　被除数小数位数不够，<b>末尾要添 "+(db-dp(sa))+" 个 0</b>（"
+          +sa+" → "+na+"）。";
+      }
+      if(r.rep){
+        var rr=r.rep; while(rr.length<4) rr+=r.rep;
+        var shown=r.s+rr+"…";
+        n+="　结果除不尽，是<b>循环小数 "+shown+"</b>，循环节是「<b>"+r.rep+"</b>」，"
+          +"简写时在循环节首末两个数字上各点一个点。";
+      }
+      $("#"+P+"Note").innerHTML=n;
+      ap();
+    }
+    function ap(){
+      var a=parseFloat($("#"+P+"A").value), b=parseFloat($("#"+P+"B").value);
+      var k=+$("#"+P+"K").value;
+      if(!isFinite(a)||!isFinite(b)||b<=0){$("#"+P+"Ap").textContent="—";return}
+      var v=a/b, one=v.toFixed(k+1), r=v.toFixed(k);
+      var last=one[one.length-1];
+      $("#"+P+"Ap").textContent="≈ "+r;
+      $("#"+P+"ApS").innerHTML="多除一位得 <b>"+one+"</b>，下一位是 <b>"+last+"</b>，"
+        +(+last>=5?"<b>满 5 进 1</b>":"<b>不满 5 舍去</b>")+" → ≈ <b>"+r+"</b>"
+        +(k===0?"（保留整数）":"（保留 "+k+" 位小数）");
+    }
+    ["A","B"].forEach(function(k){$("#"+P+k).addEventListener("input",draw)});
+    $("#"+P+"K").addEventListener("change",ap);
+    document.querySelectorAll("[data-"+P+"]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var v=btn.dataset[P].split(",");
+        $("#"+P+"A").value=v[0]; $("#"+P+"B").value=v[1]; draw();
+      });
+    });
+    draw();
+  })();
+
+
+  (function(){
+    var P="mv", mode="move";
+    var st={dx:4,dy:0,deg:90,cw:1,axis:"v"};
+    var CS=34, COLS=13, ROWS=9, OX=8, OY=8;
+    var SHAPE=[[0,0],[2,0],[2,1],[1,1],[1,2],[0,2]];   // L 形
+    function gx(x){return OX+x*CS} function gy(y){return OY+y*CS}
+    function ctl(){
+      var c=$("#"+P+"Ctl"); c.innerHTML="";
+      function add(h){var d=document.createElement("span");d.innerHTML=h;
+        d.style.cssText="display:inline-flex;align-items:center;gap:6px";c.appendChild(d)}
+      if(mode==="move"){
+        add('<span class="lbl">向右</span><input type="range" id="'+P+'Dx" min="0" max="8" value="'+st.dx+'">'
+          +'<span class="num" id="'+P+'Dxv">'+st.dx+'</span><span class="lbl">格</span>');
+        add('<span class="lbl">向下</span><input type="range" id="'+P+'Dy" min="0" max="5" value="'+st.dy+'">'
+          +'<span class="num" id="'+P+'Dyv">'+st.dy+'</span><span class="lbl">格</span>');
+        $("#"+P+"Dx").addEventListener("input",function(){st.dx=+this.value;draw()});
+        $("#"+P+"Dy").addEventListener("input",function(){st.dy=+this.value;draw()});
+      }else if(mode==="rot"){
+        add('<span class="lbl">绕左上顶点转</span>'
+          +'<select id="'+P+'Dg"><option value="90">90°</option><option value="180">180°</option>'
+          +'<option value="270">270°</option></select>');
+        add('<select id="'+P+'Cw"><option value="1">顺时针</option><option value="-1">逆时针</option></select>');
+        $("#"+P+"Dg").value=String(st.deg); $("#"+P+"Cw").value=String(st.cw);
+        $("#"+P+"Dg").addEventListener("change",function(){st.deg=+this.value;draw()});
+        $("#"+P+"Cw").addEventListener("change",function(){st.cw=+this.value;draw()});
+      }else{
+        add('<span class="lbl">对称轴</span><select id="'+P+'Ax">'
+          +'<option value="v">竖直（左右翻）</option><option value="h">水平（上下翻）</option></select>');
+        $("#"+P+"Ax").value=st.axis;
+        $("#"+P+"Ax").addEventListener("change",function(){st.axis=this.value;draw()});
+      }
+    }
+    function draw(){
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      for(var i=0;i<=COLS;i++) svg.appendChild(mk("line",{x1:gx(i),y1:gy(0),x2:gx(i),y2:gy(ROWS),
+        stroke:"#D6E3F0","stroke-width":1}));
+      for(var j=0;j<=ROWS;j++) svg.appendChild(mk("line",{x1:gx(0),y1:gy(j),x2:gx(COLS),y2:gy(j),
+        stroke:"#D6E3F0","stroke-width":1}));
+      var base=SHAPE.map(function(p){return [p[0]+2,p[1]+3]});
+      function poly(pts,fill,op,dash){
+        var e=mk("polygon",{points:pts.map(function(p){return gx(p[0])+","+gy(p[1])}).join(" "),
+          fill:fill,"fill-opacity":op===undefined?1:op,stroke:"#16202B","stroke-width":2.5});
+        if(dash) e.setAttribute("stroke-dasharray","6 4");
+        svg.appendChild(e); return e;
+      }
+      function dot(p,col){svg.appendChild(mk("circle",{cx:gx(p[0]),cy:gy(p[1]),r:5,
+        fill:col||"#FF5A36",stroke:"#16202B","stroke-width":2}))}
+      poly(base,"#9EC2F2",.55,true); dot(base[0],"#8AA6BE");
+      var img, note;
+      if(mode==="move"){
+        img=base.map(function(p){return [p[0]+st.dx,p[1]+st.dy]});
+        note="<b>平移 = 方向 ＋ 距离。</b>每一个顶点都向右 "+st.dx+" 格、向下 "+st.dy
+          +" 格；形状、大小、<b>朝向都不变</b>。数格子要数「走过几格」，别数线。";
+      }else if(mode==="rot"){
+        var c=base[0], t=st.deg*st.cw*Math.PI/180;
+        img=base.map(function(p){
+          var dx=p[0]-c[0], dy=p[1]-c[1];
+          return [Math.round(c[0]+dx*Math.cos(t)-dy*Math.sin(t)),
+                  Math.round(c[1]+dx*Math.sin(t)+dy*Math.cos(t))];
+        });
+        note="<b>旋转 = 中心 ＋ 方向 ＋ 角度</b>，三件事缺一个都定不下来。这里绕红点"
+          +(st.cw>0?"顺":"逆")+"时针转 "+st.deg+"°。"
+          +(st.deg===180?"　转 180° 正好倒过来。":"")+"　<b>对应点到中心的距离始终不变。</b>";
+      }else{
+        var ax=(st.axis==="v")?7:6;
+        img=base.map(function(p){return st.axis==="v"?[2*ax-p[0],p[1]]:[p[0],2*ax-p[1]]});
+        if(st.axis==="v") svg.appendChild(mk("line",{x1:gx(ax),y1:gy(0),x2:gx(ax),y2:gy(ROWS),
+          stroke:"#7C56E8","stroke-width":3,"stroke-dasharray":"8 5"}));
+        else svg.appendChild(mk("line",{x1:gx(0),y1:gy(ax),x2:gx(COLS),y2:gy(ax),
+          stroke:"#7C56E8","stroke-width":3,"stroke-dasharray":"8 5"}));
+        note="<b>画轴对称图形：数每个顶点到对称轴有几格，在另一边数同样的格数。</b>"
+          +"对应点连线<b>被对称轴垂直平分</b> —— 所以两点到轴的距离一定相等。";
+      }
+      poly(img,"#2D7FF9",1); dot(img[0]);
+      $("#"+P+"Note").innerHTML=note;
+    }
+    $("#"+P+"Mode").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-m]"); if(!b) return;
+      mode=b.dataset.m;
+      this.querySelectorAll("button").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b?"true":"false")});
+      ctl(); draw();
+    });
+    ctl(); draw();
+  })();
+
+
+  (function(){
+    var P="lt";
+    var F={"3a":[function(a){return 3*a},"3a","a 的 3 倍，也就是 a＋a＋a","3 × @"],
+           "a+7":[function(a){return a+7},"a ＋ 7","比 a 多 7","@ ＋ 7"],
+           "2a+5":[function(a){return 2*a+5},"2a ＋ 5","a 的 2 倍再多 5","2 × @ ＋ 5"],
+           "a2":[function(a){return a*a},"a²","a × a，读作「a 的平方」","@ × @"],
+           "2a":[function(a){return 2*a},"2a","a ＋ a","2 × @"],
+           "60-a":[function(a){return 60-a},"60 − a","从 60 里减去 a","60 − @"],
+           "a/4":[function(a){return a/4},"a ÷ 4","把 a 平均分成 4 份","@ ÷ 4"]};
+    function upd(){
+      var k=$("#"+P+"F").value, a=+$("#"+P+"A").value, f=F[k];
+      $("#"+P+"Av").textContent=a;
+      var v=f[0](a); v=Math.round(v*1000)/1000;
+      $("#"+P+"Out").textContent=f[3].replace(/@/g,String(a))+" = "+v;
+      $("#"+P+"Sub").innerHTML="式子 <b>"+f[1]+"</b> —— "+f[2]+"。把 a 换成 "+a+" 再算，就叫<b>代入求值</b>。";
+      var tb=$("#"+P+"Tb"), h="<tr><th>a</th>", r="<tr><th>"+f[1]+"</th>";
+      for(var i=0;i<=10;i+=2){
+        var val=Math.round(f[0](i)*1000)/1000;
+        h+="<td"+(i===a?' class="hl"':"")+">"+i+"</td>";
+        r+="<td"+(i===a?' class="hl"':"")+">"+val+"</td>";
+      }
+      tb.innerHTML=h+"</tr>"+r+"</tr>";
+      $("#"+P+"Note").innerHTML="<b>字母不是某一个数，它代表「任意一个数」。</b>"
+        +"表里 a 每换一个值，式子就算出一个值 —— 一个式子能一口气表示<b>无数种情况</b>，这就是用字母的好处。";
+      cmp(a);
+    }
+    function cmp(a){
+      var svg=$("#"+P+"Cmp"); svg.innerHTML="";
+      function T(x,y,s,sz,col,anch){
+        var e=mk("text",{x:x,y:y,"font-size":sz||"18",fill:col||"#16202B",
+          "text-anchor":anch||"middle","font-family":"Fredoka, sans-serif","font-weight":"700"});
+        e.textContent=s; svg.appendChild(e);
+      }
+      var u=Math.max(4,Math.min(13,110/Math.max(a,1)));
+      // 左：2a 两条长条
+      T(110,22,"2a = a ＋ a","19","#2D7FF9");
+      for(var i=0;i<2;i++)
+        svg.appendChild(mk("rect",{x:30,y:40+i*30,width:Math.max(a*u,2),height:22,rx:5,
+          fill:"#2D7FF9",stroke:"#16202B","stroke-width":2}));
+      T(110,132,"长度合起来 = "+(2*a),"17","#5C6E7E");
+      // 右：a² 正方形
+      T(330,22,"a² = a × a","19","#E23D7C");
+      var s=Math.max(a*u*0.62,3);
+      svg.appendChild(mk("rect",{x:330-s/2,y:40,width:s,height:s,
+        fill:"#E23D7C","fill-opacity":.75,stroke:"#16202B","stroke-width":2}));
+      T(330,132,"面积 = "+(a*a),"17","#5C6E7E");
+      T(220,166,a===2?"a = 2 时正好相等，这是唯一的非零巧合":"a = "+a+" 时：2a = "+(2*a)+"，a² = "+(a*a),
+        "17",a===2?"#7C56E8":"#16202B");
+    }
+    $("#"+P+"F").addEventListener("change",upd);
+    $("#"+P+"A").addEventListener("input",upd);
+    upd();
+  })();
+
+
+  (function(){
+    var P="pa", kind="par", cut=false;
+    var VW=560, VH=310;
+    function V(id){return +$("#"+P+id).value}
+    function draw(){
+      var a=V("A"), h=V("H"), b=V("B");
+      $("#"+P+"Av").textContent=a; $("#"+P+"Hv").textContent=h; $("#"+P+"Bv").textContent=b;
+      $("#"+P+"Bw").hidden=(kind!=="trap");
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      svg.setAttribute("viewBox","0 0 "+VW+" "+VH);
+      svg.setAttribute("width",VW); svg.setAttribute("height",VH);
+
+      // ---- 先算出这一帧要画的所有多边形（单位：格） ----
+      var sk=Math.min(2,Math.max(1,Math.round(h/2)));   // 平行四边形的倾斜量
+      var t=Math.max(1,Math.round(a*0.35));             // 三角形顶点的横坐标
+      var off=Math.max(0,Math.round((a-b)/2));          // 梯形上底的左偏移
+      var shapes=[], caption="", area, formula, sub, note, hx, blabels=[];
+      function S(pts,fill,op,dash,col){shapes.push({p:pts,f:fill,o:op,d:dash,c:col})}
+
+      if(kind==="par"){
+        if(cut){
+          S([[0,0],[sk,h],[sk,0]],"#FFC02E",.9,false);            // 剪下的三角形（原位）
+          S([[sk,0],[sk,h],[a,h],[a,0]],"#2D7FF9",.8,false);      // 中间的长方形部分
+          S([[a,0],[a,h],[a+sk,h]],"#FFC02E",.9,false);           // 搬过去的三角形
+          S([[0,0],[a,0],[a,h],[0,h]],"none",0,true,"#0FA98B");   // 拼成的长方形
+          caption="把左边的三角形剪下来搬到右边 → 变成长方形，面积没变";
+        }else{
+          S([[0,0],[a,0],[a+sk,h],[sk,h]],"#2D7FF9",.8,false);
+        }
+        hx=sk; blabels=[[a/2,-0.42,"a = "+a,"#2D7FF9"]];
+        area=a*h; formula="a × h = "+a+" × "+h+" = "+area;
+        sub="平行四边形面积 = <b>底 × 高</b>";
+        note="剪下一个直角三角形搬到另一边，平行四边形就<b>变成了长方形</b>："
+          +"长方形的长 = 原来的底，宽 = 原来的高，面积没变 → <b>S = ah</b>。"
+          +"<br><b>高必须是这条底对应的高</b>（和底垂直的那一条），配错就全错。";
+      }else if(kind==="tri"){
+        S([[0,0],[a,0],[t,h]],"#E23D7C",.8,false);
+        if(cut){
+          // 绕右边那条边的中点旋转 180°，正好和原三角形拼成平行四边形
+          S([[a,0],[t,h],[a+t,h]],"#FFC02E",.75,false);
+          S([[0,0],[a,0],[a+t,h],[t,h]],"none",0,true,"#0FA98B");
+          caption="再拿一个一样的三角形转 180° 拼上去 → 平行四边形，所以要 ÷ 2";
+        }
+        hx=t; blabels=[[a/2,-0.42,"a = "+a,"#E23D7C"]];
+        area=a*h/2; formula="a × h ÷ 2 = "+a+" × "+h+" ÷ 2 = "+area;
+        sub="三角形面积 = <b>底 × 高 ÷ 2</b>";
+        note="<b>两个完全一样的三角形，一定能拼成一个平行四边形</b>，"
+          +"平行四边形面积是 ah，所以一个三角形是它的一半 → <b>S = ah ÷ 2</b>。"
+          +"<br><b>÷2 千万别忘</b>，这是全单元第一大失分点。";
+      }else{
+        S([[0,0],[a,0],[off+b,h],[off,h]],"#0FA98B",.8,false);
+        if(cut){
+          S([[a,0],[a+b,0],[a+off+b,h],[off+b,h]],"#FFC02E",.75,false);
+          S([[0,0],[a+b,0],[a+off+b,h],[off,h]],"none",0,true,"#7C56E8");
+          caption="两个一样的梯形拼成平行四边形，它的底正好是（上底 ＋ 下底）";
+        }
+        hx=off; blabels=[[a/2,-0.42,"下底 a = "+a,"#0FA98B"],
+                         [off+b/2,h+0.34,"上底 b = "+b,"#0FA98B"]];
+        area=(a+b)*h/2; formula="(a ＋ b) × h ÷ 2 = ("+a+" ＋ "+b+") × "+h+" ÷ 2 = "+area;
+        sub="梯形面积 = <b>(上底 ＋ 下底) × 高 ÷ 2</b>";
+        note="两个一样的梯形拼成平行四边形，<b>它的底正好是 (上底＋下底)</b>，高不变，"
+          +"所以一个梯形是 (a＋b)h ÷ 2。<br><b>梯形的高只有一个方向</b> —— 必须从上底垂直画到下底。";
+      }
+
+      // ---- 按最大跨度自动定格子大小，保证画得下 ----
+      var mx=1,my=1;
+      shapes.forEach(function(sh){sh.p.forEach(function(q){
+        mx=Math.max(mx,q[0]); my=Math.max(my,q[1])})});
+      var U=Math.min(34,Math.floor((VW-150)/mx),Math.floor((VH-100)/Math.max(my,1)));
+      U=Math.max(U,10);
+      var OX=42, BY=VH-46;
+      function X(u){return OX+u*U} function Y(u){return BY-u*U}
+      for(var i2=0;i2<=mx+1;i2++) svg.appendChild(mk("line",{x1:X(i2),y1:Y(my+1),x2:X(i2),y2:Y(0),
+        stroke:"#E3EBF3","stroke-width":1}));
+      for(var j2=0;j2<=my+1;j2++) svg.appendChild(mk("line",{x1:X(0),y1:Y(j2),x2:X(mx+1),y2:Y(j2),
+        stroke:"#E3EBF3","stroke-width":1}));
+      svg.appendChild(mk("line",{x1:X(0),y1:Y(0),x2:X(mx+1),y2:Y(0),
+        stroke:"#8AA6BE","stroke-width":2}));
+      shapes.forEach(function(sh){
+        var e=mk("polygon",{points:sh.p.map(function(q){return X(q[0])+","+Y(q[1])}).join(" "),
+          fill:sh.f,"fill-opacity":sh.o===undefined?.8:sh.o,
+          stroke:sh.c||"#16202B","stroke-width":2.5});
+        if(sh.d) e.setAttribute("stroke-dasharray","6 4");
+        svg.appendChild(e);
+      });
+      function T(x,y,str,sz,col,anch){
+        var e=mk("text",{x:x,y:y,"font-size":sz||"17",fill:col||"#16202B",
+          "text-anchor":anch||"middle","font-family":"Fredoka, sans-serif","font-weight":"700"});
+        e.textContent=str; svg.appendChild(e);
+      }
+      // 高（虚线 + 直角符号）
+      svg.appendChild(mk("line",{x1:X(hx),y1:Y(0),x2:X(hx),y2:Y(h),
+        stroke:"#E23D7C","stroke-width":2.5,"stroke-dasharray":"6 4"}));
+      svg.appendChild(mk("rect",{x:X(hx),y:Y(0)-12,width:12,height:12,fill:"none",
+        stroke:"#E23D7C","stroke-width":2}));
+      T(X(hx)+20,(Y(0)+Y(h))/2+5,"h = "+h,"17","#E23D7C","start");
+      blabels.forEach(function(L){T(X(L[0]),Y(L[1]),L[2],"17",L[3])});
+      if(caption) T(VW/2,26,caption,"16","#0FA98B");
+
+      $("#"+P+"Out").textContent="S = "+formula+"（平方单位）";
+      $("#"+P+"Sub").innerHTML=sub;
+      $("#"+P+"Note").innerHTML=note;
+    }
+    ["A","H","B"].forEach(function(k){$("#"+P+k).addEventListener("input",draw)});
+    $("#"+P+"K").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-k]"); if(!b) return;
+      kind=b.dataset.k; cut=false;
+      this.querySelectorAll("button").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b?"true":"false")});
+      draw();
+    });
+    $("#"+P+"Cut").addEventListener("click",function(){cut=!cut;draw()});
+    draw();
+
+    (function(){
+      var svg=$("#"+P+"Eq"); if(!svg) return;
+      var U=26, OX=24, BY=132;
+      function X(u){return OX+u*U} function Y(u){return BY-u*U}
+      svg.appendChild(mk("line",{x1:X(0),y1:Y(0),x2:X(15),y2:Y(0),stroke:"#16202B","stroke-width":2}));
+      svg.appendChild(mk("line",{x1:X(0),y1:Y(3),x2:X(15),y2:Y(3),stroke:"#8AA6BE",
+        "stroke-width":2,"stroke-dasharray":"7 5"}));
+      [[0,1],[5,3],[10,7]].forEach(function(o,i){
+        var col=["#2D7FF9","#E23D7C","#0FA98B"][i];
+        var pts=[[o[0],0],[o[0]+4,0],[o[1],3]];
+        svg.appendChild(mk("polygon",{points:pts.map(function(p){return X(p[0])+","+Y(p[1])}).join(" "),
+          fill:col,"fill-opacity":.75,stroke:"#16202B","stroke-width":2.2}));
+      });
+      var t=mk("text",{x:220,y:162,"font-size":"16",fill:"#5C6E7E","text-anchor":"middle",
+        "font-family":"Fredoka, sans-serif","font-weight":"700"});
+      t.textContent="底都是 4，高都是 3 → 面积都是 4 × 3 ÷ 2 = 6";
+      svg.appendChild(t);
+      var t2=mk("text",{x:220,y:18,"font-size":"15",fill:"#7C56E8","text-anchor":"middle",
+        "font-family":"Fredoka, sans-serif","font-weight":"700"});
+      t2.textContent="两条平行线之间 —— 高处处相等";
+      svg.appendChild(t2);
+    })();
+  })();
+
+
+  (function(){
+    var P="tl", kind="sq";
+    var INFO={
+      sq:["正方形",90,"#2D7FF9"], tri:["正三角形",60,"#0FA98B"],
+      hex:["正六边形",120,"#7C56E8"], pen:["正五边形",108,"#E23D7C"],
+      oct:["正八边形",135,"#FF5A36"]};
+    function reg(cx,cy,r,n,rot){
+      var p=[]; for(var i=0;i<n;i++){var t=rot+i*2*Math.PI/n;
+        p.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])} return p;
+    }
+    function draw(){
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      var inf=INFO[kind], ang=inf[1], col=inf[2];
+      var k=360/ang, ok=(Math.abs(k-Math.round(k))<1e-9);
+      function add(pts,c,op){
+        svg.appendChild(mk("polygon",{points:pts.map(function(p){
+          return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),
+          fill:c,"fill-opacity":op===undefined?.72:op,stroke:"#16202B","stroke-width":1.8}));
+      }
+      if(kind==="sq"){
+        for(var r=0;r<5;r++)for(var c=0;c<9;c++)
+          add([[40+c*40,26+r*40],[80+c*40,26+r*40],[80+c*40,66+r*40],[40+c*40,66+r*40]],
+              (r+c)%2?col:"#9EC2F2");
+      }else if(kind==="tri"){
+        var s=44, hh=s*Math.sqrt(3)/2;
+        for(var r=0;r<4;r++)for(var c=0;c<10;c++){
+          var x=30+c*s/2, y=26+r*hh;
+          if((r+c)%2===0) add([[x,y+hh],[x+s/2,y],[x+s,y+hh]],col);
+          else add([[x,y],[x+s,y],[x+s/2,y+hh]],"#8FE0CE");
+        }
+      }else if(kind==="hex"){
+        var R=30, dx=R*1.5, dy=R*Math.sqrt(3);
+        for(var r=0;r<3;r++)for(var c=0;c<6;c++)
+          add(reg(50+c*dx, 44+r*dy+(c%2?dy/2:0), R, 6, 0), (r+c)%2?col:"#C3B0F7");
+      }else if(kind==="pen"){
+        var c0=[150,120];
+        for(var i=0;i<3;i++){
+          var t=i*2*Math.PI/3;
+          add(reg(c0[0]+52*Math.cos(t), c0[1]+52*Math.sin(t), 46, 5, t+Math.PI/2), col);
+        }
+        var g=mk("text",{x:150,y:238,"font-size":"15",fill:"#E23D7C","text-anchor":"middle",
+          "font-family":"Fredoka, sans-serif","font-weight":"700"});
+        g.textContent="3 个凑 324°，差 36° 合不上";
+        svg.appendChild(g);
+        svg.appendChild(mk("path",{d:"M150 120 L150 66 A54 54 0 0 1 182 76 Z",
+          fill:"#FFC02E","fill-opacity":.9,stroke:"#16202B","stroke-width":1.6}));
+      }else{
+        add(reg(150,120,54,8,Math.PI/8),col);
+        add(reg(150+2*54*Math.cos(Math.PI/8)*Math.cos(0),120,54,8,Math.PI/8),"#FFB59E");
+        var sq=[[150+54*Math.cos(Math.PI/8),120-54*Math.sin(Math.PI/8)]];
+        var g2=mk("text",{x:170,y:238,"font-size":"15",fill:"#FF5A36","text-anchor":"middle",
+          "font-family":"Fredoka, sans-serif","font-weight":"700"});
+        g2.textContent="两个凑 270°，剩 90° —— 正好能塞一个正方形";
+        svg.appendChild(g2);
+      }
+      $("#"+P+"Out").textContent=inf[0]+" 每个角 "+ang+"°";
+      if(ok) $("#"+P+"Sub").innerHTML="360° ÷ "+ang+"° = <b>"+Math.round(k)
+        +"</b>（整数）→ <b>能单独密铺</b>";
+      else $("#"+P+"Sub").innerHTML="360° ÷ "+ang+"° = <b>"+(360/ang).toFixed(2)
+        +"</b>（不是整数）→ <b>不能单独密铺</b>";
+      var n="<b>密铺的唯一标准：围着一个顶点转一圈，几个角正好拼成 360°，不重叠也不留缝。</b>";
+      if(kind==="pen") n+="<br>正五边形每个角 108°，3 个是 324°（差 36°），4 个是 432°（超了）—— "
+        +"<b>所以正五边形永远铺不满</b>。";
+      if(kind==="oct") n+="<br>正八边形 135°，两个是 270°，还差 90° —— <b>配一个正方形就能铺满</b>。"
+        +"这说明<b>几种图形搭配着铺</b>比单独铺可能性大得多。";
+      if(kind==="tri") n+="<br>正三角形 60°，<b>6 个</b>正好 360°。任意三角形（不只正三角形）"
+        +"其实都能密铺，因为三角形内角和是 180°，两个拼成平行四边形。";
+      if(kind==="hex") n+="<br>正六边形 120°，<b>3 个</b>正好 360°。蜂巢就是这么造的 —— "
+        +"同样的周长围出的面积最大，最省蜡。";
+      if(kind==="sq") n+="<br>正方形 90°，<b>4 个</b>正好 360°。长方形、平行四边形、梯形也都能密铺。";
+      $("#"+P+"Note").innerHTML=n;
+    }
+    $("#"+P+"K").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-k]"); if(!b) return;
+      kind=b.dataset.k;
+      this.querySelectorAll("button").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b?"true":"false")});
+      draw();
+    });
+    draw();
+  })();
+
+
+  (function(){
+    var P="sp", n={r:3,b:1,y:0}, cnt={r:0,b:0,y:0}, LB={r:["红","#E23D7C"],b:["蓝","#2D7FF9"],y:["黄","#FFC02E"]};
+    var angle=0;
+    function tot(){return n.r+n.b+n.y}
+    function draw(){
+      ["r","b","y"].forEach(function(k){$("#"+P+k.toUpperCase()+"v").textContent=n[k]});
+      var svg=$("#"+P+"Svg"); svg.innerHTML="";
+      var cx=150,cy=150,R=110,T=tot();
+      if(T===0){
+        var t0=mk("text",{x:150,y:150,"font-size":"18","text-anchor":"middle",fill:"#5C6E7E"});
+        t0.textContent="至少留一个扇形"; svg.appendChild(t0); return;
+      }
+      var i=0;
+      ["r","b","y"].forEach(function(k){
+        for(var j=0;j<n[k];j++,i++){
+          var a1=angle-90+i*360/T, a2=angle-90+(i+1)*360/T;
+          var r1=a1*Math.PI/180, r2=a2*Math.PI/180;
+          var big=(a2-a1)>180?1:0;
+          var d="M"+cx+" "+cy+" L"+(cx+R*Math.cos(r1))+" "+(cy+R*Math.sin(r1))
+            +" A"+R+" "+R+" 0 "+big+" 1 "+(cx+R*Math.cos(r2))+" "+(cy+R*Math.sin(r2))+" Z";
+          svg.appendChild(mk("path",{d:d,fill:LB[k][1],"fill-opacity":.85,
+            stroke:"#16202B","stroke-width":2}));
+        }
+      });
+      svg.appendChild(mk("circle",{cx:cx,cy:cy,r:R,fill:"none",stroke:"#16202B","stroke-width":3}));
+      svg.appendChild(mk("polygon",{points:"150,18 140,44 160,44",fill:"#16202B"}));
+      svg.appendChild(mk("circle",{cx:cx,cy:cy,r:9,fill:"#fff",stroke:"#16202B","stroke-width":3}));
+      table();
+    }
+    function table(){
+      var T=tot(), done=cnt.r+cnt.b+cnt.y;
+      var h="<tr><th>颜色</th><th>份数</th><th>理论可能性</th><th>实际转到</th><th>实际比例</th></tr>";
+      var rows="";
+      ["r","b","y"].forEach(function(k){
+        if(!n[k]&&!cnt[k]) return;
+        var p=T?(n[k]/T*100):0;
+        rows+="<tr><td><b style=\"color:"+LB[k][1]+"\">"+LB[k][0]+"</b></td><td>"+n[k]+"</td>"
+          +"<td>"+n[k]+"/"+T+" = "+p.toFixed(1)+"%</td><td>"+cnt[k]+"</td>"
+          +"<td>"+(done?(cnt[k]/done*100).toFixed(1)+"%":"—")+"</td></tr>";
+      });
+      $("#"+P+"Tb").innerHTML=h+rows;
+      var mx=Math.max(n.r,n.b,n.y), names=[];
+      ["r","b","y"].forEach(function(k){if(n[k]===mx&&mx>0)names.push(LB[k][0])});
+      var s="一共 <b>"+T+"</b> 份。";
+      if(names.length===1) s+="<b>"+names[0]+"</b> 的份数最多，所以转到"+names[0]+"的可能性<b>最大</b>。";
+      else s+="这几种颜色份数一样多，可能性<b>相等</b>。";
+      ["r","b","y"].forEach(function(k){
+        if(n[k]===0) s+="　转到<b>"+LB[k][0]+"</b>是<b>不可能</b>的（0 份）。";
+        else if(n[k]===T) s+="　转到<b>"+LB[k][0]+"</b>是<b>必然</b>的（全是"+LB[k][0]+"）。";
+      });
+      if(done) s+="<br>已经转了 <b>"+done+"</b> 次。"
+        +(done<20?"次数还少，实际比例和理论差得多很正常 —— <b>再多转几次看看</b>。"
+                 :"次数一多，<b>实际比例就慢慢靠近理论可能性</b>了。");
+      $("#"+P+"Note").innerHTML=s;
+    }
+    function spin(times){
+      var T=tot(); if(!T) return;
+      var pool=[]; ["r","b","y"].forEach(function(k){for(var j=0;j<n[k];j++)pool.push(k)});
+      for(var i=0;i<times;i++) cnt[pool[Math.floor(Math.random()*pool.length)]]++;
+      angle=(angle+137*times)%360; draw();
+    }
+    document.querySelectorAll("[data-"+P+"]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var v=b.dataset[P].split(","), k=v[0], d=+v[1];
+        n[k]=Math.max(0,Math.min(8,n[k]+d));
+        if(tot()===0) n[k]=1;
+        draw();
+      });
+    });
+    $("#"+P+"Go").addEventListener("click",function(){spin(1)});
+    $("#"+P+"Go100").addEventListener("click",function(){spin(100)});
+    $("#"+P+"Clr").addEventListener("click",function(){cnt={r:0,b:0,y:0};draw()});
+    draw();
+  })();
+
+  /* ml: 纯静态表 */
+document.querySelectorAll("[data-bank]").forEach(function(el){
+    el.id = el.id || ("qb_"+el.dataset.bank);
+    buildQuiz(BANK[el.dataset.bank], "#"+el.id);
+  });
+  buildQuiz(QUIZ,"#quizBody");
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+
+</script>
+</body>
+</html>
