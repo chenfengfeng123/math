@@ -3,143 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人教版小学数学 · 精华版课件</title>
-<meta name="description" content="人教版小学数学一到四年级精华版课件，大白话讲重点，每章配练习，带可交互工具。">
+<title>小学数学精华版课件</title>
+<meta name="description" content="小学数学一到六年级精华版课件：苏教版、人教版两个入口，按年级选册，大白话讲重点，每章配练习和可交互工具。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
-<style>
-:root{
-  --ink:#16202B; --soft:#5C6E7E; --line:#D3DEE7; --card:#F5F8FB;
-  --paper:#EDF2F6; --white:#fff; --shadow:rgba(22,32,43,.20);
-  --sky:#2D7FF9; --rose:#E23D7C; --orange:#FF5A36; --mint:#0FA98B;
-  --grape:#7C56E8; --yellow:#FFC02E;
-}
-:root:not([data-theme="light"]){color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark; --ink:#E8F0F7; --soft:#9BAFC0; --line:#2C3C4C; --card:#1E2B39;
-  --paper:#0F1720; --white:#18232F; --shadow:rgba(0,0,0,.5);
-  --sky:#5EA1FF; --rose:#FF6FA5; --orange:#FF7C5C; --mint:#2FD3AE; --grape:#A98CFF; --yellow:#FFD35C;}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
-h1,h2,h3{font-family:"ZCOOL KuaiLe","Noto Sans SC",cursive,sans-serif;font-weight:400}
-.wrap{max-width:1000px;margin:0 auto;padding:26px 16px 70px}
-
-.hero{background:var(--white);border:3px solid var(--ink);border-radius:22px;
-  box-shadow:7px 7px 0 var(--shadow);padding:26px 24px 22px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
-  letter-spacing:.16em;color:var(--orange);margin:0 0 6px}
-.eyebrow::before{content:"";width:22px;height:3px;background:var(--orange);border-radius:2px}
-.hero h1{margin:4px 0 10px;font-size:clamp(27px,5.4vw,44px);line-height:1.22}
-.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 4px}
-.lede{margin:0;color:var(--soft);font-size:16px;max-width:62ch}
-.lede b{color:var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.fact{border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:13.5px;
-  background:var(--card)}
-
-h2.sec{margin:34px 0 4px;font-size:clamp(19px,3.4vw,25px)}
-p.secsub{margin:0 0 14px;color:var(--soft);font-size:14.5px}
-
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-@media (max-width:720px){.grid{grid-template-columns:1fr}}
-.item{display:flex;gap:13px;align-items:center;background:var(--white);
-  border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--shadow);
-  padding:15px 17px;text-decoration:none;color:inherit;transition:transform .12s}
-.item:hover{transform:translate(-2px,-3px)}
-.item:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.badge{flex:none;width:52px;height:52px;border-radius:15px;background:var(--c);color:#fff;
-  display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:17px;
-  border:2px solid var(--ink);text-align:center;line-height:1.1}
-.item b{display:block;font-size:16.5px}
-.item i{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:2px}
-.g1{--c:var(--sky)} .g2{--c:var(--mint)} .g3{--c:var(--orange)} .g4{--c:var(--grape)} .g5{--c:var(--rose)} .g6{--c:var(--mint)}
-
-.note{display:flex;gap:11px;align-items:flex-start;border-left:4px solid var(--sky);
-  background:color-mix(in srgb,var(--sky) 9%,transparent);border-radius:0 12px 12px 0;
-  padding:12px 15px;margin-top:16px;font-size:14.5px}
-.note.warn{border-left-color:var(--rose);background:color-mix(in srgb,var(--rose) 9%,transparent)}
-.note .ic{flex:none;font-size:17px}
-.note b{color:var(--ink)}
-
-.how{margin-top:16px;background:var(--white);border:2px dashed var(--line);
-  border-radius:16px;padding:16px 19px}
-.how h3{margin:0 0 8px;font-size:17px;color:var(--sky)}
-.how ul{margin:0;padding-left:1.25em;font-size:14.5px}
-.how li{margin-bottom:4px}
-footer{margin-top:36px;text-align:center;font-size:13px;color:var(--soft);line-height:1.9}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" style="max-width:1000px">
 
 <header class="hero">
-  <p class="eyebrow">人 教 版 · 小 学 数 学</p>
+  <div class="eyebrow">小 学 数 学 · 精 华 版 课 件</div>
   <h1>小学六年的重点，<span class="hl">用大白话讲一遍</span></h1>
-  <p class="lede">一到六年级<b>全 12 册</b>的<b>精华版课件</b>。每个单元拆成小节，<b>每章后面紧跟本章练习</b>，答完自动讲解错在哪。右边配了<b>能点能拖的小工具</b> —— 数位表、量角器、竖式分解、三边关系都能自己动手试。</p>
+  <p class="lede">先选<b>教材版本</b>，再选<b>年级</b>。每一册都拆成单元小节，<b>每章后面紧跟本章练习</b>，答完自动讲解；右边配了<b>能点能拖的小工具</b> —— 竖式分解、口诀表、钟面、量角器、统计图都能自己动手试。</p>
   <div class="facts">
-    <span class="fact">12 册课件</span>
-    <span class="fact">986 道练习</span>
-    <span class="fact">278 个交互工具</span>
+    <span class="fact">2 个版本入口</span>
+    <span class="fact">一至六年级</span>
+    <span class="fact">每章配练习</span>
     <span class="fact">手机 / 电脑都能看</span>
     <span class="fact">打开即用，无需安装</span>
   </div>
 </header>
 
-<h2 class="sec">选一册开始</h2>
-<p class="secsub">点开就能看，不用下载。每册都是一个独立的网页文件。</p>
+<h2 class="sec">第一步：选教材版本</h2>
+<p class="secsub">看看孩子课本封面底部的出版社：「江苏凤凰教育出版社」是苏教版，「人民教育出版社」是人教版。</p>
 
-<div class="grid">
-  <a class="item g1" href="一年级/人教版一年级上册数学_精华版.html"><span class="badge">一<br>上</span>
-    <span><b>一年级上册</b><i>10 以内的认识与加减法 · 分与合 · 立体图形</i></span></a>
-  <a class="item g1" href="一年级/人教版一年级下册数学_精华版.html"><span class="badge">一<br>下</span>
-    <span><b>一年级下册</b><i>20 以内退位减法 · 100 以内数 · 人民币</i></span></a>
-
-  <a class="item g2" href="二年级/二年级上册数学_精华版.html"><span class="badge">二<br>上</span>
-    <span><b>二年级上册</b><i>表内乘除法 · 厘米和米 · 7~9 的乘除法</i></span></a>
-  <a class="item g2" href="二年级/二年级下册数学_精华版.html"><span class="badge">二<br>下</span>
-    <span><b>二年级下册</b><i>有余数的除法 · 万以内数 · 万以内加减法</i></span></a>
-
-  <a class="item g3" href="三年级/人教版三年级上册数学_精华版.html"><span class="badge">三<br>上</span>
-    <span><b>三年级上册</b><i>观察物体 · 混合运算 · 毫米分米千米 · 多位数乘一位数 · 线和角 · 分数初步</i></span></a>
-  <a class="item g3" href="三年级/人教版三年级下册数学_精华版.html"><span class="badge">三<br>下</span>
-    <span><b>三年级下册</b><i>运动现象与轴对称 · 除数是一位数的除法 · 长方形和正方形 · 图形的面积 · 数据整理 · 小数初步</i></span></a>
-
-  <a class="item g4" href="四年级/四年级上册数学_精华版.html"><span class="badge">四<br>上</span>
-    <span><b>四年级上册</b><i>万以上数 · 角的度量 · 多位数乘两位数 · 加法和乘法模型</i></span></a>
-  <a class="item g4" href="四年级/四年级下册数学_精华版.html"><span class="badge">四<br>下</span>
-    <span><b>四年级下册</b><i>运算律 · 小数的意义和性质 · 三角形 · 鸡兔同笼</i></span></a>
-
-  <a class="item g5" href="五年级/人教版五年级上册数学_精华版.html"><span class="badge">五<br>上</span>
-    <span><b>五年级上册</b><i>小数乘除法 · 图形的运动 · 用字母表示数 · 多边形的面积 · 密铺</i></span></a>
-  <a class="item g5" href="五年级/人教版五年级下册数学_精华版.html"><span class="badge">五<br>下</span>
-    <span><b>五年级下册</b><i>因数和倍数 · 长方体和正方体 · 分数的意义和加减 · 折线统计图</i></span></a>
-
-  <a class="item g6" href="六年级/人教版六年级上册数学_精华版.html"><span class="badge">六<br>上</span>
-    <span><b>六年级上册</b><i>确定位置 · 分数乘除法 · 圆 · 百分数 · 负数</i></span></a>
-  <a class="item g6" href="六年级/人教版六年级下册数学_精华版.html"><span class="badge">六<br>下</span>
-    <span><b>六年级下册</b><i>百分数（二）· 圆柱与圆锥 · 比和比例 · 鸽巢问题</i></span></a>
+<div class="big2">
+  <a class="door" href="苏教版/index.html">
+    <div class="dh"><span class="badge" style="--c:var(--sky)">苏</span><div><h2>苏教版</h2><i style="font-style:normal;font-size:13px;color:var(--soft)">江苏凤凰教育出版社</i></div></div>
+    <p>一到六年级共 <b>12 册</b>。按国家中小学智慧教育平台上 2026 年秋季在用的版本编写：其中 9 册是<b>根据 2022 年版课标修订的新教材</b>，四下、五下、六下 3 册仍是原版。</p>
+    <div class="gr"><span>一年级</span><span>二年级</span><span>三年级</span><span>四年级</span><span>五年级</span><span>六年级</span></div>
+  </a>
+  <a class="door" href="人教版/index.html">
+    <div class="dh"><span class="badge" style="--c:var(--mint)">人</span><div><h2>人教版</h2><i style="font-style:normal;font-size:13px;color:var(--soft)">人民教育出版社</i></div></div>
+    <p>一到六年级共 <b>12 册</b>，以人教社官方电子教材（jc.pep.com.cn）为准：一至三年级、四上、五上、六上是<b>新审定教材</b>，四下、五下、六下仍是原版。</p>
+    <div class="gr"><span>一年级</span><span>二年级</span><span>三年级</span><span>四年级</span><span>五年级</span><span>六年级</span></div>
+  </a>
 </div>
-
-<div class="note"><span class="ic">📖</span><div><b>各册用的是哪一版教材，已经逐条核对过：</b><br><b>一~三年级、四上、五上、六上</b>按 <b>2024 课标的新审定教材</b>编写 —— 新旧差别不小：四上新增「加法模型和乘法模型」；五上新增「图形的运动」和「有趣的密铺」，「简易方程」改为「用字母表示数和数量关系」；六上「位置与方向」升级为「确定位置」，<b>取消了「比」单元</b>。<br><b>四下、五下、六下</b>的新版<b>尚未出版</b>，按现行 2013 审定版编写。<br>由于新版六上取消了「比」，而六下的「比例」需要它，<b>六下额外补了一章「比」作为衔接</b>。<br>目录与内容全部对照人民教育出版社官方电子课本（book.pep.com.cn）逐条核对。</div></div>
 
 <div class="how">
   <h3>怎么用效果最好</h3>
   <ul>
     <li><b>先看讲解，再做本章练习</b> —— 练习就在每章正下方，学完立刻练。</li>
     <li><b>答错别急着翻答案</b> —— 每道题答完都会展开「为什么」，讲清楚坑在哪。</li>
-    <li><b>右边的工具一定要动手试</b> —— 量角器、竖式分解、三边关系，自己拖一遍比看十遍管用。</li>
+    <li><b>右边的工具一定要动手试</b> —— 自己点一遍、拖一遍，比看十遍管用。</li>
     <li><b>每章末尾的黑底口诀条</b> 是「本单元要能一口气说出来的」，考前只看这些就够。</li>
     <li>每册结尾有<b>坑速查</b>和<b>期末大挑战</b>，复习时先做期末卷，错哪补哪。</li>
   </ul>
 </div>
 
-<div class="note warn"><span class="ic">💡</span><div><b>网页需要联网加载字体</b>（Google Fonts）。如果打开后字体看起来很普通，说明字体没加载上，内容和功能<b>完全不影响</b>。</div></div>
-
 <footer>
-  人教版小学数学 · 精华版课件<br>
-  目录与内容依据人民教育出版社官方电子课本核对 · 仅供学习交流使用
+  小学数学 · 精华版课件<br>
+  苏教版目录依据国家中小学智慧教育平台（basic.smartedu.cn），人教版依据人教社中小学教材电子版（jc.pep.com.cn） · 讲解与练习为原创整理 · 仅供学习交流使用
 </footer>
 
 </div>
