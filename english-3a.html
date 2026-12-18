@@ -22,7 +22,7 @@
 <main id="app"></main>
 <dialog id="view" aria-label="奇遇岛活动"></dialog>
 <div id="notice" role="status"></div>
-<section id="boarding"><article><b>🏝️</b><h2>英语奇遇岛</h2><p>人教版 PEP · 三年级上册</p><p id="progress" role="status">正在准备六个关卡…</p><a href="english-3a.html" hidden>重新加载</a><a class="exit" href="index.html#english">← 返回选课</a><noscript>请用支持 JavaScript 的浏览器打开。</noscript></article></section>
+<section id="boarding"><article><b>🏝️</b><h2>英语奇遇岛</h2><p>人教版 PEP · 三年级上册</p><p id="progress" role="status">正在准备六个关卡…</p><a href="english-3a.html" hidden>重新加载</a><a class="exit" href="index.html#english-pep">← 返回选课</a><noscript>请用支持 JavaScript 的浏览器打开。</noscript></article></section>
 <script>
 (function(){
  var cover=document.getElementById('boarding'),status=document.getElementById('progress')
@@ -44,7 +44,7 @@
      attempt(1)
    })
  }
- Promise.all([load(true,'assets/english-3a/pep-00fa8b25a802bcb6.css'),load(false,'assets/english-3a/pep-41e2d0d0fa07331a.js')]).then(function(){
+ Promise.all([load(true,'assets/english-3a/pep-00fa8b25a802bcb6.css'),load(false,'assets/english-3a/pep-41e2d0d0fa07331a.js?v=editions')]).then(function(){
    if(document.querySelector('#app .isle'))cover.remove()
    else issue('游戏未能启动，请换用系统浏览器打开。')
  },function(name){issue(name+'文件没有下载成功，请检查网络后重试。')})

@@ -1097,7 +1097,7 @@ function home(){
   if(view.close)view.close();else view.removeAttribute('open')
   const current=nextGame(),count=wins()
   $('app').innerHTML=`
-  <header><a class="pill catalogLink" href="index.html#english" aria-label="返回英语选课">${icon('back')}<span><span class="wideLabel">返回</span>选课</span></a><div class="brand"><h1>英语<span>${yilin?'星光乐园':'奇遇岛'}</span></h1><b>${yilin?'苏教译林版':'人教 PEP'} · 三年级上册</b></div>
+  <header><a class="pill catalogLink" href="index.html#english-yilin" aria-label="返回英语选课">${icon('back')}<span><span class="wideLabel">返回</span>选课</span></a><div class="brand"><h1>英语<span>${yilin?'星光乐园':'奇遇岛'}</span></h1><b>${yilin?'苏教译林版':'人教 PEP'} · 三年级上册</b></div>
   <div class="tools">${petButton()}
   ${btn('record',`${star()}<span><span class="wideLabel">英语</span>课堂</span>`,'pill count','aria-label="英语课堂"')}
   ${btn('book',icon('book')+'<span><span class="wideLabel">我的</span>图鉴</span>','pill','aria-label="我的图鉴"')}${soundBtn()}</div></header>

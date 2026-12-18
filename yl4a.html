@@ -22,7 +22,7 @@
 <main id="app"></main>
 <dialog id="view" aria-label="奇遇岛活动"></dialog>
 <div id="notice" role="status"></div>
-<section id="boarding"><article><b>☁️</b><h2>英语云端王国</h2><p>译林版 · 四年级上册</p><p id="progress" role="status">正在准备八个关卡…</p><a href="yl4a.html" hidden>重新加载</a><a class="exit" href="index.html#english">← 返回选课</a><noscript>请用支持 JavaScript 的浏览器打开。</noscript></article></section>
+<section id="boarding"><article><b>☁️</b><h2>英语云端王国</h2><p>译林版 · 四年级上册</p><p id="progress" role="status">正在准备八个关卡…</p><a href="yl4a.html" hidden>重新加载</a><a class="exit" href="index.html#english-yilin">← 返回选课</a><noscript>请用支持 JavaScript 的浏览器打开。</noscript></article></section>
 <script>
 (function(){
  var cover=document.getElementById('boarding'),status=document.getElementById('progress')
@@ -44,7 +44,7 @@
      attempt(1)
    })
  }
- Promise.all([load(true,'assets/english-3a/yl4a-1f740c8652cd2526.css'),load(false,'assets/english-3a/yl4a-0d62718aad25fbd7.js')]).then(function(){
+ Promise.all([load(true,'assets/english-3a/yl4a-1f740c8652cd2526.css'),load(false,'assets/english-3a/yl4a-0d62718aad25fbd7.js?v=editions')]).then(function(){
    if(document.querySelector('#app .isle'))cover.remove()
    else issue('游戏未能启动，请换用系统浏览器打开。')
  },function(name){issue(name+'文件没有下载成功，请检查网络后重试。')})

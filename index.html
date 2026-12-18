@@ -52,9 +52,15 @@ p{font-size:16px;color:#52667e}
 .action{background:var(--accent);color:white;margin-top:auto;align-self:stretch;justify-content:center;padding:11px;font-size:19px}
 .catalog p{margin-bottom:12px}
 .cover{aspect-ratio:16/9;background:var(--tint) url('assets/english-3a/pep-cover.webp') center/cover;border-bottom:3px solid var(--ink)}
-#english .tag small{font-size:inherit}
-#english .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));max-width:800px;margin:auto}
+.books .tag small{font-size:inherit}
+.books .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.books .label{padding:20px;gap:10px}
+.books h2{font-size:clamp(22px,2.6vw,29px)}
+#english-pep .grid{max-width:390px;grid-template-columns:1fr;margin:auto}
 @media(max-width:740px){
+ #english .label{display:flex;align-self:stretch;gap:7px;padding:17px 22px}
+ #english .action{font-size:17px;padding:8px}
+ #english p{margin-bottom:4px}
  header{padding:18px 0}header a{font-size:18px}header svg{width:38px}
  h1{font-size:clamp(27px,6vw,38px);margin:20px auto 28px}
  #home{padding-top:0}.grid{gap:22px}
@@ -67,19 +73,20 @@ p{font-size:16px;color:#52667e}
  .label{display:block;padding:14px;align-self:center}.go{width:40px;height:40px;font-size:24px;margin-top:12px}
  p{font-size:14px}.catalog .label{padding:22px}.back{font-size:15px}
 }
-@media(max-width:860px){
- #english .grid{grid-template-columns:1fr;gap:22px}
- #english .card{flex-direction:row;border-radius:22px}
- #english .cover{width:34%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}
- #english .label{display:flex;padding:16px;gap:10px;align-self:stretch}
- #english .tag{font-size:14px;padding:4px 8px}
- #english h2{font-size:clamp(20px,5.7vw,30px)}
- #english .action{font-size:16px;padding:7px}
+@media(max-width:940px){
+ #english-pep .grid{max-width:none}
+ .books .grid{grid-template-columns:1fr;gap:22px}
+ .books .card{flex-direction:row;border-radius:22px}
+ .books .cover{width:34%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}
+ .books .label{display:flex;padding:16px;gap:10px;align-self:stretch}
+ .books .tag{font-size:14px;padding:4px 8px}
+ .books h2{font-size:clamp(20px,5.7vw,30px)}
+ .books .action{font-size:16px;padding:7px}
 }
 @media(max-width:560px){
- #english p,#english .tag small{display:none}
- #english .tag{font-size:clamp(11px,3.32vw,14px)}
- #english .label{padding:12px}
+ .books p,.books .tag small{display:none}
+ .books .tag{font-size:clamp(11px,3.32vw,14px)}
+ .books .label{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -112,20 +119,28 @@ p{font-size:16px;color:#52667e}
 </section>
 <section class="catalog" id="english">
 <a class="back" href="index.html">← 选学科</a>
-<h1>英语 · <span>选教材和年级</span></h1>
+<h1>英语 · <span>选教材版本</span></h1>
 <div class="grid">
-<a class="card orange" href="english-3a.html">
-<div class="cover"></div>
-<div class="label">
-<span class="tag">人教版 PEP · 三年级上册<small>· 6 单元</small></span>
-<h2>英语奇遇岛</h2>
-<p>听英语开飞机、救动物、调彩虹。集齐六只伙伴，一起挑战雷云！</p>
-<span class="action">开始冒险 →</span>
+<a class="card" href="#english-yilin"><div class="label">
+<span class="tag">三、四年级 · 3 册</span>
+<h2>苏教译林版</h2><p>译林出版社</p>
+<span class="action">选年级 →</span>
 </div></a>
+<a class="card green" href="#english-pep"><div class="label">
+<span class="tag">三年级 · 1 册</span>
+<h2>人教版 PEP</h2><p>人民教育出版社</p>
+<span class="action">选年级 →</span>
+</div></a>
+</div>
+</section>
+<section class="catalog books" id="english-yilin">
+<a class="back" href="#english">← 选教材版本</a>
+<h1>苏教译林版 · <span>选年级</span></h1>
+<div class="grid">
 <a class="card green" href="yilin.html">
 <div class="cover" style="background-image:url(assets/english-3a/yilin-cover.webp)"></div>
 <div class="label">
-<span class="tag">苏教译林版 · 三年级上册<small>· 8 单元</small></span>
+<span class="tag">三年级上册<small>· 8 单元</small></span>
 <h2>英语星光乐园</h2>
 <p>给朋友送信、和小兔捉迷藏、打生日气球。收集八只伙伴，登上星光舞台！</p>
 <span class="action">开始冒险 →</span>
@@ -133,7 +148,7 @@ p{font-size:16px;color:#52667e}
 <a class="card" href="yl3b.html">
 <div class="cover" style="background-image:url(assets/english-3a/yl3b-cover.webp)"></div>
 <div class="label">
-<span class="tag">苏教译林版 · 三年级下册<small>· 8 单元</small></span>
+<span class="tag">三年级下册<small>· 8 单元</small></span>
 <h2>英语春日农场</h2>
 <p>接水果、找动物、调出彩虹。收好文具，一起出发去春日农场！</p>
 <span class="action">开始冒险 →</span>
@@ -141,9 +156,23 @@ p{font-size:16px;color:#52667e}
 <a class="card purple" href="yl4a.html">
 <div class="cover" style="background-image:url(assets/english-3a/yl4a-cover.webp)"></div>
 <div class="label">
-<span class="tag">苏教译林版 · 四年级上册<small>· 8 单元</small></span>
+<span class="tag">四年级上册<small>· 8 单元</small></span>
 <h2>英语云端王国</h2>
 <p>听英语拨时钟、转动星期盘、挑战变装秀。飞上云端，探索四季！</p>
+<span class="action">开始冒险 →</span>
+</div></a>
+</div>
+</section>
+<section class="catalog books" id="english-pep">
+<a class="back" href="#english">← 选教材版本</a>
+<h1>人教版 PEP · <span>选年级</span></h1>
+<div class="grid">
+<a class="card orange" href="english-3a.html">
+<div class="cover"></div>
+<div class="label">
+<span class="tag">三年级上册<small>· 6 单元</small></span>
+<h2>英语奇遇岛</h2>
+<p>听英语开飞机、救动物、调彩虹。集齐六只伙伴，一起挑战雷云！</p>
 <span class="action">开始冒险 →</span>
 </div></a>
 </div>
@@ -175,7 +204,7 @@ p{font-size:16px;color:#52667e}
 <div class="label"><div><h2>数学</h2><p>一年级至六年级</p></div><span class="go">→</span></div></a>
 <a class="card orange" href="#english">
 <div class="art" aria-hidden="true"><img src="assets/english-3a/fox-2de009c3dfaefdcd.webp" alt=""><b>A</b><b>B</b><b>C</b></div>
-<div class="label"><div><h2>英语</h2><p>三、四年级 · 4 册</p></div><span class="go">→</span></div></a>
+<div class="label"><div><h2>英语</h2><p>三、四年级 · 2 个版本</p></div><span class="go">→</span></div></a>
 </div>
 </section>
 </main>
