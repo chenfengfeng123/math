@@ -284,7 +284,7 @@ function shoot(e){
     const el=element('bolt fx-'+fx+(e.boss?' heavy':''),e.x,e.y)
     el.innerHTML='<span class="weaponCore"></span>'
     const end=e.x+(i-(count-1)/2)*23
-    const bolt={el,x:e.x,y:e.y,end,damage,fx,t:0,time:Math.max(.48,(77-e.y)/(rage?78:e.boss?52:44))}
+    const bolt={el,x:e.x,y:e.y,end,damage,fx,t:0,time:2*Math.max(.48,(77-e.y)/(rage?78:e.boss?52:44))}
     d.bolts.push(bolt)
     el.onpointerdown=()=>{
       if(modal.open) return
