@@ -31,6 +31,9 @@ h1 span:before{content:'';position:absolute;z-index:-1;inset:auto -4px 1px;heigh
 .orange{--tint:#ffe7b9;--accent:var(--orange);--edge:#af411b}
 .purple{--accent:#774bc6;--edge:#493085}
 .green{--tint:#d2f5e8;--accent:#097e6e;--edge:#07655b}
+#home .history{grid-column:1/-1;flex-direction:row}
+#home .history .art{width:44%;height:240px;flex:none;border-bottom:0;border-right:3px solid var(--ink);background:#d2f5e8 url('time-book/assets/duo.webp') center 27%/cover no-repeat}
+#home .history .art:before{display:none}
 .card:hover{transform:translateY(-5px);box-shadow:0 12px var(--ink)}
 .card:active{transform:translateY(3px);box-shadow:0 4px var(--ink)}
 .art{height:clamp(210px,32vh,290px);background:var(--tint);position:relative;isolation:isolate;overflow:hidden;border-bottom:3px solid var(--ink);display:grid;place-items:center}
@@ -66,6 +69,8 @@ p{font-size:16px;color:#52667e}
  #home{padding-top:0}.grid{gap:22px}
  #home .grid{grid-template-columns:1fr}
  #home .card{flex-direction:row;border-radius:23px}
+ #home .history .art{width:42%;height:clamp(170px,25vh,210px);background-position:left top;background-size:auto 100%}
+ #home .history h2{font-size:clamp(22px,5.5vw,32px)}
  .art{width:42%;height:clamp(155px,25vh,210px);border:0;border-right:3px solid var(--ink)}
  .art img{height:auto;width:96%;bottom:0}
  .art svg{width:100%;max-width:none;height:auto;bottom:6%}
@@ -205,6 +210,9 @@ p{font-size:16px;color:#52667e}
 <a class="card orange" href="#english">
 <div class="art" aria-hidden="true"><img src="assets/english-3a/fox-2de009c3dfaefdcd.webp" alt=""><b>A</b><b>B</b><b>C</b></div>
 <div class="label"><div><h2>英语</h2><p>三、四年级 · 2 个版本</p></div><span class="go">→</span></div></a>
+<a class="card green history" href="time-book/">
+<div class="art" aria-hidden="true"></div>
+<div class="label"><div><h2>玩游戏学历史</h2><p>时光书 · 华夏奇旅</p><p>答题集卡，闯关学历史</p></div><span class="go" aria-hidden="true">→</span></div></a>
 </div>
 </section>
 </main>
