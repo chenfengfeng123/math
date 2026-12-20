@@ -61,22 +61,55 @@ function enter(m){
   hub()
 }
 const narrator=new Audio()
-function stopVoice(){
-  narrator.pause()
-  if(narrator.src) URL.revokeObjectURL(narrator.src)
-  narrator.removeAttribute('src')
+let narration=0, voiceLoading
+function loadVoices(){
+  if(typeof voiceFiles!=='undefined') return Promise.resolve()
+  if(!voiceLoading) voiceLoading=new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.src='assets/voice-index.js'
+    script.onload=resolve
+    script.onerror=()=>{script.remove();voiceLoading=null;reject(new Error('voice index'))}
+    document.head.append(script)
+  })
+  return voiceLoading
 }
-function read(lines,manual=false){
+function stopVoice(){
+  narration++
+  narrator.onended=null
+  narrator.onerror=null
+  narrator.pause()
+  if(narrator.src.startsWith('blob:')) URL.revokeObjectURL(narrator.src)
+  narrator.removeAttribute('src')
+  narrator.load()
+}
+async function read(lines,manual=false){
   if(!lines || (!manual && !sound)) return
   stopVoice()
-  // 同一套 MP3 编码，按当局选项顺序拼接成一次播放，避免移动端逐段请求播放权限。
-  const clips=[].concat(lines).map(line=>voiceClips[line])
-  if(clips.includes(undefined)) return toast('暂缺这段配音')
-  const bytes=clips.map(clip=>Uint8Array.from(atob(clip),c=>c.charCodeAt(0)))
-  narrator.src=URL.createObjectURL(new Blob(bytes,{type:'audio/mpeg'}))
-  narrator.play().catch(e=>{
-    if(e.name!=='AbortError') toast('无法播放配音，请点击朗读重试')
-  })
+  const current=narration
+  let sources
+  // 单文件离线版继续使用内嵌音频，网页版只请求当前要读的片段。
+  if(typeof voiceClips!=='undefined'){
+    const clips=[].concat(lines).map(line=>voiceClips[line])
+    if(clips.includes(undefined)) return toast('暂缺这段配音')
+    const bytes=clips.map(clip=>Uint8Array.from(atob(clip),c=>c.charCodeAt(0)))
+    sources=[URL.createObjectURL(new Blob(bytes,{type:'audio/mpeg'}))]
+  }else{
+    try { await loadVoices() }
+    catch { if(current===narration) toast('配音加载失败，请点击朗读重试');return }
+    if(current!==narration) return
+    sources=[].concat(lines).map(line=>voiceFiles[line])
+    if(sources.includes(undefined)) return toast('暂缺这段配音')
+  }
+  let index=0
+  function play(){
+    narrator.src=sources[index]
+    narrator.play().catch(e=>{
+      if(current===narration&&e.name!=='AbortError') toast('无法播放配音，请点击朗读重试')
+    })
+  }
+  narrator.onended=()=>{if(current===narration&&++index<sources.length) play()}
+  narrator.onerror=()=>{if(current===narration) toast('配音加载失败，请点击朗读重试')}
+  play()
 }
 function tones(notes,duration){
   const Context=window.AudioContext||window.webkitAudioContext
@@ -141,7 +174,7 @@ function help(){
     <p>迷雾困住了《时光书》里的故事。答题收集能量，带上卡牌，挑战八位历史人物的迷雾化身，点亮书页！</p>
     <p><b>小朋友</b> · 三选一，自动读题，小怪跑得慢，防线更坚固。<br><b>大朋友</b> · 四选一，辨析史料，挑战更强的守护者。</p>
     <p><b>自由练习</b>　答对得能量，通史试炼奖励翻倍。解锁图鉴后，可在杂货铺兑换出战卡。两种身份在本浏览器分别存档。</p>
-    <p><b>守住防线</b>　选一张卡，点攻击或按住连发。自动瞄准最近的怪物。小怪撞线时会扣耐久，随后还会不断攻打防线。</p>
+    <p><b>守住防线</b>　选一张卡，点攻击或按住连发。左右移动对准怪物后，子弹才会命中，射偏也会消耗弹药。小怪撞线时会扣耐久，随后还会不断攻打防线。</p>
     <p><b>守住三波</b>　每次换波都能答题增强攻击。出战时每张入选卡扣一份库存，撤退也消耗。每张卡都有弹量，用尽后自动换卡。点敌弹可以拦截。首领倒下后记得拾取掉落的宝物。防线失守时有一次答题修复机会。</p>
     <p>讲解页停留 5 秒后可以继续，随时可以点朗读重听。插图为艺术想象，守护者、技能和战斗情节为虚构。</p></div>${btn('close','知道了')}`)
 }
@@ -445,6 +478,7 @@ const actions={
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b || b.disabled) return
+  if(b.dataset.steer){if(!e.detail) stepMovement(Number(b.dataset.steer));return}
   const [action,arg]=b.dataset.do.split(' ')
   if(action==='fire' && e.detail) return
   tones([action==='close'||b.classList.contains('circle')?587:880],.11)

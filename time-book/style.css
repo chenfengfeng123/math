@@ -1,7 +1,9 @@
-@font-face{font-family:Brush;src:url(assets/brush.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Brush;src:url(assets/brush-content.woff2) format('woff2');font-display:optional}
+@font-face{font-family:BrushCover;src:url(assets/brush-ui.woff2) format('woff2');font-display:optional;unicode-range:U+0020,U+0030,U+0031,U+0032,U+0033,U+0034,U+0035,U+0036,U+0037,U+0038,U+0039,U+00B7,U+2190,U+2192,U+3002,U+4E4B,U+4E66,U+4EFD,U+4F60,U+5149,U+534E,U+5386,U+53CB,U+53F2,U+542F,U+5473,U+56DE,U+590F,U+5927,U+5947,U+5B66,U+5C0F,U+5F00,U+6218,U+62E9,U+6311,U+65C5,U+65F6,U+670B,U+7684,U+79D1,U+8499,U+8DA3,U+8EAB,U+8FD4,U+8FDB,U+9009,U+9636,U+9875,U+9996,U+FF01,U+FF0C,U+FF1F}
 :root{--ink:#103e45;--red:#a73819;--gold:#c58937;--paper:#fff6dc;--brush:Brush,KaiTi,STKaiti,serif;--space:clamp(12px,2vw,28px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:#9fd7dc;font:600 clamp(15px,1.2vw,19px)/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+.boot{padding:24px;color:#134851;font:600 18px/1.6 "Microsoft YaHei",sans-serif}
 body:before,.petals{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
 body:before{--scene:url(assets/land.webp);background:var(--scene) center/100% 100% no-repeat}
 body:not(.start):before{background-image:linear-gradient(#fff6de40,#15364542),var(--scene)}
@@ -414,3 +416,23 @@ dialog>.primary{margin:1.2em auto 0}
  .missile:before,.bolt:before{opacity:.4}
  .hitSpark{display:none}
 }
+
+/* 左手移动、右手攻击，两个触点可以同时按住。 */
+.battle .rack{flex:none;width:100%;justify-content:center}
+.battleControls{display:flex;align-items:center;justify-content:space-between;gap:.6em;width:100%}
+.steering{display:flex;gap:.5em;touch-action:none}
+.steer{display:grid;place-items:center;width:clamp(52px,14vw,74px);height:clamp(52px,14vw,74px);font-size:1.5em;color:#fff2bb;background:linear-gradient(#327d79,#14545c);border:2px solid #ffe29c;border-radius:22%;box-shadow:0 3px #092e35;touch-action:none}
+.steer:active{background:#ba7928;transform:scale(.96)}
+.aimHint{flex:1;text-align:center;font-size:.8em;color:#ffe3a1}
+.aimLine{position:absolute;left:50%;top:12%;height:70%;width:1px;border-left:2px dashed #fff7bf70;pointer-events:none;z-index:2;transform:translateX(-50%)}
+.aimLine.locked{border-color:#ffe15f;filter:drop-shadow(0 0 3px #ffaf1c)}
+.foe.inSight .sprite{filter:drop-shadow(0 0 6px #fff38b) brightness(1.15)}
+.foe.inSight:after{content:'';position:absolute;inset:-5%;border:2px solid #ffe15f;border-radius:25%;pointer-events:none}
+@media(orientation:landscape) and (max-height:600px){
+ .battleControls{flex-wrap:wrap;justify-content:center}
+ .aimHint{order:1;width:100%;flex:auto}
+ .battleControls .trigger{width:4em;height:4em;font-size:1em}
+ .steer{width:clamp(44px,12dvh,64px);height:clamp(44px,12dvh,64px)}
+}
+
+.start{--brush:BrushCover,KaiTi,STKaiti,serif}

@@ -9,7 +9,33 @@ for(const [,author,poem] of poems){
   const lines=poem.split(/[，。？\s]+/).filter(Boolean)
   ;(verse[poet.id]??=[]).push(...lines.map(line=>({title,line})))
 }
-const guide='按住攻击连发 · 点敌方飞弹可拦截'
+const guide='左手左右移动对准 · 右手按住连射 · 点敌弹可拦截'
+function releaseControls(){
+  if(duel){duel.left=duel.right=duel.holding=false}
+}
+function stepMovement(direction,dt=.12){
+  const d=duel
+  if(!d?.road?.isConnected||modal.open) return
+  d.x=Math.max(8,Math.min(92,d.x+direction*55*dt))
+  move(d.hero,d.x,88)
+  d.aim.style.left=d.x+'%'
+}
+document.addEventListener('keydown',e=>{
+  if(!duel?.road?.isConnected||modal.open) return
+  const key=e.key.toLowerCase()
+  if(['arrowleft','a','arrowright','d',' '].includes(key)) e.preventDefault()
+  if(key==='arrowleft'||key==='a') duel.left=true
+  if(key==='arrowright'||key==='d') duel.right=true
+  if(key===' '&&!e.repeat){duel.holding=true;fire()}
+})
+document.addEventListener('keyup',e=>{
+  if(!duel) return
+  const key=e.key.toLowerCase()
+  if(key==='arrowleft'||key==='a') duel.left=false
+  if(key==='arrowright'||key==='d') duel.right=false
+  if(key===' ') duel.holding=false
+})
+window.addEventListener('blur',releaseControls)
 const bossHP=i=>(mode?195:155)+level(i)*(mode?43:37)
 const weaponFX=id=>[2,26].includes(id)?'blade':[18,24].includes(id)?'axe':[22,30].includes(id)?'arrow':id===16?'water':[8,10,12,28].includes(id)?'ink':'jade'
 const enemyFX=['blade','jade','fire','ink','rock','arrow','fire','jade']
@@ -33,7 +59,7 @@ function begin(){
   for(const id of deck) player.stock[id]--
   save()
   const max=mode?54:68
-  duel={hp:max,max,rank:level(era),rounds:Object.fromEntries(deck.map(id=>[id,capacity(cards[id])])),towers:[],selected,wave:1,bonus:0,invincible:0,
+  duel={hp:max,max,x:50,left:false,right:false,rank:level(era),rounds:Object.fromEntries(deck.map(id=>[id,capacity(cards[id])])),towers:[],selected,wave:1,bonus:0,invincible:0,
     count:0,shots:[],cooldown:0,questions:[],revived:false,verses:{8:0,12:0}}
   startWave()
   battleVoice('战意已燃，全力出击！')
@@ -53,8 +79,8 @@ function power(id){
   return cards[id].atk+duel.bonus+(partners.some(pair=>pair.includes(id)&&pair.every(x=>deck.includes(x)))?3:0)
 }
 function pauseBattle(){
-  duel.holding=false
-  popup('守关暂停',`<p>选卡后点攻击，按住连发。自动瞄准最靠近防线的怪物。击败三波敌人和首领就能点亮书页。</p>
+  releaseControls()
+  popup('守关暂停',`<p>左手按住左右键横移，右手按住攻击连射。武器沿角色前方直线飞行，对准后敌人会亮起金框。射偏也会消耗弹药。电脑可用 A / D 或方向键移动，空格攻击。</p>
   <p>每五发修复一次。点击飞来的敌弹即可击碎。卡牌用尽后会消失，宫殿和宝塔也有射击次数。</p>
   <p>${chapters[era].boss} · ${chapters[era].skill}</p>
   <div class="actions">${btn('sound',sound?'关闭声音':'开启声音','soft')}${btn('retreat','撤退','soft')}${btn('close','继续守关')}</div>`)
@@ -94,7 +120,7 @@ function paintLife(){
 }
 function fight(){
   const d=duel
-  d.holding=false
+  releaseControls()
   d.shots=[]
   d.bolts=[]
   d.cooldown=0
@@ -109,6 +135,7 @@ function fight(){
         <div class="portal"></div>
         <div class="barricade"><span></span></div>
         <div class="sprite hero pos${mode}"></div>
+        <div class="aimLine" aria-hidden="true"></div>
         <div class="tally"></div>
         <div class="chapterTag">${d.wave===3?chapters[era].boss:'守住防线'}</div>
       </div>
@@ -117,19 +144,36 @@ function fight(){
       <div class="skill"></div>
       <div class="rack">${deck.filter(id=>d.rounds[id]).map(id=>`<button class="slot" value="${id}" data-do="selectCard ${id}" aria-label="${cards[id].name}">
         ${art(id)}<span>${cards[id].name}</span><i>${cards[id].effect?'绝':d.rounds[id]}</i></button>`).join('')}</div>
-      ${btn('fire',icon('atk')+'<b>攻击</b>','trigger')}
+      <div class="battleControls"><div class="steering" role="group" aria-label="左右移动">
+        <button type="button" class="steer" data-steer="-1" aria-label="向左移动">◀</button>
+        <button type="button" class="steer" data-steer="1" aria-label="向右移动">▶</button>
+      </div><span class="aimHint" role="status">左右移动<br>对准再攻击</span>${btn('fire',icon('atk')+'<b>攻击</b>','trigger')}</div>
       <span class="guide"></span>
     </div>
   </section>`,'')
   d.road=$('.road')
   d.tally=$('.tally')
+  d.hero=$('.hero')
+  d.aim=$('.aimLine')
+  stepMovement(0)
+  for(const button of document.querySelectorAll('.steer')){
+    const direction=Number(button.dataset.steer),key=direction<0?'left':'right'
+    button.onpointerdown=e=>{
+      if(e.button!==0) return
+      e.preventDefault()
+      button.setPointerCapture(e.pointerId)
+      d[key]=true
+    }
+    button.onlostpointercapture=button.onpointerup=button.onpointercancel=()=>{d[key]=false}
+    button.oncontextmenu=e=>e.preventDefault()
+  }
   d.towers.forEach(building)
   d.enemies.forEach(drawEnemy)
   paintLife()
   selectCard(d.selected)
   const trigger=$('.trigger')
   trigger.onpointerdown=e=>{
-    if(e.button!==0||!e.isPrimary) return
+    if(e.button!==0) return
     trigger.setPointerCapture(e.pointerId)
     d.holding=true
     tones([587],.1)
@@ -312,12 +356,7 @@ function fire(){
   if(!d.rounds[id]) return
   if(cards[id].effect) return cast(id)
   if(d.cooldown>0) return
-  // 把飞行中的弹药算进去，避免连发时浪费最后几发。
-  const target=d.enemies.filter(e=>{
-    const pending=d.shots.filter(s=>s.target===e).reduce((sum,s)=>sum+s.damage-e.armor,0)
-    return e.hp>pending
-  }).sort((a,b)=>b.y-a.y)[0]
-  if(!target) return
+  if(!d.enemies.some(e=>e.hp>0)) return
   d.cooldown=.32
   if(++d.count%5===0) repair(Math.ceil(cards[id].def/5))
   const poem=verse[id]
@@ -325,9 +364,9 @@ function fire(){
   if(text) $('.guide').textContent=cards[id].name+'《'+text.title+'》 · '+text.line
   const cls=poem?'verseShot':id<=1?'jadeShot':'relicShot'
   const fx=weaponFX(id)
-  const el=element('missile '+cls+' fx-'+fx,50,83,text?.line||(id>1?art(id===4?5:id):''))
-  flash('muzzle fx-'+fx,50,83)
-  d.shots.push({el,target,fx,damage:power(id),t:0,time:.18+(75-target.y)*.005})
+  const el=element('missile '+cls+' fx-'+fx,d.x,83,text?.line||(id>1?art(id===4?5:id):''))
+  flash('muzzle fx-'+fx,d.x,83)
+  d.shots.push({el,x:d.x,y:83,fx,damage:power(id)})
   tones([poem?988:659],.16)
   spend(id)
 }
@@ -342,6 +381,7 @@ function tick(dt){
     return
   }
   if(d.spawned<d.total&&(d.delay-=dt)<=0) spawn()
+  stepMovement(Number(d.right)-Number(d.left),dt)
   if(d.invincible>0&&(d.invincible-=dt)<=0) paintLife()
   const wind=era===2&&d.enemies.some(e=>e.boss&&e.hp>0)
   for(const e of d.enemies){
@@ -356,16 +396,26 @@ function tick(dt){
   }
   fly(dt)
   if(!d.hp) return defeat()
+  let aimed=false
+  for(const e of d.enemies){
+    const aligned=e.hp>0&&Math.abs(e.x-d.x)<(e.boss?12:7)
+    e.el.classList.toggle('inSight',aligned)
+    aimed||=aligned
+  }
+  d.aim.classList.toggle('locked',aimed)
+  const aimHint=$('.aimHint'),hint=aimed?'已对准 · 可连射':'左右移动，对准再攻击'
+  if(aimHint.textContent!==hint) aimHint.textContent=hint
   d.cooldown-=dt
   if(d.holding) fire()
   for(const shot of d.shots){
-    const {target,el}=shot
-    shot.t+=dt/shot.time
-    if(target.hp<=0||shot.t>=1){
-      impact(shot.fx,target.x,target.y)
+    const {el}=shot,nextY=shot.y-115*dt
+    const target=d.enemies.filter(e=>e.hp>0&&Math.abs(e.x-shot.x)<(e.boss?12:7)&&e.y+4>=nextY&&e.y-4<=shot.y).sort((a,b)=>b.y-a.y)[0]
+    if(target){
+      impact(shot.fx,shot.x,target.y)
       hurt(target,shot.damage)
       el.remove()
-    }else move(el,50+(target.x-50)*shot.t,83+(target.y-83)*shot.t)
+    }else if(nextY<3) el.remove()
+    else {shot.y=nextY;move(el,shot.x,shot.y)}
   }
   d.shots=d.shots.filter(s=>s.el.isConnected)
   for(const t of d.towers){
