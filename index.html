@@ -1,220 +1,33 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小学互动课件 · 学科首页</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#213653;--blue:#2566d6;--orange:#d85324}
-body{margin:0;background:radial-gradient(#d8d3bf7a 1px,transparent 1.2px) 0 0/23px 23px,#fffbef;color:var(--ink);font:600 18px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:4px solid #7247ce;outline-offset:6px}
-header{width:min(92%,1180px);margin:auto;padding:26px 0}
-header a,.back,.tag,.action{display:inline-flex;align-items:center;gap:10px}
-header a{font-weight:900;font-size:22px;letter-spacing:.05em}
-header svg{width:46px}
-main{width:min(90%,920px);margin:0 auto;padding-bottom:60px}
-section{display:none;scroll-margin:120px}
-section:target,#home{display:block}
-section:target~#home{display:none}
-h1,h2,p{margin:0}
-h1{text-align:center;font-size:clamp(34px,5vw,58px);letter-spacing:.04em;line-height:1.28;margin:20px 0 45px;font-weight:1000}
-h1 span{position:relative;white-space:nowrap}
-h1 span:before{content:'';position:absolute;z-index:-1;inset:auto -4px 1px;height:28%;rotate:-2deg;border-radius:40%;background:#ffdc5a}
-#home{padding-top:clamp(12px,5vh,85px)}
-#home h1{position:relative}
-#home h1:before,#home h1:after{content:'✦';display:inline-block;color:#ffac25;font-size:.7em;vertical-align:middle;margin:0 .55em}
-#home h1:after{color:#49bbae;font-size:.48em;vertical-align:top}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:32px}
-.card{--tint:#d4edff;--accent:var(--blue);--edge:#21509a;background:white;border:3px solid var(--ink);border-radius:32px;box-shadow:0 7px var(--ink);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
-.orange{--tint:#ffe7b9;--accent:var(--orange);--edge:#af411b}
-.purple{--accent:#774bc6;--edge:#493085}
-.green{--tint:#d2f5e8;--accent:#097e6e;--edge:#07655b}
-#home .history{grid-column:1/-1;flex-direction:row}
-#home .history .art{width:44%;height:240px;flex:none;border-bottom:0;border-right:3px solid var(--ink);background:#d2f5e8 url('time-book/assets/duo.webp') center 27%/cover no-repeat}
-#home .history .art:before{display:none}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px var(--ink)}
-.card:active{transform:translateY(3px);box-shadow:0 4px var(--ink)}
-.art{height:clamp(210px,32vh,290px);background:var(--tint);position:relative;isolation:isolate;overflow:hidden;border-bottom:3px solid var(--ink);display:grid;place-items:center}
-.art:before{content:'';position:absolute;top:11%;height:120%;aspect-ratio:1;border-radius:100%;background:#ffffff70;z-index:-1}
-.art svg{height:93%;max-width:84%;position:absolute;bottom:0}
-.art img{height:93%;position:absolute;bottom:-3%;filter:drop-shadow(0 6px 4px #62361532);transform:rotate(3deg)}
-.art b{position:absolute;line-height:1;font:1000 clamp(28px,4vw,53px)/1 'Trebuchet MS',sans-serif;color:var(--accent);rotate:-16deg;left:11%;top:14%;-webkit-text-stroke:6px white;paint-order:stroke;filter:drop-shadow(0 3px 0 #12366430)}
-.art b:nth-of-type(2){rotate:14deg;left:auto;right:10%;color:#139983;top:29%}
-.art b:nth-of-type(3){rotate:-12deg;top:65%;left:9%;color:#ff9c16}
-.orange .art b:nth-of-type(3){color:#3878e1}
-.label{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 28px;flex:1}
-h2{font-size:clamp(26px,3vw,37px);font-weight:1000;line-height:1.3;margin-bottom:4px}
-p{font-size:16px;color:#52667e}
-.go{width:54px;height:54px;border-radius:50%;color:white;background:var(--accent);box-shadow:0 4px var(--edge);display:grid;place-items:center;flex:none;font:700 31px/1 system-ui}
-.back{font-size:17px;border:2px solid;border-radius:100px;background:white;padding:6px 18px;box-shadow:0 3px}
-.back:hover{color:var(--blue)}
-.catalog .label{flex-direction:column;align-items:start;gap:12px;padding:30px}
-.tag,.action{background:var(--tint);color:var(--edge);padding:5px 14px;border-radius:14px;font-size:16px}
-.action{background:var(--accent);color:white;margin-top:auto;align-self:stretch;justify-content:center;padding:11px;font-size:19px}
-.catalog p{margin-bottom:12px}
-.cover{aspect-ratio:16/9;background:var(--tint) url('assets/english-3a/pep-cover.webp') center/cover;border-bottom:3px solid var(--ink)}
-.books .tag small{font-size:inherit}
-.books .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.books .label{padding:20px;gap:10px}
-.books h2{font-size:clamp(22px,2.6vw,29px)}
-#english-pep .grid{max-width:390px;grid-template-columns:1fr;margin:auto}
-@media(max-width:740px){
- #english .label{display:flex;align-self:stretch;gap:7px;padding:17px 22px}
- #english .action{font-size:17px;padding:8px}
- #english p{margin-bottom:4px}
- header{padding:18px 0}header a{font-size:18px}header svg{width:38px}
- h1{font-size:clamp(27px,6vw,38px);margin:20px auto 28px}
- #home{padding-top:0}.grid{gap:22px}
- #home .grid{grid-template-columns:1fr}
- #home .card{flex-direction:row;border-radius:23px}
- #home .history .art{width:42%;height:clamp(170px,25vh,210px);background-position:left top;background-size:auto 100%}
- #home .history h2{font-size:clamp(22px,5.5vw,32px)}
- .art{width:42%;height:clamp(155px,25vh,210px);border:0;border-right:3px solid var(--ink)}
- .art img{height:auto;width:96%;bottom:0}
- .art svg{width:100%;max-width:none;height:auto;bottom:6%}
- .art b{font-size:24px;top:9%}.art b:nth-of-type(2){top:16%;right:7%}.art b:nth-of-type(3){left:6%;top:49%}
- .label{display:block;padding:14px;align-self:center}.go{width:40px;height:40px;font-size:24px;margin-top:12px}
- p{font-size:14px}.catalog .label{padding:22px}.back{font-size:15px}
-}
-@media(max-width:940px){
- #english-pep .grid{max-width:none}
- .books .grid{grid-template-columns:1fr;gap:22px}
- .books .card{flex-direction:row;border-radius:22px}
- .books .cover{width:34%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}
- .books .label{display:flex;padding:16px;gap:10px;align-self:stretch}
- .books .tag{font-size:14px;padding:4px 8px}
- .books h2{font-size:clamp(20px,5.7vw,30px)}
- .books .action{font-size:16px;padding:7px}
-}
-@media(max-width:560px){
- .books p,.books .tag small{display:none}
- .books .tag{font-size:clamp(11px,3.32vw,14px)}
- .books .label{padding:12px}
-}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="3; url=https://carsoncff.github.io/VibeLearn/">
+  <link rel="canonical" href="https://carsoncff.github.io/VibeLearn/">
+  <title>网址已迁移 · 小学互动课件</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f4f8ff;
+      color: #172c4b;
+      font: 1rem/1.6 system-ui, sans-serif;
+      text-align: center;
+    }
+    main { padding: 1.25rem; }
+    h1 { margin: 0 0 .5rem; font-size: 1.75rem; }
+    a { color: #1555be; overflow-wrap: anywhere; text-underline-offset: .2em; }
+    p { color: #475a75; }
+  </style>
 </head>
 <body>
-<header>
-<a href="index.html" aria-label="小学互动课件首页">
-<svg viewBox="0 0 52 46" fill="none" stroke="#213653" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
-<path fill="#69d5bb" d="M2 10q14-2 24 5 10-7 24-5v31q-14-4-24 3-10-7-24-3z"/>
-<path fill="#fff" d="M7 5q11 0 19 6 8-6 19-6v29q-11 0-19 6-8-6-19-6zM26 11v29"/>
-<path fill="#ffbc38" d="M32 7l8-3v18l-4-2-4 4z"/><path d="M12 15l8 3m-8 4 8 3" stroke="#4c8af5"/>
-</svg>小学互动课件</a>
-</header>
-<main>
-<section class="catalog" id="math">
-<a class="back" href="index.html">← 选学科</a>
-<h1>数学 · <span>选教材版本</span></h1>
-<div class="grid">
-<a class="card" href="苏教版/index.html"><div class="label">
-<span class="tag">一年级至六年级 · 12 册</span>
-<h2>苏教版</h2><p>江苏凤凰教育出版社</p>
-<span class="action">选年级 →</span>
-</div></a>
-<a class="card green" href="人教版/index.html"><div class="label">
-<span class="tag">一年级至六年级 · 12 册</span>
-<h2>人教版</h2><p>人民教育出版社</p>
-<span class="action">选年级 →</span>
-</div></a>
-</div>
-</section>
-<section class="catalog" id="english">
-<a class="back" href="index.html">← 选学科</a>
-<h1>英语 · <span>选教材版本</span></h1>
-<div class="grid">
-<a class="card" href="#english-yilin"><div class="label">
-<span class="tag">三、四年级 · 3 册</span>
-<h2>苏教译林版</h2><p>译林出版社</p>
-<span class="action">选年级 →</span>
-</div></a>
-<a class="card green" href="#english-pep"><div class="label">
-<span class="tag">三年级 · 1 册</span>
-<h2>人教版 PEP</h2><p>人民教育出版社</p>
-<span class="action">选年级 →</span>
-</div></a>
-</div>
-</section>
-<section class="catalog books" id="english-yilin">
-<a class="back" href="#english">← 选教材版本</a>
-<h1>苏教译林版 · <span>选年级</span></h1>
-<div class="grid">
-<a class="card green" href="yilin.html">
-<div class="cover" style="background-image:url(assets/english-3a/yilin-cover.webp)"></div>
-<div class="label">
-<span class="tag">三年级上册<small>· 8 单元</small></span>
-<h2>英语星光乐园</h2>
-<p>给朋友送信、和小兔捉迷藏、打生日气球。收集八只伙伴，登上星光舞台！</p>
-<span class="action">开始冒险 →</span>
-</div></a>
-<a class="card" href="yl3b.html">
-<div class="cover" style="background-image:url(assets/english-3a/yl3b-cover.webp)"></div>
-<div class="label">
-<span class="tag">三年级下册<small>· 8 单元</small></span>
-<h2>英语春日农场</h2>
-<p>接水果、找动物、调出彩虹。收好文具，一起出发去春日农场！</p>
-<span class="action">开始冒险 →</span>
-</div></a>
-<a class="card purple" href="yl4a.html">
-<div class="cover" style="background-image:url(assets/english-3a/yl4a-cover.webp)"></div>
-<div class="label">
-<span class="tag">四年级上册<small>· 8 单元</small></span>
-<h2>英语云端王国</h2>
-<p>听英语拨时钟、转动星期盘、挑战变装秀。飞上云端，探索四季！</p>
-<span class="action">开始冒险 →</span>
-</div></a>
-</div>
-</section>
-<section class="catalog books" id="english-pep">
-<a class="back" href="#english">← 选教材版本</a>
-<h1>人教版 PEP · <span>选年级</span></h1>
-<div class="grid">
-<a class="card orange" href="english-3a.html">
-<div class="cover"></div>
-<div class="label">
-<span class="tag">三年级上册<small>· 6 单元</small></span>
-<h2>英语奇遇岛</h2>
-<p>听英语开飞机、救动物、调彩虹。集齐六只伙伴，一起挑战雷云！</p>
-<span class="action">开始冒险 →</span>
-</div></a>
-</div>
-</section>
-<!-- 新学科的目录放在 home 前面，再在下方网格加一张链接到该目录的卡片。 -->
-<section id="home">
-<h1>今天想学<span>什么</span>？</h1>
-<div class="grid">
-<a class="card" href="#math">
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 300 265">
-<defs>
-<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#69befb"/><stop offset="1" stop-color="#3281e3"/></linearGradient>
-<linearGradient id="screen" x2="0" y2="1"><stop stop-color="#9ce8ce"/><stop offset="1" stop-color="#e0ffeb"/></linearGradient>
-<rect id="key" width="37" height="28" rx="10" fill="#fffaf0" stroke="#225aaa" stroke-width="3"/>
-</defs>
-<ellipse cx="150" cy="243" rx="100" ry="11" opacity=".12" fill="#155298"/>
-<g transform="rotate(-9 150 136)" stroke="#153f7f" stroke-width="5" stroke-linejoin="round">
-<rect x="67" y="29" width="166" height="208" rx="27" fill="#215aa7"/>
-<rect x="67" y="18" width="166" height="208" rx="27" fill="url(#blue)"/>
-<rect x="82" y="35" width="136" height="75" rx="16" fill="url(#screen)"/>
-<g fill="#193968" stroke="none"><ellipse cx="119" cy="69" rx="6" ry="9"/><ellipse cx="181" cy="69" rx="6" ry="9"/><circle cx="104" cy="83" r="7" fill="#ffa899"/><circle cx="196" cy="83" r="7" fill="#ffa899"/></g>
-<path d="M137 79q13 20 26 0" stroke-linecap="round" fill="none"/>
-<use href="#key" x="86" y="124"/><use href="#key" x="132" y="124"/><use href="#key" x="178" y="124"/>
-<use href="#key" x="86" y="159"/><use href="#key" x="132" y="159"/><use href="#key" x="86" y="193"/><use href="#key" x="132" y="193"/>
-<rect x="178" y="159" width="37" height="62" rx="10" fill="#ffcb44" stroke-width="3"/>
-<path d="M188 184h17m-17 11h17" stroke-linecap="round"/>
-</g></svg><b>+</b><b>×</b><b>÷</b></div>
-<div class="label"><div><h2>数学</h2><p>一年级至六年级</p></div><span class="go">→</span></div></a>
-<a class="card orange" href="#english">
-<div class="art" aria-hidden="true"><img src="assets/english-3a/fox-2de009c3dfaefdcd.webp" alt=""><b>A</b><b>B</b><b>C</b></div>
-<div class="label"><div><h2>英语</h2><p>三、四年级 · 2 个版本</p></div><span class="go">→</span></div></a>
-<a class="card green history" href="time-book/">
-<div class="art" aria-hidden="true"></div>
-<div class="label"><div><h2>玩游戏学历史</h2><p>时光书 · 华夏奇旅</p><p>答题集卡，闯关学历史</p></div><span class="go" aria-hidden="true">→</span></div></a>
-</div>
-</section>
-</main>
+  <main>
+    <h1>网址已迁移至</h1>
+    <a href="https://carsoncff.github.io/VibeLearn/">https://carsoncff.github.io/VibeLearn/</a>
+    <p>3 秒后自动跳转，也可点击上方链接立即前往。</p>
+  </main>
 </body>
 </html>
